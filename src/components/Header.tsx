@@ -1,4 +1,4 @@
-import { Calendar, CheckSquare, Book, Heart, BookOpen, GraduationCap, MessageCircle, Users, Settings, Trophy, Shield, Target, Presentation, Menu } from 'lucide-react';
+import { Calendar, CheckSquare, Book, Heart, BookOpen, GraduationCap, MessageCircle, Users, Settings, Trophy, Shield, Target, Presentation, Menu, Sparkles } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useProfile } from '@/hooks/useProfile';
 import { useUserRoles } from '@/hooks/useUserRoles';
@@ -102,6 +102,12 @@ export function Header({ activeTab, onTabChange, onOpenSidebar }: HeaderProps) {
                   <DropdownMenuItem onClick={() => onTabChange('settings')}>
                     <Settings className="w-4 h-4 mr-2" />
                     Settings
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/landing">
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Landing Page
+                    </Link>
                   </DropdownMenuItem>
                   {canAccessPresentationMode && (
                     <>

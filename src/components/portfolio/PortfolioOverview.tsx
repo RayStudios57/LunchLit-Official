@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Trophy, GraduationCap, Target, School, Clock, Award, Briefcase, Users } from 'lucide-react';
+import { Trophy, GraduationCap, Target, School, Clock, Award, Briefcase, Users, Sparkles, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import type { BragSheetEntry } from '@/hooks/useBragSheet';
 import type { StudentGoal } from '@/hooks/useStudentGoals';
 import type { TargetSchool } from '@/hooks/useTargetSchools';
@@ -10,6 +11,7 @@ interface PortfolioOverviewProps {
   academics: any;
   goals: StudentGoal[];
   schools: TargetSchool[];
+  onSelectTab?: (tab: 'internships' | 'competitions' | 'goals' | 'schools' | 'predictor' | 'strengths' | 'scholarships') => void;
 }
 
 const categoryIcons: Record<string, any> = {
@@ -24,7 +26,7 @@ const categoryIcons: Record<string, any> = {
   other: Trophy,
 };
 
-export function PortfolioOverview({ entries = [], academics, goals = [], schools = [] }: PortfolioOverviewProps) {
+export function PortfolioOverview({ entries = [], academics, goals = [], schools = [], onSelectTab }: PortfolioOverviewProps) {
   const safeEntries = entries || [];
   const safeGoals = goals || [];
   const safeSchools = schools || [];
@@ -41,6 +43,49 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
 
   return (
     <div className="space-y-6">
+      {/* 1.3 High School Opportunity Hub Callout */}
+      {onSelectTab && (
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div 
+            onClick={() => onSelectTab('internships')}
+            className="p-4 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-card hover:border-primary/60 hover:shadow-md transition-all cursor-pointer flex items-center justify-between group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
+                <Briefcase className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <h4 className="font-bold text-sm text-foreground">High School Internship Finder</h4>
+                  <span className="px-1.5 py-0.2 rounded-full bg-primary/20 text-primary text-[10px] font-bold">1.3</span>
+                </div>
+                <p className="text-xs text-muted-foreground">NASA, NIH, Banks, Microsoft &amp; local research</p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+          </div>
+
+          <div 
+            onClick={() => onSelectTab('competitions')}
+            className="p-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-card to-card hover:border-amber-500/60 hover:shadow-md transition-all cursor-pointer flex items-center justify-between group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <Award className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <h4 className="font-bold text-sm text-foreground">High School Competition Finder</h4>
+                  <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-500 text-[10px] font-bold">1.3</span>
+                </div>
+                <p className="text-xs text-muted-foreground">Regeneron STS, Olympiads, FBLA, Hackathons</p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-amber-500 group-hover:translate-x-1 transition-all" />
+          </div>
+        </div>
+      )}
+
       {/* Academic Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="bg-secondary/30">

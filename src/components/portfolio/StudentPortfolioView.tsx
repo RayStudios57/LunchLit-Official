@@ -8,7 +8,7 @@ import { useTargetSchools } from '@/hooks/useTargetSchools';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { User, Mail, GraduationCap, Target, School, Trophy, TrendingUp, Lightbulb, Briefcase, ChartBar, Sparkles, DollarSign } from 'lucide-react';
+import { User, Mail, GraduationCap, Target, School, Trophy, TrendingUp, Lightbulb, Briefcase, ChartBar, Sparkles, DollarSign, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PortfolioOverview } from './PortfolioOverview';
 import { GoalsManager } from './GoalsManager';
@@ -89,7 +89,7 @@ export function StudentPortfolioView() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="pt-4">
             <div className="flex items-center gap-3">
@@ -103,7 +103,7 @@ export function StudentPortfolioView() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="pt-4">
             <div className="flex items-center gap-3">
@@ -117,7 +117,7 @@ export function StudentPortfolioView() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="pt-4">
             <div className="flex items-center gap-3">
@@ -176,11 +176,12 @@ export function StudentPortfolioView() {
 
             <TabsContent value="overview">
               <ErrorBoundary fallbackTitle="Portfolio Overview">
-                <PortfolioOverview 
-                  entries={entries || []} 
-                  academics={academics} 
-                  goals={goals || []} 
+                <PortfolioOverview
+                  entries={entries || []}
+                  academics={academics}
+                  goals={goals || []}
                   schools={schools || []}
+                  onSelectTab={(tab) => setActiveTab(tab)}
                 />
               </ErrorBoundary>
             </TabsContent>

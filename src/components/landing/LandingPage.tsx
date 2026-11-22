@@ -5,15 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
-import {
   HeartPulse,
-  Dumbbell,
-  BookOpen,
   CalendarDays,
   Sparkles,
   Award,
@@ -28,16 +20,16 @@ import {
   Bot,
   Compass,
   Trophy,
-  Briefcase,
   Play,
   Pause,
   MessageCircle,
   FileText,
-  ShieldCheck,
   Github,
   Youtube,
   Quote,
+  LayoutDashboard,
 } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
 import { usePresentationMode } from '@/contexts/PresentationModeContext';
 
 interface LandingPageProps {
@@ -124,8 +116,12 @@ const REVIEWS: ReviewItem[] = [
   },
 ];
 
+const LINKEDIN_ARTICLE_URL =
+  'https://www.linkedin.com/pulse/from-scattered-strategic-how-students-built-lunchlit-power-0xvtc/';
+
 export function LandingPage({ onGetStarted }: LandingPageProps) {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { enablePresentationMode } = usePresentationMode();
 
   // Revolving reviews state
@@ -133,11 +129,9 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Hover state for the award article
-  const [awardHovered, setAwardHovered] = useState(false);
-
-  const linkedinArticleUrl =
-    'https://www.linkedin.com/pulse/from-scattered-strategic-how-students-built-lunchlit-power-0xvtc/';
+  // Robust hover popover states (mouse in card or trigger keeps it active)
+  const [logoHovered, setLogoHovered] = useState(false);
+  const [badgeHovered, setBadgeHovered] = useState(false);
 
   // Auto-advance reviews every 4.5 seconds
   useEffect(() => {
@@ -160,6 +154,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
   };
 
   const handleLaunch = () => {
+    sessionStorage.setItem('lunchlit_entered', 'true');
     if (onGetStarted) {
       onGetStarted();
     } else {
@@ -168,6 +163,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
   };
 
   const handleLaunchDemo = () => {
+    sessionStorage.setItem('lunchlit_entered', 'true');
     enablePresentationMode();
     if (onGetStarted) {
       onGetStarted();
@@ -180,38 +176,68 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary flex flex-col">
-      {/* Top Banner */}
+      {/* Top Release Banner */}
       <div className="w-full bg-gradient-to-r from-primary/15 via-amber-500/15 to-primary/15 border-b border-primary/20 py-2 px-4 text-center text-xs font-medium">
         <div className="container mx-auto flex items-center justify-center gap-2 flex-wrap">
           <Badge
             variant="outline"
             className="bg-primary/20 border-primary/40 text-primary text-[10px] font-bold tracking-wider uppercase px-2 py-0.5"
           >
-            v1.3 Released
+            v1.3 College Prep Overhaul
           </Badge>
           <span className="font-semibold text-foreground">
-            College Prep Overhaul • High School Internship &amp; Competition Finder
+            High School Internship &amp; Competition Finder Now Live!
           </span>
           <span className="text-muted-foreground hidden sm:inline">•</span>
           <button
             onClick={handleLaunchDemo}
             className="text-xs font-semibold text-primary underline hover:text-primary/80 transition-colors inline-flex items-center gap-1 cursor-pointer"
           >
-            Explore Interactive Demo <ArrowRight className="w-3 h-3" />
+            Try Live Demo Mode <ArrowRight className="w-3 h-3" />
           </button>
         </div>
       </div>
 
       {/* Hero Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-background/85 border-b border-border/60">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border/60">
         <div className="container mx-auto flex items-center justify-between py-3.5 px-4 sm:px-6">
           {/* Logo on the left of Title + Subtitle under it smaller */}
-          <div className="flex items-center gap-3 group cursor-pointer" onClick={handleLaunch}>
-            <div className="relative">
+          <div className="relative flex items-center gap-3">
+            {/* Logo container with hover card */}
+            <div
+              className="relative cursor-pointer group"
+              onMouseEnter={() => setLogoHovered(true)}
+              onMouseLeave={() => setLogoHovered(false)}
+              onClick={handleLaunch}
+            >
               <ThemeLogo size="lg" className="group-hover:scale-105 transition-transform duration-300 drop-shadow-sm" />
               <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-background" />
+
+              {/* Hover Tooltip / Popover over Logo */}
+              {logoHovered && (
+                <div
+                  className="absolute left-0 top-full mt-2 z-50 p-3 rounded-xl bg-card border-2 border-primary/40 shadow-2xl text-left w-72 sm:w-80 animate-fade-in"
+                  onMouseEnter={() => setLogoHovered(true)}
+                  onMouseLeave={() => setLogoHovered(false)}
+                >
+                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
+                    old article link:
+                  </p>
+                  <a
+                    href={LINKEDIN_ARTICLE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-primary underline break-all hover:text-primary/80 flex items-center gap-1.5"
+                  >
+                    <span>{LINKEDIN_ARTICLE_URL}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </a>
+                </div>
+              )}
             </div>
-            <div className="flex flex-col">
+
+            {/* Title and subtitle */}
+            <div className="flex flex-col cursor-pointer" onClick={handleLaunch}>
               <div className="flex items-center gap-2">
                 <span className="font-display font-black text-2xl sm:text-3xl tracking-tight text-foreground bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text">
                   LunchLIT
@@ -236,29 +262,43 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleLaunchDemo}
-              className="text-xs sm:text-sm font-medium hidden sm:inline-flex"
-            >
-              Guest Demo
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => navigate('/auth')}
-              className="text-xs sm:text-sm font-medium"
-            >
-              Sign In
-            </Button>
-            <Button
-              size="sm"
-              onClick={handleLaunch}
-              className="text-xs sm:text-sm font-semibold shadow-md shadow-primary/20 gap-1.5"
-            >
-              Launch App <ArrowRight className="w-3.5 h-3.5" />
-            </Button>
+            {user ? (
+              <Button
+                variant="default"
+                size="sm"
+                onClick={handleLaunch}
+                className="text-xs sm:text-sm font-semibold shadow-md shadow-primary/20 gap-1.5"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                Go to Dashboard
+              </Button>
+            ) : (
+              <>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleLaunchDemo}
+                  className="text-xs sm:text-sm font-medium hidden sm:inline-flex"
+                >
+                  Guest Demo
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => navigate('/auth')}
+                  className="text-xs sm:text-sm font-medium"
+                >
+                  Sign In
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={handleLaunch}
+                  className="text-xs sm:text-sm font-semibold shadow-md shadow-primary/20 gap-1.5"
+                >
+                  Launch App <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -340,64 +380,55 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
           <div className="grid lg:grid-cols-12 gap-8 items-center max-w-6xl mx-auto">
             {/* Left Column: Winter of Code Award Winner */}
             <div className="lg:col-span-5 flex flex-col items-center">
-              <div
-                className="relative group p-6 rounded-3xl bg-gradient-to-b from-primary/10 via-card to-card border-2 border-primary/30 shadow-xl text-center w-full max-w-md transition-all duration-300 hover:border-primary/60 hover:shadow-primary/10"
-                onMouseEnter={() => setAwardHovered(true)}
-                onMouseLeave={() => setAwardHovered(false)}
-              >
-                {/* Glow ring */}
-                <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-xl group-hover:bg-primary/20 transition-all pointer-events-none" />
-
-                <div className="relative z-10 flex flex-col items-center">
+              <div className="relative p-6 rounded-3xl bg-gradient-to-b from-primary/10 via-card to-card border-2 border-primary/30 shadow-xl text-center w-full max-w-md">
+                <div className="flex flex-col items-center">
                   <Badge className="bg-amber-500/15 text-amber-500 border-amber-500/30 uppercase tracking-widest text-[11px] font-bold px-3 py-1 mb-4 flex items-center gap-1.5">
                     <Trophy className="w-3.5 h-3.5" />
                     Winter of Code Social Winner
                   </Badge>
 
-                  {/* Award Badge Image with Tooltip / Hover Effect */}
-                  <TooltipProvider delayDuration={150}>
-                    <Tooltip open={awardHovered}>
-                      <TooltipTrigger asChild>
-                        <div className="relative cursor-pointer transition-transform duration-300 transform group-hover:scale-105">
-                          <img
-                            src="/winter-of-code-award.png"
-                            alt="Winter of Code Social Award Winner Badge"
-                            className="w-48 sm:w-56 h-auto object-contain drop-shadow-2xl mx-auto rounded-2xl"
-                          />
+                  {/* Award Badge Image with Rock-Solid Hover Card */}
+                  <div
+                    className="relative cursor-pointer transition-transform duration-300 hover:scale-105"
+                    onMouseEnter={() => setBadgeHovered(true)}
+                    onMouseLeave={() => setBadgeHovered(false)}
+                  >
+                    <img
+                      src="/winter-of-code-award.png"
+                      alt="Winter of Code Social Award Winner Badge"
+                      className="w-48 sm:w-56 h-auto object-contain drop-shadow-2xl mx-auto rounded-2xl"
+                    />
 
-                          {/* Hover badge indicator */}
-                          <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-foreground text-background text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border border-border flex items-center gap-1 whitespace-nowrap opacity-90 group-hover:opacity-100 transition-opacity">
-                            <ExternalLink className="w-3 h-3 text-primary" />
-                            <span>Hover to view article</span>
-                          </div>
-                        </div>
-                      </TooltipTrigger>
-                      <TooltipContent
-                        side="top"
-                        className="bg-card/95 backdrop-blur-md border border-primary/40 text-foreground p-3.5 max-w-xs shadow-2xl rounded-xl animate-fade-in"
+                    {/* Hover indicator pill */}
+                    <div className="mt-2 bg-foreground text-background text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border border-border inline-flex items-center gap-1.5 opacity-90 hover:opacity-100 transition-opacity">
+                      <ExternalLink className="w-3 h-3 text-primary" />
+                      <span>Hover or tap for article</span>
+                    </div>
+
+                    {/* Popover on hover over badge */}
+                    {badgeHovered && (
+                      <div
+                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 p-3.5 rounded-xl bg-card border-2 border-primary/40 shadow-2xl text-left w-72 sm:w-80 animate-fade-in"
+                        onMouseEnter={() => setBadgeHovered(true)}
+                        onMouseLeave={() => setBadgeHovered(false)}
                       >
-                        <div className="text-xs space-y-1.5">
-                          <p className="font-semibold text-primary flex items-center gap-1">
-                            <Award className="w-3.5 h-3.5" /> Code Social &amp; Code Your Dreams
-                          </p>
-                          <p className="text-muted-foreground text-[11px] leading-tight">
-                            old article link:
-                          </p>
-                          <a
-                            href={linkedinArticleUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-medium text-xs text-primary underline break-all hover:text-primary/80 inline-flex items-center gap-1"
-                          >
-                            <span>Read on LinkedIn</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" />
-                          </a>
-                        </div>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
+                        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
+                          old article link:
+                        </p>
+                        <a
+                          href={LINKEDIN_ARTICLE_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-medium text-primary underline break-all hover:text-primary/80 flex items-center gap-1.5"
+                        >
+                          <span>{LINKEDIN_ARTICLE_URL}</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
 
-                  <h3 className="font-display font-extrabold text-xl text-foreground mt-6">
+                  <h3 className="font-display font-extrabold text-xl text-foreground mt-5">
                     Winter of Code Award Winner
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
@@ -406,17 +437,17 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
 
                   {/* Explicit Clickable Article Link as requested */}
                   <div className="mt-4 pt-4 border-t border-border/60 w-full text-center">
-                    <p className="text-[11px] text-muted-foreground mb-1.5">
+                    <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wider mb-1.5">
                       old article link:
                     </p>
                     <a
-                      href={linkedinArticleUrl}
+                      href={LINKEDIN_ARTICLE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors border border-primary/20"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors border border-primary/20 break-all text-center"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      View LinkedIn Feature Article
+                      <span>{LINKEDIN_ARTICLE_URL}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </div>
                 </div>

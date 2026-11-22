@@ -25,16 +25,11 @@ const STORAGE_VOTE_KEY = 'lunchlit_tutor_poll_vote';
 const STORAGE_COMMENTS_KEY = 'lunchlit_tutor_poll_comments';
 
 const INITIAL_BASE_VOTES = {
-  keep: 86,
-  remove: 54,
+  keep: 0,
+  remove: 0,
 };
 
-const DEFAULT_COMMENTS = [
-  { text: 'I think replacing it with more college prep scholarship trackers or essay review would be way more useful.', choice: 'remove', author: 'High School Senior' },
-  { text: 'Keep it if we can message tutors directly in LunchLit!', choice: 'keep', author: 'Sophomore' },
-  { text: 'Maybe turn it into study group matching instead of individual 1-on-1 tutoring?', choice: 'keep', author: 'Junior' },
-  { text: 'The AI study buddy already helps me with all my homework questions anyway, so this tab feels redundant.', choice: 'remove', author: 'AP Student' },
-];
+const DEFAULT_COMMENTS: Array<{ text: string; choice: string; author: string }> = [];
 
 export function TutorSection() {
   const { user } = useAuth();
@@ -53,7 +48,15 @@ export function TutorSection() {
   const [voteCounts, setVoteCounts] = useState(() => {
     try {
       const storedExtra = localStorage.getItem('lunchlit_tutor_poll_counts');
-      return storedExtra ? JSON.parse(storedExtra) : INITIAL_BASE_VOTES;
+      if (storedExtra) {
+        const parsed = JSON.parse(storedExtra);
+        if (parsed.keep === 86 && parsed.remove === 54) {
+          localStorage.removeItem('lunchlit_tutor_poll_counts');
+          return INITIAL_BASE_VOTES;
+        }
+        return parsed;
+      }
+      return INITIAL_BASE_VOTES;
     } catch {
       return INITIAL_BASE_VOTES;
     }
@@ -63,9 +66,17 @@ export function TutorSection() {
   const [comments, setComments] = useState<Array<{ text: string; choice: string; author: string }>>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_COMMENTS_KEY);
-      return stored ? JSON.parse(stored) : DEFAULT_COMMENTS;
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.some(c => c.author === 'High School Senior' || c.author === 'AP Student')) {
+          localStorage.removeItem(STORAGE_COMMENTS_KEY);
+          return [];
+        }
+        return parsed;
+      }
+      return [];
     } catch {
-      return DEFAULT_COMMENTS;
+      return [];
     }
   });
 
@@ -79,8 +90,8 @@ export function TutorSection() {
   });
 
   const totalVotes = voteCounts.keep + voteCounts.remove;
-  const keepPct = totalVotes > 0 ? Math.round((voteCounts.keep / totalVotes) * 100) : 50;
-  const removePct = 100 - keepPct;
+  const keepPct = totalVotes > 0 ? Math.round((voteCounts.keep / totalVotes) * 100) : 0;
+  const removePct = totalVotes > 0 ? 100 - keepPct : 0;
 
   const handleVote = (choice: 'keep' | 'remove') => {
     const prev = userVote;
@@ -289,17 +300,23 @@ export function TutorSection() {
               <MessageSquare className="w-3.5 h-3.5" /> Recent Student Feedback
             </h4>
             <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-              {comments.map((c, i) => (
-                <div key={i} className="p-2.5 rounded-lg bg-secondary/30 border border-border/40 text-xs space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-foreground text-[11px]">{c.author}</span>
-                    <Badge variant="outline" className={`text-[10px] ${c.choice === 'keep' ? 'text-emerald-600 border-emerald-500/20' : 'text-amber-600 border-amber-500/20'}`}>
-                      {c.choice === 'keep' ? 'Voted Keep' : 'Voted Remove'}
-                    </Badge>
+              {comments.length === 0 ? (
+                <p className="text-xs text-muted-foreground italic py-2 text-center">
+                  No feedback submitted yet. Cast your vote or share your suggestion above!
+                </p>
+              ) : (
+                comments.map((c, i) => (
+                  <div key={i} className="p-2.5 rounded-lg bg-secondary/30 border border-border/40 text-xs space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-foreground text-[11px]">{c.author}</span>
+                      <Badge variant="outline" className={`text-[10px] ${c.choice === 'keep' ? 'text-emerald-600 border-emerald-500/20' : 'text-amber-600 border-amber-500/20'}`}>
+                        {c.choice === 'keep' ? 'Voted Keep' : 'Voted Remove'}
+                      </Badge>
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">{c.text}</p>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed">{c.text}</p>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
         </CardContent>
