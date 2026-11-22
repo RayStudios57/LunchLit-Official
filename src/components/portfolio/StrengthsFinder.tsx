@@ -50,7 +50,7 @@ function analyzeStrengths(entries: any[] = [], academics: any): { topStrengths: 
 
   // Leadership
   const leadershipHours = (categoryHours['leadership'] || 0) + (categoryHours['club'] || 0);
-  const hasLeaderRole = entries.some(e => e.position_role?.toLowerCase().includes('president') || e.position_role?.toLowerCase().includes('captain') || e.position_role?.toLowerCase().includes('leader'));
+  const hasLeaderRole = safeEntries.some(e => e?.position_role?.toLowerCase().includes('president') || e?.position_role?.toLowerCase().includes('captain') || e?.position_role?.toLowerCase().includes('leader'));
   const leaderScore = Math.min(95, 40 + (leadershipHours / Math.max(totalHours, 1)) * 60 + (hasLeaderRole ? 25 : 0));
   strengths.push({
     name: 'Leadership',
@@ -70,7 +70,7 @@ function analyzeStrengths(entries: any[] = [], academics: any): { topStrengths: 
   });
 
   // Communication
-  const commEntries = entries.filter(e => ['extracurricular', 'leadership'].includes(e.category));
+  const commEntries = safeEntries.filter(e => e?.category && ['extracurricular', 'leadership'].includes(e.category));
   const commScore = Math.min(95, 40 + (commEntries.length / Math.max(totalEntries, 1)) * 80);
   strengths.push({
     name: 'Communication',
@@ -80,7 +80,7 @@ function analyzeStrengths(entries: any[] = [], academics: any): { topStrengths: 
   });
 
   // Creativity
-  const creativeEntries = entries.filter(e => ['club', 'award', 'other'].includes(e.category));
+  const creativeEntries = safeEntries.filter(e => e?.category && ['club', 'award', 'other'].includes(e.category));
   const creativeScore = Math.min(95, 35 + (creativeEntries.length / Math.max(totalEntries, 1)) * 80);
   strengths.push({
     name: 'Creativity & Innovation',
@@ -133,8 +133,10 @@ export function StrengthsFinder() {
     );
   }
 
+  const safeEntries = entries || [];
+
   if (!hasRun) {
-    const hasEnoughData = entries.length >= 2;
+    const hasEnoughData = safeEntries.length >= 2;
     return (
       <div className="space-y-6">
         <Card className="card-elevated">
@@ -155,12 +157,12 @@ export function StrengthsFinder() {
             )}
             <Button 
               onClick={() => {
-                const r = analyzeStrengths(entries, academics);
+                const r = analyzeStrengths(safeEntries, academics);
                 setResults(r);
                 setHasRun(true);
               }}
               className="w-full"
-              disabled={entries.length === 0}
+              disabled={safeEntries.length === 0}
             >
               <Sparkles className="w-4 h-4 mr-2" />
               Analyze My Strengths

@@ -125,7 +125,7 @@ export function StudentPortfolioView() {
                 <TrendingUp className="w-5 h-5 text-accent-foreground" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{academics?.gpa_weighted?.toFixed(2) || '—'}</p>
+                <p className="text-2xl font-bold">{academics?.gpa_weighted != null && !isNaN(Number(academics.gpa_weighted)) ? Number(academics.gpa_weighted).toFixed(2) : '—'}</p>
                 <p className="text-xs text-muted-foreground">Weighted GPA</p>
               </div>
             </div>

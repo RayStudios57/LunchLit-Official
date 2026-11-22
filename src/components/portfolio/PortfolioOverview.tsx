@@ -46,7 +46,7 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
       {/* 1.3 High School Opportunity Hub Callout */}
       {onSelectTab && (
         <div className="grid sm:grid-cols-2 gap-3">
-          <div 
+          <div
             onClick={() => onSelectTab('internships')}
             className="p-4 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-card hover:border-primary/60 hover:shadow-md transition-all cursor-pointer flex items-center justify-between group"
           >
@@ -65,7 +65,7 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
             <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
           </div>
 
-          <div 
+          <div
             onClick={() => onSelectTab('competitions')}
             className="p-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-card to-card hover:border-amber-500/60 hover:shadow-md transition-all cursor-pointer flex items-center justify-between group"
           >
@@ -96,11 +96,11 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
             </div>
             <div className="flex gap-4">
               <div>
-                <p className="text-2xl font-bold">{academics?.gpa_weighted?.toFixed(2) || '—'}</p>
+                <p className="text-2xl font-bold">{academics?.gpa_weighted != null && !isNaN(Number(academics.gpa_weighted)) ? Number(academics.gpa_weighted).toFixed(2) : '—'}</p>
                 <p className="text-xs text-muted-foreground">Weighted</p>
               </div>
               <div>
-                <p className="text-2xl font-bold">{academics?.gpa_unweighted?.toFixed(2) || '—'}</p>
+                <p className="text-2xl font-bold">{academics?.gpa_unweighted != null && !isNaN(Number(academics.gpa_unweighted)) ? Number(academics.gpa_unweighted).toFixed(2) : '—'}</p>
                 <p className="text-xs text-muted-foreground">Unweighted</p>
               </div>
             </div>
@@ -214,13 +214,12 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
                     <p className="font-medium text-sm">{goal.title}</p>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge variant="outline" className="text-xs capitalize">{goal.goal_type}</Badge>
-                      <Badge 
-                        variant="outline" 
-                        className={`text-xs ${
-                          goal.priority === 'high' ? 'bg-destructive/10 text-destructive' :
+                      <Badge
+                        variant="outline"
+                        className={`text-xs ${goal.priority === 'high' ? 'bg-destructive/10 text-destructive' :
                           goal.priority === 'medium' ? 'bg-warning/10 text-warning' :
-                          'bg-secondary'
-                        }`}
+                            'bg-secondary'
+                          }`}
                       >
                         {goal.priority}
                       </Badge>
@@ -253,13 +252,12 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
                         <p className="text-xs text-muted-foreground">{school.location}</p>
                       )}
                     </div>
-                    <Badge 
-                      variant="outline" 
-                      className={`text-xs ${
-                        school.is_reach ? 'bg-destructive/10 text-destructive' :
+                    <Badge
+                      variant="outline"
+                      className={`text-xs ${school.is_reach ? 'bg-destructive/10 text-destructive' :
                         school.is_match ? 'bg-warning/10 text-warning' :
-                        school.is_safety ? 'bg-success/10 text-success' : ''
-                      }`}
+                          school.is_safety ? 'bg-success/10 text-success' : ''
+                        }`}
                     >
                       {school.is_reach ? 'Reach' : school.is_match ? 'Match' : school.is_safety ? 'Safety' : 'TBD'}
                     </Badge>

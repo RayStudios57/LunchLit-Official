@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { ThemeLogo } from '@/components/ThemeLogo';
 import { Button } from '@/components/ui/button';
@@ -12,109 +12,21 @@ import {
   GraduationCap,
   Timer,
   CheckCircle2,
-  Star,
   ExternalLink,
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
   Bot,
-  Compass,
   Trophy,
-  Play,
-  Pause,
   MessageCircle,
   FileText,
   Github,
   Youtube,
-  Quote,
   LayoutDashboard,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { usePresentationMode } from '@/contexts/PresentationModeContext';
 
 interface LandingPageProps {
   onGetStarted?: () => void;
 }
-
-interface ReviewItem {
-  id: number;
-  name: string;
-  role: string;
-  grade: string;
-  avatarText: string;
-  rating: number;
-  quote: string;
-  highlight: string;
-}
-
-const REVIEWS: ReviewItem[] = [
-  {
-    id: 1,
-    name: 'Sophia C.',
-    role: 'AP Scholar & Student Council',
-    grade: 'Junior · 4.2 GPA',
-    avatarText: 'SC',
-    rating: 5,
-    highlight: 'Saved me 10+ hours during college app prep',
-    quote:
-      'LunchLit is literally the reason I survived junior year. Having my period rotation, GPA projections, and Common App brag sheet in one place saved me so much stress. The internship finder is gold!',
-  },
-  {
-    id: 2,
-    name: 'Marcus T.',
-    role: 'Varsity Track & STEM Lead',
-    grade: 'Senior · Class of 2026',
-    avatarText: 'MT',
-    rating: 5,
-    highlight: 'Landed my summer research internship',
-    quote:
-      'Found the NASA and local hospital STEM internships directly through the High School Opportunity Finder. The Brag Sheet auto-formatted my 10 activities for Common App seamlessly.',
-  },
-  {
-    id: 3,
-    name: 'Emily R.',
-    role: 'Sophomore Class Officer',
-    grade: 'Sophomore · 3.9 GPA',
-    avatarText: 'ER',
-    rating: 5,
-    highlight: 'Pomodoro + Lofi Girl keeps me locked in',
-    quote:
-      'The built-in Pomodoro timer hooked up to 24/7 Lofi Girl makes homework fly by. Plus the AI Study Buddy actually explains calculus and chemistry concepts step-by-step without just giving away answers!',
-  },
-  {
-    id: 4,
-    name: 'Mr. Henderson',
-    role: 'High School College Counselor',
-    grade: 'District Guidance Dept.',
-    avatarText: 'JH',
-    rating: 5,
-    highlight: 'Counselor-ready recommendation PDFs',
-    quote:
-      'When students hand me their LunchLit Brag Sheet export, it has every volunteer hour, project impact, and leadership role pre-formatted. It makes writing compelling recommendation letters ten times easier.',
-  },
-  {
-    id: 5,
-    name: 'David K.',
-    role: 'Weightlifting Club Member',
-    grade: 'Freshman',
-    avatarText: 'DK',
-    rating: 5,
-    highlight: 'AI Gym Scanner eliminated gym intimidation',
-    quote:
-      'I was so intimidated by the weight room freshman year. Being able to snap a photo of any machine and see safe teenager form and target muscles gave me so much confidence.',
-  },
-  {
-    id: 6,
-    name: 'Aaliyah M.',
-    role: 'National Honor Society VP',
-    grade: 'Senior · Dual Enrollment',
-    avatarText: 'AM',
-    rating: 5,
-    highlight: 'Clean, fast, private, and 100% free',
-    quote:
-      'Everything about LunchLit is student-centric. No ads, no bloated logins, just quick access to your day, wellness resets, and academic goals. Every high schooler needs this on their phone.',
-  },
-];
 
 const LINKEDIN_ARTICLE_URL =
   'https://www.linkedin.com/pulse/from-scattered-strategic-how-students-built-lunchlit-power-0xvtc/';
@@ -122,36 +34,10 @@ const LINKEDIN_ARTICLE_URL =
 export function LandingPage({ onGetStarted }: LandingPageProps) {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { enablePresentationMode } = usePresentationMode();
 
-  // Revolving reviews state
-  const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Robust hover popover states (mouse in card or trigger keeps it active)
+  // Robust hover popover states
   const [logoHovered, setLogoHovered] = useState(false);
   const [badgeHovered, setBadgeHovered] = useState(false);
-
-  // Auto-advance reviews every 4.5 seconds
-  useEffect(() => {
-    if (!isAutoPlaying) return;
-    timerRef.current = setInterval(() => {
-      setCurrentReviewIndex((prev) => (prev + 1) % REVIEWS.length);
-    }, 4500);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isAutoPlaying]);
-
-  const handleNextReview = () => {
-    setCurrentReviewIndex((prev) => (prev + 1) % REVIEWS.length);
-  };
-
-  const handlePrevReview = () => {
-    setCurrentReviewIndex((prev) => (prev - 1 + REVIEWS.length) % REVIEWS.length);
-  };
 
   const handleLaunch = () => {
     sessionStorage.setItem('lunchlit_entered', 'true');
@@ -161,18 +47,6 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
       navigate('/');
     }
   };
-
-  const handleLaunchDemo = () => {
-    sessionStorage.setItem('lunchlit_entered', 'true');
-    enablePresentationMode();
-    if (onGetStarted) {
-      onGetStarted();
-    } else {
-      navigate('/');
-    }
-  };
-
-  const currentReview = REVIEWS[currentReviewIndex];
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary flex flex-col">
@@ -188,13 +62,6 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
           <span className="font-semibold text-foreground">
             High School Internship &amp; Competition Finder Now Live!
           </span>
-          <span className="text-muted-foreground hidden sm:inline">•</span>
-          <button
-            onClick={handleLaunchDemo}
-            className="text-xs font-semibold text-primary underline hover:text-primary/80 transition-colors inline-flex items-center gap-1 cursor-pointer"
-          >
-            Try Live Demo Mode <ArrowRight className="w-3 h-3" />
-          </button>
         </div>
       </div>
 
@@ -254,7 +121,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
 
           {/* Quick Nav Links */}
           <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
-            <a href="#award-section" className="hover:text-foreground transition-colors">Award &amp; Reviews</a>
+            <a href="#award-section" className="hover:text-foreground transition-colors">Award Recognition</a>
             <a href="#features-section" className="hover:text-foreground transition-colors">Core Features</a>
             <a href="#college-prep" className="hover:text-foreground transition-colors">College Prep 1.3</a>
             <a href="#community" className="hover:text-foreground transition-colors">Community</a>
@@ -274,14 +141,6 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
               </Button>
             ) : (
               <>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleLaunchDemo}
-                  className="text-xs sm:text-sm font-medium hidden sm:inline-flex"
-                >
-                  Guest Demo
-                </Button>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -304,7 +163,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
       </header>
 
       {/* Hero Welcome Pitch */}
-      <section className="relative pt-10 pb-14 sm:pt-16 sm:pb-20 overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background">
+      <section className="relative pt-12 pb-14 sm:pt-16 sm:pb-20 overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background">
         <div className="container mx-auto px-4 sm:px-6 text-center max-w-4xl relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/80 border border-border/80 text-foreground text-xs sm:text-sm font-medium mb-6 shadow-sm">
             <Sparkles className="w-4 h-4 text-primary" />
@@ -322,26 +181,17 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             Stop juggling 8 disconnected apps. LunchLit organizes your daily class schedule, tracks GPA and goals, guides homework with an intelligent AI tutor, boosts personal fitness, and prepares your Common App Brag Sheet.
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-3.5 justify-center items-center">
+          <div className="mt-8 flex justify-center items-center">
             <Button
               size="lg"
               onClick={handleLaunch}
-              className="w-full sm:w-auto px-8 py-6 text-base font-semibold shadow-lg shadow-primary/25 gap-2.5"
+              className="w-full sm:w-auto px-10 py-6 text-base font-semibold shadow-lg shadow-primary/25 gap-2.5"
             >
               Enter LunchLit Free <ArrowRight className="w-4 h-4" />
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={handleLaunchDemo}
-              className="w-full sm:w-auto px-7 py-6 text-base font-semibold border-border/80 hover:bg-secondary/60 gap-2"
-            >
-              <Compass className="w-4 h-4 text-amber-500" />
-              Try Interactive Guest Demo
-            </Button>
           </div>
 
-          <div className="mt-6 flex flex-wrap justify-center items-center gap-y-2 gap-x-6 text-xs text-muted-foreground font-medium">
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-y-2 gap-x-6 text-xs text-muted-foreground font-medium">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-primary" /> 100% Free &amp; Ad-Free
             </span>
@@ -358,7 +208,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
         </div>
       </section>
 
-      {/* SECTION 2: Winter of Code Award Winner & Revolving Reviews */}
+      {/* SECTION 2: Winter of Code Award Winner */}
       <section
         id="award-section"
         className="py-14 sm:py-20 bg-card/60 border-y border-border/60 relative overflow-hidden"
@@ -366,187 +216,87 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Badge variant="outline" className="mb-2.5 text-primary border-primary/30">
-              National Recognition &amp; Community Praise
+              National Recognition
             </Badge>
             <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-foreground">
-              Award-Winning Impact, Loved by Students
+              Winter of Code Social — Award Winner
             </h2>
             <p className="mt-2 text-sm sm:text-base text-muted-foreground">
-              Recognized in competitive tech showcases and trusted daily across middle and high schools.
+              Celebrated by Code Social &amp; Code Your Dreams for student-driven educational innovation.
             </p>
           </div>
 
-          {/* Grid: Left Column = Award Badge + Hover Article, Right Column = Revolving Reviews */}
-          <div className="grid lg:grid-cols-12 gap-8 items-center max-w-6xl mx-auto">
-            {/* Left Column: Winter of Code Award Winner */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="relative p-6 rounded-3xl bg-gradient-to-b from-primary/10 via-card to-card border-2 border-primary/30 shadow-xl text-center w-full max-w-md">
-                <div className="flex flex-col items-center">
-                  <Badge className="bg-amber-500/15 text-amber-500 border-amber-500/30 uppercase tracking-widest text-[11px] font-bold px-3 py-1 mb-4 flex items-center gap-1.5">
-                    <Trophy className="w-3.5 h-3.5" />
-                    Winter of Code Social Winner
-                  </Badge>
+          {/* Centered Award Card */}
+          <div className="flex justify-center max-w-xl mx-auto">
+            <div className="relative p-8 rounded-3xl bg-gradient-to-b from-primary/10 via-card to-card border-2 border-primary/30 shadow-2xl text-center w-full">
+              <div className="flex flex-col items-center">
+                <Badge className="bg-amber-500/15 text-amber-500 border-amber-500/30 uppercase tracking-widest text-[11px] font-bold px-3 py-1 mb-5 flex items-center gap-1.5">
+                  <Trophy className="w-3.5 h-3.5" />
+                  Winter of Code Social Winner
+                </Badge>
 
-                  {/* Award Badge Image with Rock-Solid Hover Card */}
-                  <div
-                    className="relative cursor-pointer transition-transform duration-300 hover:scale-105"
-                    onMouseEnter={() => setBadgeHovered(true)}
-                    onMouseLeave={() => setBadgeHovered(false)}
-                  >
-                    <img
-                      src="/winter-of-code-award.png"
-                      alt="Winter of Code Social Award Winner Badge"
-                      className="w-48 sm:w-56 h-auto object-contain drop-shadow-2xl mx-auto rounded-2xl"
-                    />
+                {/* Award Badge Image with Rock-Solid Hover Card */}
+                <div
+                  className="relative cursor-pointer transition-transform duration-300 hover:scale-105"
+                  onMouseEnter={() => setBadgeHovered(true)}
+                  onMouseLeave={() => setBadgeHovered(false)}
+                >
+                  <img
+                    src="/winter-of-code-award.png"
+                    alt="Winter of Code Social Award Winner Badge"
+                    className="w-52 sm:w-64 h-auto object-contain drop-shadow-2xl mx-auto rounded-2xl"
+                  />
 
-                    {/* Hover indicator pill */}
-                    <div className="mt-2 bg-foreground text-background text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border border-border inline-flex items-center gap-1.5 opacity-90 hover:opacity-100 transition-opacity">
-                      <ExternalLink className="w-3 h-3 text-primary" />
-                      <span>Hover or tap for article</span>
-                    </div>
-
-                    {/* Popover on hover over badge */}
-                    {badgeHovered && (
-                      <div
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 p-3.5 rounded-xl bg-card border-2 border-primary/40 shadow-2xl text-left w-72 sm:w-80 animate-fade-in"
-                        onMouseEnter={() => setBadgeHovered(true)}
-                        onMouseLeave={() => setBadgeHovered(false)}
-                      >
-                        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
-                          old article link:
-                        </p>
-                        <a
-                          href={LINKEDIN_ARTICLE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-medium text-primary underline break-all hover:text-primary/80 flex items-center gap-1.5"
-                        >
-                          <span>{LINKEDIN_ARTICLE_URL}</span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
-                      </div>
-                    )}
+                  {/* Hover indicator pill */}
+                  <div className="mt-3 bg-foreground text-background text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border border-border inline-flex items-center gap-1.5 opacity-90 hover:opacity-100 transition-opacity">
+                    <ExternalLink className="w-3 h-3 text-primary" />
+                    <span>Hover or tap for article</span>
                   </div>
 
-                  <h3 className="font-display font-extrabold text-xl text-foreground mt-5">
-                    Winter of Code Award Winner
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
-                    Celebrated for empowering students from scattered to strategic academic and health tracking.
-                  </p>
-
-                  {/* Explicit Clickable Article Link as requested */}
-                  <div className="mt-4 pt-4 border-t border-border/60 w-full text-center">
-                    <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wider mb-1.5">
-                      old article link:
-                    </p>
-                    <a
-                      href={LINKEDIN_ARTICLE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors border border-primary/20 break-all text-center"
+                  {/* Popover on hover over badge */}
+                  {badgeHovered && (
+                    <div
+                      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 p-4 rounded-xl bg-card border-2 border-primary/40 shadow-2xl text-left w-80 sm:w-96 animate-fade-in"
+                      onMouseEnter={() => setBadgeHovered(true)}
+                      onMouseLeave={() => setBadgeHovered(false)}
                     >
-                      <span>{LINKEDIN_ARTICLE_URL}</span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Revolving Reviews of LunchLit */}
-            <div className="lg:col-span-7 flex flex-col justify-center">
-              <div
-                className="relative bg-card border border-border rounded-3xl p-6 sm:p-8 shadow-xl overflow-hidden"
-                onMouseEnter={() => setIsAutoPlaying(false)}
-                onMouseLeave={() => setIsAutoPlaying(true)}
-              >
-                {/* Decorative background element */}
-                <Quote className="absolute top-4 right-6 w-20 h-20 text-primary/10 pointer-events-none" />
-
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="flex text-amber-400">
-                      {[...Array(currentReview.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">
-                      Verified Student Review
-                    </span>
-                  </div>
-
-                  {/* Carousel controls */}
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-                      className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors text-xs"
-                      title={isAutoPlaying ? 'Pause review rotation' : 'Resume review rotation'}
-                    >
-                      {isAutoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                    </button>
-                    <button
-                      onClick={handlePrevReview}
-                      className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                      title="Previous review"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={handleNextReview}
-                      className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                      title="Next review"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Review Highlight Badge */}
-                <div className="mb-3">
-                  <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold">
-                    "{currentReview.highlight}"
-                  </Badge>
-                </div>
-
-                {/* Review Quote Body */}
-                <div className="min-h-[110px] flex items-center">
-                  <p className="text-base sm:text-lg text-foreground/95 font-normal leading-relaxed italic">
-                    "{currentReview.quote}"
-                  </p>
-                </div>
-
-                {/* Reviewer Details */}
-                <div className="mt-6 pt-5 border-t border-border/70 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-amber-500 text-primary-foreground font-bold text-sm flex items-center justify-center shadow-md">
-                      {currentReview.avatarText}
-                    </div>
-                    <div>
-                      <h4 className="font-display font-bold text-sm text-foreground">
-                        {currentReview.name}
-                      </h4>
-                      <p className="text-xs text-muted-foreground">
-                        {currentReview.role} • <span className="text-primary font-medium">{currentReview.grade}</span>
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
+                        old article link:
                       </p>
+                      <a
+                        href={LINKEDIN_ARTICLE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium text-primary underline break-all hover:text-primary/80 flex items-center gap-1.5"
+                      >
+                        <span>{LINKEDIN_ARTICLE_URL}</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                      </a>
                     </div>
-                  </div>
+                  )}
+                </div>
 
-                  {/* Dot Indicators */}
-                  <div className="flex items-center gap-1.5">
-                    {REVIEWS.map((_, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setCurrentReviewIndex(idx)}
-                        className={`h-2 rounded-full transition-all duration-300 ${
-                          idx === currentReviewIndex
-                            ? 'w-6 bg-primary'
-                            : 'w-2 bg-secondary hover:bg-muted-foreground/40'
-                        }`}
-                        title={`Review ${idx + 1}`}
-                      />
-                    ))}
-                  </div>
+                <h3 className="font-display font-extrabold text-2xl text-foreground mt-6">
+                  Winter of Code Award Winner
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-2 max-w-sm leading-relaxed">
+                  Recognized for empowering students to transition from scattered to strategic academic and health tracking.
+                </p>
+
+                {/* Explicit Clickable Article Link */}
+                <div className="mt-5 pt-5 border-t border-border/60 w-full text-center">
+                  <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wider mb-1.5">
+                    old article link:
+                  </p>
+                  <a
+                    href={LINKEDIN_ARTICLE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors border border-primary/20 break-all text-center"
+                  >
+                    <span>{LINKEDIN_ARTICLE_URL}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -822,21 +572,13 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
             Join students using LunchLit to simplify their class schedule, ace their college prep, and stay on top of their health.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3.5 justify-center items-center pt-2">
+          <div className="flex justify-center items-center pt-2">
             <Button
               size="lg"
               onClick={handleLaunch}
-              className="w-full sm:w-auto px-8 py-6 text-base font-semibold shadow-lg shadow-primary/25 gap-2"
+              className="w-full sm:w-auto px-10 py-6 text-base font-semibold shadow-lg shadow-primary/25 gap-2"
             >
               Launch LunchLit Free <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={handleLaunchDemo}
-              className="w-full sm:w-auto px-7 py-6 text-base font-semibold border-border/80"
-            >
-              Guest Demo Mode
             </Button>
           </div>
         </div>
