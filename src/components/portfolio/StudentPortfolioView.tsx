@@ -145,12 +145,12 @@ export function StudentPortfolioView() {
               <TabsTrigger value="internships" className="flex items-center gap-1 font-semibold text-primary">
                 <Briefcase className="w-4 h-4" />
                 Internships
-                <span className="ml-1 px-1.5 py-0.2 rounded-full bg-primary/20 text-[10px] font-bold">1.3</span>
+                <span className="ml-1 px-1.5 py-0.2 rounded-full bg-primary/20 text-[10px] font-bold">1.4</span>
               </TabsTrigger>
               <TabsTrigger value="competitions" className="flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400">
                 <Award className="w-4 h-4" />
                 Competitions
-                <span className="ml-1 px-1.5 py-0.2 rounded-full bg-amber-500/20 text-[10px] font-bold">1.3</span>
+                <span className="ml-1 px-1.5 py-0.2 rounded-full bg-amber-500/20 text-[10px] font-bold">1.4</span>
               </TabsTrigger>
               <TabsTrigger value="scholarships" className="flex items-center gap-1">
                 <DollarSign className="w-4 h-4" />

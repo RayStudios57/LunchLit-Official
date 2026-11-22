@@ -21,6 +21,7 @@ import {
   Github,
   Youtube,
   LayoutDashboard,
+  Landmark,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -57,10 +58,10 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             variant="outline"
             className="bg-primary/20 border-primary/40 text-primary text-[10px] font-bold tracking-wider uppercase px-2 py-0.5"
           >
-            v1.3 College Prep Overhaul
+            v1.4 Official Release
           </Badge>
           <span className="font-semibold text-foreground">
-            High School Internship &amp; Competition Finder Now Live!
+            Congressional App Challenge 2026 Submission &amp; College Prep Opportunity Engine
           </span>
         </div>
       </div>
@@ -110,7 +111,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                   LunchLIT
                 </span>
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/15 text-primary border border-primary/30 uppercase tracking-widest hidden sm:inline-block">
-                  v1.3
+                  v1.4
                 </span>
               </div>
               <span className="text-xs sm:text-sm font-medium text-muted-foreground tracking-tight -mt-0.5">
@@ -121,9 +122,9 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
 
           {/* Quick Nav Links */}
           <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
-            <a href="#award-section" className="hover:text-foreground transition-colors">Award Recognition</a>
+            <a href="#award-section" className="hover:text-foreground transition-colors">Awards &amp; Recognition</a>
             <a href="#features-section" className="hover:text-foreground transition-colors">Core Features</a>
-            <a href="#college-prep" className="hover:text-foreground transition-colors">College Prep 1.3</a>
+            <a href="#college-prep" className="hover:text-foreground transition-colors">College Prep 1.4</a>
             <a href="#community" className="hover:text-foreground transition-colors">Community</a>
           </nav>
 
@@ -208,7 +209,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
         </div>
       </section>
 
-      {/* SECTION 2: Winter of Code Award Winner */}
+      {/* SECTION 2: Winter of Code Award Winner & Congressional App Challenge */}
       <section
         id="award-section"
         className="py-14 sm:py-20 bg-card/60 border-y border-border/60 relative overflow-hidden"
@@ -216,75 +217,78 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Badge variant="outline" className="mb-2.5 text-primary border-primary/30">
-              National Recognition
+              National Recognition &amp; STEM Leadership
             </Badge>
             <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-foreground">
-              Winter of Code Social — Award Winner
+              Award-Winning Impact &amp; Congressional Recognition
             </h2>
             <p className="mt-2 text-sm sm:text-base text-muted-foreground">
-              Celebrated by Code Social &amp; Code Your Dreams for student-driven educational innovation.
+              Recognized in premier tech showcases and submitted for America's top congressional STEM competition.
             </p>
           </div>
 
-          {/* Centered Award Card */}
-          <div className="flex justify-center max-w-xl mx-auto">
-            <div className="relative p-8 rounded-3xl bg-gradient-to-b from-primary/10 via-card to-card border-2 border-primary/30 shadow-2xl text-center w-full">
-              <div className="flex flex-col items-center">
-                <Badge className="bg-amber-500/15 text-amber-500 border-amber-500/30 uppercase tracking-widest text-[11px] font-bold px-3 py-1 mb-5 flex items-center gap-1.5">
-                  <Trophy className="w-3.5 h-3.5" />
-                  Winter of Code Social Winner
-                </Badge>
+          {/* Two-Column Grid: Left = Winter of Code Award, Right = Congressional App Challenge */}
+          <div className="grid lg:grid-cols-12 gap-8 items-stretch max-w-6xl mx-auto">
+            {/* Left Column (5 cols): Winter of Code Award Winner */}
+            <div className="lg:col-span-5 flex flex-col">
+              <div className="relative p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-primary/10 via-card to-card border-2 border-primary/30 shadow-xl text-center h-full flex flex-col justify-between">
+                <div className="flex flex-col items-center">
+                  <Badge className="bg-amber-500/15 text-amber-500 border-amber-500/30 uppercase tracking-widest text-[11px] font-bold px-3 py-1 mb-4 flex items-center gap-1.5">
+                    <Trophy className="w-3.5 h-3.5" />
+                    Winter of Code Social Winner
+                  </Badge>
 
-                {/* Award Badge Image with Rock-Solid Hover Card */}
-                <div
-                  className="relative cursor-pointer transition-transform duration-300 hover:scale-105"
-                  onMouseEnter={() => setBadgeHovered(true)}
-                  onMouseLeave={() => setBadgeHovered(false)}
-                >
-                  <img
-                    src="/winter-of-code-award.png"
-                    alt="Winter of Code Social Award Winner Badge"
-                    className="w-52 sm:w-64 h-auto object-contain drop-shadow-2xl mx-auto rounded-2xl"
-                  />
+                  {/* Award Badge Image with Hover Card */}
+                  <div
+                    className="relative cursor-pointer transition-transform duration-300 hover:scale-105"
+                    onMouseEnter={() => setBadgeHovered(true)}
+                    onMouseLeave={() => setBadgeHovered(false)}
+                  >
+                    <img
+                      src="/winter-of-code-award.png"
+                      alt="Winter of Code Social Award Winner Badge"
+                      className="w-48 sm:w-56 h-auto object-contain drop-shadow-2xl mx-auto rounded-2xl"
+                    />
 
-                  {/* Hover indicator pill */}
-                  <div className="mt-3 bg-foreground text-background text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border border-border inline-flex items-center gap-1.5 opacity-90 hover:opacity-100 transition-opacity">
-                    <ExternalLink className="w-3 h-3 text-primary" />
-                    <span>Hover or tap for article</span>
+                    {/* Hover indicator pill */}
+                    <div className="mt-2.5 bg-foreground text-background text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border border-border inline-flex items-center gap-1.5 opacity-90 hover:opacity-100 transition-opacity">
+                      <ExternalLink className="w-3 h-3 text-primary" />
+                      <span>Hover or tap for article</span>
+                    </div>
+
+                    {/* Popover on hover over badge */}
+                    {badgeHovered && (
+                      <div
+                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 p-4 rounded-xl bg-card border-2 border-primary/40 shadow-2xl text-left w-72 sm:w-80 animate-fade-in"
+                        onMouseEnter={() => setBadgeHovered(true)}
+                        onMouseLeave={() => setBadgeHovered(false)}
+                      >
+                        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
+                          old article link:
+                        </p>
+                        <a
+                          href={LINKEDIN_ARTICLE_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-medium text-primary underline break-all hover:text-primary/80 flex items-center gap-1.5"
+                        >
+                          <span>{LINKEDIN_ARTICLE_URL}</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Popover on hover over badge */}
-                  {badgeHovered && (
-                    <div
-                      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 p-4 rounded-xl bg-card border-2 border-primary/40 shadow-2xl text-left w-80 sm:w-96 animate-fade-in"
-                      onMouseEnter={() => setBadgeHovered(true)}
-                      onMouseLeave={() => setBadgeHovered(false)}
-                    >
-                      <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
-                        old article link:
-                      </p>
-                      <a
-                        href={LINKEDIN_ARTICLE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-medium text-primary underline break-all hover:text-primary/80 flex items-center gap-1.5"
-                      >
-                        <span>{LINKEDIN_ARTICLE_URL}</span>
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                      </a>
-                    </div>
-                  )}
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-foreground mt-5">
+                    Winter of Code Award Winner
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                    Celebrated by Code Social &amp; Code Your Dreams for student-driven educational software and community impact.
+                  </p>
                 </div>
 
-                <h3 className="font-display font-extrabold text-2xl text-foreground mt-6">
-                  Winter of Code Award Winner
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-2 max-w-sm leading-relaxed">
-                  Recognized for empowering students to transition from scattered to strategic academic and health tracking.
-                </p>
-
                 {/* Explicit Clickable Article Link */}
-                <div className="mt-5 pt-5 border-t border-border/60 w-full text-center">
+                <div className="mt-5 pt-4 border-t border-border/60 w-full text-center">
                   <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wider mb-1.5">
                     old article link:
                   </p>
@@ -292,11 +296,86 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                     href={LINKEDIN_ARTICLE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors border border-primary/20 break-all text-center"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors border border-primary/20 break-all text-center"
                   >
                     <span>{LINKEDIN_ARTICLE_URL}</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (7 cols): How I Applied to Congressional App Challenge */}
+            <div className="lg:col-span-7 flex flex-col">
+              <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-blue-500/10 via-card to-card border-2 border-blue-500/30 shadow-xl text-left h-full flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <Badge className="bg-blue-500/15 text-blue-500 border-blue-500/30 uppercase tracking-widest text-[11px] font-bold px-3 py-1 flex items-center gap-1.5">
+                      <Landmark className="w-3.5 h-3.5" />
+                      Official 2026 Submission
+                    </Badge>
+                    <span className="text-[11px] text-muted-foreground font-semibold">U.S. House of Representatives STEM</span>
+                  </div>
+
+                  <div className="flex items-center gap-3.5 mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0 shadow-sm">
+                      <Award className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-display font-extrabold text-xl sm:text-2xl text-foreground">
+                        Congressional App Challenge 2026
+                      </h3>
+                      <p className="text-xs text-muted-foreground font-medium mt-0.5">
+                        Created &amp; Submitted by Student Developer Ramakrishna Krishna
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    <p>
+                      I officially applied and submitted <strong>LunchLit</strong> to the <strong>Congressional App Challenge</strong> — the nation's premier computer science competition hosted by Members of the U.S. Congress to encourage youth engagement in STEM.
+                    </p>
+                    <p>
+                      <strong>Why I built LunchLit:</strong> High school students are overwhelmed having to juggle 6 to 8 disparate apps for bell rotations, GPA calculations, homework help, mental health, and college admissions. LunchLit brings all of these essential tools into a single, unified, privacy-first platform that is 100% free and accessible to every student.
+                    </p>
+                  </div>
+
+                  {/* Submission Pillars */}
+                  <div className="mt-5 pt-4 border-t border-border/60 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
+                      <CalendarDays className="w-4 h-4 text-primary mx-auto mb-1" />
+                      <span className="font-bold text-foreground text-xs block">Schedule</span>
+                      <span className="text-[10px] text-muted-foreground">Bell Countdown</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
+                      <Bot className="w-4 h-4 text-blue-500 mx-auto mb-1" />
+                      <span className="font-bold text-foreground text-xs block">AI Tutor</span>
+                      <span className="text-[10px] text-muted-foreground">Socratic Helper</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
+                      <GraduationCap className="w-4 h-4 text-amber-500 mx-auto mb-1" />
+                      <span className="font-bold text-foreground text-xs block">College Prep</span>
+                      <span className="text-[10px] text-muted-foreground">Internships &amp; ECs</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
+                      <HeartPulse className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
+                      <span className="font-bold text-foreground text-xs block">Wellness</span>
+                      <span className="text-[10px] text-muted-foreground">Water &amp; Fitness</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <a
+                    href="https://www.congressionalappchallenge.us/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-semibold transition-colors border border-blue-500/30"
+                  >
+                    <span>Congressional App Challenge Official Site</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <span className="text-[11px] text-muted-foreground font-medium">Nationwide U.S. House STEM Initiative</span>
                 </div>
               </div>
             </div>
@@ -344,10 +423,10 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             </CardContent>
           </Card>
 
-          {/* Feature 2: College Prep 1.3 */}
+          {/* Feature 2: College Prep 1.4 */}
           <Card id="college-prep" className="card-elevated border-primary/40 bg-gradient-to-b from-primary/5 to-card hover:-translate-y-1 transition-all duration-300 group relative">
             <div className="absolute top-4 right-4">
-              <Badge className="bg-primary text-primary-foreground text-[10px] font-bold">1.3 Overhaul</Badge>
+              <Badge className="bg-primary text-primary-foreground text-[10px] font-bold">1.4 Overhaul</Badge>
             </div>
             <CardContent className="p-6 sm:p-7 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-primary/15 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">

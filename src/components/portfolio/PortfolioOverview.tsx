@@ -57,7 +57,7 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
               <div>
                 <div className="flex items-center gap-1.5">
                   <h4 className="font-bold text-sm text-foreground">High School Internship Finder</h4>
-                  <span className="px-1.5 py-0.2 rounded-full bg-primary/20 text-primary text-[10px] font-bold">1.3</span>
+                  <span className="px-1.5 py-0.2 rounded-full bg-primary/20 text-primary text-[10px] font-bold">1.4</span>
                 </div>
                 <p className="text-xs text-muted-foreground">NASA, NIH, Banks, Microsoft &amp; local research</p>
               </div>
@@ -76,7 +76,7 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
               <div>
                 <div className="flex items-center gap-1.5">
                   <h4 className="font-bold text-sm text-foreground">High School Competition Finder</h4>
-                  <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-500 text-[10px] font-bold">1.3</span>
+                  <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-500 text-[10px] font-bold">1.4</span>
                 </div>
                 <p className="text-xs text-muted-foreground">Regeneron STS, Olympiads, FBLA, Hackathons</p>
               </div>

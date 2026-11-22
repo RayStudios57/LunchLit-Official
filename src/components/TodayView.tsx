@@ -20,7 +20,7 @@ export function TodayView({ onNavigate }: TodayViewProps) {
         <InviteFriendsCard />
       </section>
 
-      {/* Student Quick Action Hub - LunchLit 1.3 UX update */}
+      {/* Student Quick Action Hub - LunchLit 1.4 UX update */}
       <section className="opacity-0 animate-fade-up stagger-3">
         <div className="rounded-2xl border border-border/80 bg-card/60 p-4 sm:p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3.5">
@@ -28,7 +28,7 @@ export function TodayView({ onNavigate }: TodayViewProps) {
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               Student Quick Actions
             </h3>
-            <span className="text-xs text-muted-foreground">LunchLit 1.3</span>
+            <span className="text-xs text-muted-foreground">LunchLit 1.4</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button
