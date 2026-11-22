@@ -53,7 +53,6 @@ const MORE_TOOLS: { id: TabType; label: string; desc: string; icon: typeof Calen
   { id: 'portfolio', label: 'College Prep', desc: 'Target colleges & scholarships', icon: Target, color: 'text-indigo-500 bg-indigo-500/10' },
   { id: 'discuss', label: 'Community', desc: 'Student discussions & Q&A', icon: Users, color: 'text-emerald-500 bg-emerald-500/10' },
   { id: 'profiles', label: 'Friends', desc: 'Cheer on classmates', icon: Users, color: 'text-sky-500 bg-sky-500/10' },
-  { id: 'study', label: 'Study Hall', desc: 'Find open study spots', icon: BookOpen, color: 'text-teal-500 bg-teal-500/10' },
   { id: 'chat', label: 'AI Study Chat', desc: 'Instant homework assistance', icon: MessageCircle, color: 'text-purple-500 bg-purple-500/10' },
   { id: 'tutor', label: 'Tutors', desc: 'Online & school peer tutors', icon: GraduationCap, color: 'text-blue-500 bg-blue-500/10' },
   { id: 'settings', label: 'Badges & Stats', desc: '54 badges & achievements', icon: Award, color: 'text-yellow-500 bg-yellow-500/10' },

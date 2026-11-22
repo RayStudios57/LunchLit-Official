@@ -69,7 +69,7 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
               <span className="font-medium">Hours Logged</span>
             </div>
             <p className="text-2xl font-bold">
-              {entries.reduce((sum, e) => sum + (e.hours_spent || 0), 0)}
+              {safeEntries.reduce((sum, e) => sum + (e.hours_spent || 0), 0)}
             </p>
             <p className="text-xs text-muted-foreground">Total volunteer/work hours</p>
           </CardContent>
@@ -82,7 +82,7 @@ export function PortfolioOverview({ entries = [], academics, goals = [], schools
               <span className="font-medium">Verified</span>
             </div>
             <p className="text-2xl font-bold">
-              {entries.filter(e => e.verification_status === 'verified').length}
+              {safeEntries.filter(e => e.verification_status === 'verified').length}
             </p>
             <p className="text-xs text-muted-foreground">Verified achievements</p>
           </CardContent>

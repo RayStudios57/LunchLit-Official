@@ -34,7 +34,6 @@ const TILES: { id: TabType; label: string; icon: typeof Calendar }[] = [
   { id: 'tasks', label: 'Tasks', icon: CheckSquare },
   { id: 'classes', label: 'Classes', icon: Book },
   { id: 'portfolio', label: 'College Prep', icon: Target },
-  { id: 'study', label: 'Study Hall', icon: BookOpen },
   { id: 'chat', label: 'AI Chat', icon: MessageCircle },
   { id: 'tutor', label: 'Tutors', icon: GraduationCap },
   { id: 'profiles', label: 'Friends', icon: UserRound },
@@ -178,11 +177,10 @@ export function PhoneSidebarNav({ open, onClose, activeTab, onNavigate }: PhoneS
                   <button
                     key={tile.id + tile.label}
                     onClick={() => go(tile.id)}
-                    className={`p5-tile flex flex-col items-center justify-center gap-1.5 aspect-square p-2 font-display font-bold uppercase text-[10px] tracking-tight ${
-                      isActive
+                    className={`p5-tile flex flex-col items-center justify-center gap-1.5 aspect-square p-2 font-display font-bold uppercase text-[10px] tracking-tight ${isActive
                         ? 'bg-primary text-primary-foreground'
                         : 'bg-foreground text-background'
-                    }`}
+                      }`}
                   >
                     <Icon className="w-6 h-6" strokeWidth={2.5} />
                     <span className="text-center leading-none">{tile.label}</span>
@@ -216,9 +214,8 @@ export function PhoneSidebarNav({ open, onClose, activeTab, onNavigate }: PhoneS
                       <button
                         key={b.key}
                         onClick={() => updateProfile.mutate({ showcase_badge: sel ? null : b.key })}
-                        className={`relative aspect-square rounded-lg flex items-center justify-center text-xl bg-primary/10 ring-1 ${
-                          sel ? 'ring-2 ring-primary' : 'ring-primary/20'
-                        }`}
+                        className={`relative aspect-square rounded-lg flex items-center justify-center text-xl bg-primary/10 ring-1 ${sel ? 'ring-2 ring-primary' : 'ring-primary/20'
+                          }`}
                         title={b.name}
                       >
                         {sel && <Star className="absolute -top-1 -right-1 w-3 h-3 text-primary fill-primary" />}

@@ -18,6 +18,7 @@ import { StrengthsFinder } from './StrengthsFinder';
 import { ScholarshipsTab } from './ScholarshipsTab';
 import { InternshipFinder } from './InternshipFinder';
 import { CompetitionFinder } from './CompetitionFinder';
+import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 
 export function StudentPortfolioView() {
   const { user } = useAuth();
@@ -82,7 +83,7 @@ export function StudentPortfolioView() {
                 <Trophy className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{bragStats.total}</p>
+                <p className="text-2xl font-bold">{bragStats?.total ?? 0}</p>
                 <p className="text-xs text-muted-foreground">Achievements</p>
               </div>
             </div>
@@ -96,7 +97,7 @@ export function StudentPortfolioView() {
                 <Target className="w-5 h-5 text-success" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{goalStats.total}</p>
+                <p className="text-2xl font-bold">{goalStats?.total ?? 0}</p>
                 <p className="text-xs text-muted-foreground">Goals Set</p>
               </div>
             </div>
@@ -110,7 +111,7 @@ export function StudentPortfolioView() {
                 <School className="w-5 h-5 text-warning" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{schoolStats.total}</p>
+                <p className="text-2xl font-bold">{schoolStats?.total ?? 0}</p>
                 <p className="text-xs text-muted-foreground">Target Schools</p>
               </div>
             </div>
@@ -174,56 +175,72 @@ export function StudentPortfolioView() {
             </TabsList>
 
             <TabsContent value="overview">
-              <PortfolioOverview 
-                entries={entries || []} 
-                academics={academics} 
-                goals={goals || []} 
-                schools={schools || []}
-              />
+              <ErrorBoundary fallbackTitle="Portfolio Overview">
+                <PortfolioOverview 
+                  entries={entries || []} 
+                  academics={academics} 
+                  goals={goals || []} 
+                  schools={schools || []}
+                />
+              </ErrorBoundary>
             </TabsContent>
 
             <TabsContent value="internships">
-              <InternshipFinder />
+              <ErrorBoundary fallbackTitle="High School Internship Finder">
+                <InternshipFinder />
+              </ErrorBoundary>
             </TabsContent>
 
             <TabsContent value="competitions">
-              <CompetitionFinder />
+              <ErrorBoundary fallbackTitle="High School Competition Finder">
+                <CompetitionFinder />
+              </ErrorBoundary>
             </TabsContent>
 
             <TabsContent value="scholarships">
-              <ScholarshipsTab />
+              <ErrorBoundary fallbackTitle="Scholarships Directory">
+                <ScholarshipsTab />
+              </ErrorBoundary>
             </TabsContent>
 
             <TabsContent value="goals">
-              {!user && (
-                <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs flex items-center justify-between gap-2">
-                  <span>Sign in to save and sync custom goals to your profile.</span>
-                  <Button size="sm" variant="outline" className="h-6 text-xs" asChild>
-                    <Link to="/auth">Sign In</Link>
-                  </Button>
-                </div>
-              )}
-              <GoalsManager />
+              <ErrorBoundary fallbackTitle="Student Goals">
+                {!user && (
+                  <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs flex items-center justify-between gap-2">
+                    <span>Sign in to save and sync custom goals to your profile.</span>
+                    <Button size="sm" variant="outline" className="h-6 text-xs" asChild>
+                      <Link to="/auth">Sign In</Link>
+                    </Button>
+                  </div>
+                )}
+                <GoalsManager />
+              </ErrorBoundary>
             </TabsContent>
 
             <TabsContent value="schools">
-              {!user && (
-                <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs flex items-center justify-between gap-2">
-                  <span>Sign in to save Reach, Target, and Safety schools to your profile.</span>
-                  <Button size="sm" variant="outline" className="h-6 text-xs" asChild>
-                    <Link to="/auth">Sign In</Link>
-                  </Button>
-                </div>
-              )}
-              <TargetSchoolsManager />
+              <ErrorBoundary fallbackTitle="Target Schools">
+                {!user && (
+                  <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs flex items-center justify-between gap-2">
+                    <span>Sign in to save Reach, Target, and Safety schools to your profile.</span>
+                    <Button size="sm" variant="outline" className="h-6 text-xs" asChild>
+                      <Link to="/auth">Sign In</Link>
+                    </Button>
+                  </div>
+                )}
+                <TargetSchoolsManager />
+              </ErrorBoundary>
             </TabsContent>
 
             <TabsContent value="predictor">
-              <CollegePredictor />
+              <ErrorBoundary fallbackTitle="College Admissions Predictor">
+                <CollegePredictor />
+              </ErrorBoundary>
             </TabsContent>
 
             <TabsContent value="strengths">
-              <StrengthsFinder />
+              <ErrorBoundary fallbackTitle="Strengths Finder">
+                <StrengthsFinder />
+              </ErrorBoundary>
             </TabsContent>
           </Tabs>
         </CardContent>

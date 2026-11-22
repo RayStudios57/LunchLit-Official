@@ -14,6 +14,18 @@ export interface ChatMessage {
   content: string;
 }
 
+export interface StudentAcademicContext {
+  fullName?: string;
+  gradeLevel?: string;
+  gpaWeighted?: number | null;
+  gpaUnweighted?: number | null;
+  testScores?: Array<{ type: string; score: string; subject?: string }>;
+  bragEntries?: Array<{ title: string; category: string; impact?: string | null; hours_spent?: number | null; position_role?: string | null }>;
+  targetSchools?: Array<{ school_name: string; is_reach?: boolean; is_match?: boolean; is_safety?: boolean; acceptance_rate?: number | null; notes?: string | null }>;
+  studentGoals?: Array<{ title: string; goal_type: string; status: string; priority: string; target_date?: string | null }>;
+  currentClasses?: Array<{ class_name: string; teacher_name?: string | null; period_number?: string | null }>;
+}
+
 export function getStoredGeminiKey(): string | null {
   return localStorage.getItem('lunchlit_gemini_api_key') || (import.meta.env.VITE_GEMINI_API_KEY as string) || null;
 }
@@ -26,137 +38,334 @@ export function setStoredGeminiKey(key: string): void {
   }
 }
 
+export function buildStudentSystemPrompt(context?: StudentAcademicContext): string {
+  let prompt = `You are LunchLit's AI Study Buddy — an encouraging, top-tier academic tutor, college admissions strategist, and executive-function mentor for middle and high school students.
+Your mission is to provide clear, step-by-step homework help, explain difficult concepts with intuitive analogies, and guide students toward high-impact extracurriculars and college readiness.
+Never give dry, dismissive answers. Structure responses with clear headings, actionable steps, and encouraging tone.\n\n`;
+
+  if (context) {
+    prompt += `### Student Profile & Real Context:\n`;
+    if (context.fullName) prompt += `- Student Name: ${context.fullName}\n`;
+    if (context.gradeLevel) prompt += `- Grade Level: ${context.gradeLevel}\n`;
+    if (context.gpaWeighted) prompt += `- Weighted GPA: ${context.gpaWeighted.toFixed(2)}\n`;
+    if (context.gpaUnweighted) prompt += `- Unweighted GPA: ${context.gpaUnweighted.toFixed(2)}\n`;
+
+    if (context.currentClasses && context.currentClasses.length > 0) {
+      prompt += `- Enrolled Classes: ${context.currentClasses.map(c => c.class_name).join(', ')}\n`;
+    }
+
+    if (context.targetSchools && context.targetSchools.length > 0) {
+      prompt += `- Target Colleges: ${context.targetSchools.map(s => `${s.school_name} (${s.is_reach ? 'Reach' : s.is_match ? 'Match' : 'Safety'})`).join(', ')}\n`;
+    }
+
+    if (context.bragEntries && context.bragEntries.length > 0) {
+      prompt += `- Brag Sheet Activities (${context.bragEntries.length} logged): ${context.bragEntries.map(e => `"${e.title}" [${e.category}${e.position_role ? `, Role: ${e.position_role}` : ''}${e.hours_spent ? `, ${e.hours_spent}h` : ''}]`).join('; ')}\n`;
+    }
+
+    if (context.studentGoals && context.studentGoals.length > 0) {
+      prompt += `- Current Goals: ${context.studentGoals.map(g => `"${g.title}" (${g.goal_type}, ${g.status})`).join('; ')}\n`;
+    }
+
+    prompt += `\nLeverage this student context naturally whenever relevant: personalize college admissions advice, reference their enrolled classes, and connect homework to their target schools and goals!\n`;
+  }
+
+  return prompt;
+}
+
 // ─────────────────────────────────────────────────────────────
 // 1. AI Study Buddy Helper
 // ─────────────────────────────────────────────────────────────
 
-const STUDY_SUBJECT_KNOWLEDGE: Record<string, string[]> = {
-  math: [
-    "When tackling calculus or algebra problems, always work backwards from the target variable.",
-    "For geometry and trigonometry, sketching the triangle or unit circle with labeled quadrants eliminates 90% of sign errors.",
-    "Remember: Active recall with practice problems beats re-reading notes by 300% for math tests.",
-  ],
-  science: [
-    "In chemistry, always balance atoms first before looking at charges or oxidation numbers.",
-    "In biology, focus on process flowcharts (e.g. Cellular Respiration, Photosynthesis, Transcription -> Translation).",
-    "In physics, draw a Free Body Diagram (FBD) for every mechanics problem before writing down F = ma.",
-  ],
-  history: [
-    "For AP History (APUSH/WHAP/Euro), structure your LEQ/DBQ with: Contextualization -> Thesis (counter-argument + 2 claims) -> Evidence -> Synthesis.",
-    "Connect historical causes to long-term societal, economic, and political effects.",
-  ],
-  english: [
-    "Strong thesis formula: Although [Counterargument], [Topic] reveals [Claim 1] and [Claim 2] because [Significance].",
-    "Avoid passive voice; use strong analytical verbs like 'exemplifies', 'dismantles', 'underscores', and 'catalyzes'.",
-  ],
-};
+export function generateLocalStudyBuddyResponse(
+  userMessage: string,
+  history: ChatMessage[] = [],
+  context?: StudentAcademicContext
+): string {
+  const q = userMessage.toLowerCase().trim();
 
-export function generateLocalStudyBuddyResponse(userMessage: string, history: ChatMessage[] = []): string {
-  const q = userMessage.toLowerCase();
+  // 1. COLLEGE PREP / ADMISSIONS / REACH SCHOOLS / SCHOLARSHIPS
+  if (
+    q.includes('college') ||
+    q.includes('admission') ||
+    q.includes('reach school') ||
+    q.includes('target school') ||
+    q.includes('safety school') ||
+    q.includes('gpa') ||
+    q.includes('common app') ||
+    q.includes('acceptance') ||
+    q.includes('chances')
+  ) {
+    const gpaText = context?.gpaWeighted
+      ? `Weighted GPA of **${context.gpaWeighted.toFixed(2)}**${context.gpaUnweighted ? ` (Unweighted: **${context.gpaUnweighted.toFixed(2)}**)` : ''}`
+      : 'your current GPA';
 
-  // Test prep / planning
-  if (q.includes('test') || q.includes('exam') || q.includes('quiz') || q.includes('finals') || q.includes('midterm') || q.includes('plan')) {
-    return `### 📅 High-Impact Test Preparation Strategy
+    const schoolsList = context?.targetSchools && context.targetSchools.length > 0
+      ? context.targetSchools.map(s => `- **${s.school_name}** (${s.is_reach ? '🎯 Reach' : s.is_match ? '⚖️ Match' : '🛡️ Safety'}${s.acceptance_rate ? ` • ~${s.acceptance_rate}% acceptance` : ''})`).join('\n')
+      : '- *Tip: Add your dream schools in the College Prep tab to calculate customized admissions odds!*';
 
-Here is a step-by-step game plan tailored for your test:
+    const bragCount = context?.bragEntries?.length || 0;
+    const totalHours = (context?.bragEntries || []).reduce((acc, e) => acc + (e.hours_spent || 0), 0);
 
-1. **Phase 1: The Diagnostic Audit (Day 1)**
-   - Don't start by reading the textbook page 1. Take a practice quiz or do 5 random end-of-chapter problems.
-   - Separate topics into **Red** (no idea), **Yellow** (shaky/slow), and **Green** (mastered).
-   - Spend 80% of your initial study time on the **Red** topics.
+    return `### 🎓 Personalized College Admissions Strategy
 
-2. **Phase 2: Spaced Retrieval (Days 2 - 4)**
-   - Use the **Feynman Technique**: Explain the hardest concept out loud as if teaching a 6th grader without looking at notes.
-   - Use **25/5 Pomodoro intervals**: 25 min deep work, 5 min break away from screens.
+Looking at your academic profile: you have a ${gpaText} with **${bragCount} activities** logged in your Brag Sheet (${totalHours} total hours).
 
-3. **Phase 3: Simulated Exam Conditions (Day Before)**
-   - Do 1 full-length timed section under test conditions.
-   - Sleep at least 8 hours — REM sleep is when short-term study memories consolidate into permanent recall.
+#### 🏫 Your Target School Landscape
+${schoolsList}
 
-*What subject or chapters is this test on? Let me know and we can break down the exact problem types!*`;
+#### 🚀 3 Keys to Elevate Your College Application:
+1. **Develop an Extracurricular "Spike":**
+   Top universities look for *pointy* students who excel in a focused passion rather than generic "well-rounded" clubs. If you are STEM-focused, pair high course rigor (AP Calc / AP Chem) with an independent research project or national competition (like Regeneron STS or Congressional App Challenge).
+
+2. **Quantify Impact in Your Activities Section:**
+   Instead of writing *"Member of Coding Club"*, format as: *"Led 14 students in developing school event app; managed 80+ hours of team sprints"*. Admissions officers love numbers and measurable outcomes.
+
+3. **Explore High-Yield Opportunities in LunchLit 1.3:**
+   - Head over to the **College Prep tab** to browse **15+ Curated High School Internships** (NASA OSTEM, NIH, Bank of America Student Leaders).
+   - Check the **Competition Radar** for deadlines across USACO, AMC 10/12, DECA, and Scholastic Art & Writing!
+
+*Would you like me to review a specific college essay topic or help you craft a 4-year high school roadmap?*`;
   }
 
-  // Math help
-  if (q.includes('math') || q.includes('algebra') || q.includes('calculus') || q.includes('geometry') || q.includes('equation') || q.includes('derivative') || q.includes('integral')) {
-    return `### 📐 Math Breakdown & Guidance
+  // 2. BRAG SHEET / ACTIVITIES / RESUME / EXTRACURRICULARS
+  if (
+    q.includes('brag sheet') ||
+    q.includes('resume') ||
+    q.includes('extracurricular') ||
+    q.includes('activities') ||
+    q.includes('activity list') ||
+    q.includes('volunteer')
+  ) {
+    const entries = context?.bragEntries || [];
+    const bragSummary = entries.length > 0
+      ? entries.slice(0, 4).map(e => `- **${e.title}** (${e.category}${e.position_role ? ` • ${e.position_role}` : ''}${e.impact ? ` • *${e.impact}*` : ''})`).join('\n')
+      : 'You have not added entries to your Brag Sheet yet! Tap the **Brag Sheet tab** to start recording your wins.';
 
-When approaching math problem solving, follow this 4-step framework:
+    return `### 📋 Brag Sheet & Resume Optimization
 
-1. **Identify the Given & Target:** What numbers/functions are known, and what specific variable or state are you solving for?
-2. **Formula Check:** Is this quadratic, related rates, product rule, law of sines, or system of equations?
-3. **Step-by-Step Execution:**
-   - Keep each algebraic manipulation on its own clean line.
-   - Watch out for negative sign distributions — that's the #1 point deduction area.
-4. **Sanity Check:** Plug your answer back into the original equation, or verify if the magnitude and units make physical sense.
+Your Brag Sheet is the single most valuable tool for landing letters of recommendation, winning scholarships, and filling out the Common Application!
 
-*Paste or type the exact equation or problem statement you're stuck on, and I'll walk you through each step without just handing you the answer!*`;
+#### 📌 Your Current Highlights:
+${bragSummary}
+
+#### 💡 The 'X-Y-Z' Formula for Powerful Activity Descriptions:
+Transform every casual club or volunteer experience using Google's executive resume structure:
+> **"Accomplished [X], as measured by [Y], by doing [Z]"**
+
+- **Weak:** "Volunteered at local library tutoring kids."
+- **Strong:** "Mentored 12 middle school students in algebra weekly, resulting in a 1.2 letter-grade improvement across the semester."
+
+#### 🎯 Recommended Next Steps:
+- Identify if your profile is heavy in one area (e.g., athletics or academics) and lacks leadership or community impact.
+- Explore LunchLit's **Competition Finder** to turn an extracurricular interest into an award-winning milestone!`;
   }
 
-  // Memorization / vocabulary / flashcards
-  if (q.includes('memoriz') || q.includes('flashcard') || q.includes('vocab') || q.includes('remember')) {
-    return `### 🧠 Evidence-Based Memorization Tactics
+  // 3. COMPETITION & INTERNSHIP RECOMMENDATIONS
+  if (
+    q.includes('competition') ||
+    q.includes('internship') ||
+    q.includes('summer program') ||
+    q.includes('research') ||
+    q.includes('award') ||
+    q.includes('contest')
+  ) {
+    return `### 🏆 Top High School Competitions & Internships
 
-Rote memorization (re-reading over and over) has the lowest long-term retention rate. Here are the 3 top techniques proven by cognitive science:
+Here are the highest-prestige opportunities available for high schoolers, all indexed in LunchLit's new **v1.3 College Prep module**:
 
-1. **Blurting (Brain Dumping):**
-   - Read a page or vocabulary list for 4 minutes.
-   - Close the book, take a blank piece of paper, and write down *everything* you can remember from memory in 3 minutes.
-   - Open the book with a red pen and note what you missed.
+#### 🌟 Premier National Competitions:
+- **STEM & Research:** *Regeneron International Science and Engineering Fair (ISEF)* & *Science Talent Search (STS)*
+- **Coding & Tech:** *USA Computing Olympiad (USACO)* & *Congressional App Challenge*
+- **Math:** *AMC 10/12 & AIME* (American Mathematics Competitions)
+- **Business & Leadership:** *Diamond Challenge* & *DECA International Career Development*
+- **Writing & Humanities:** *Scholastic Art & Writing Awards* & *National Speech & Debate Tournament*
 
-2. **Mnemonic Linking & Memory Palaces:**
-   - Associate weird, vivid imagery or rhyming acronyms with key terms. The weirder the visual, the faster your hippocampus retrieves it.
+#### 💼 Prestigious High School Internships:
+- **NASA OSTEM:** Paid 10-week summer internships at NASA flight centers for students 16+.
+- **NIH HS-SIP:** Summer Biomedical Research Program working with government scientists.
+- **Bank of America Student Leaders:** 8-week paid summer internship + all-expenses-paid Washington D.C. summit.
+- **Microsoft Discovery Program:** 4-week tech workshop for graduating high school seniors.
 
-3. **Spaced Repetition Schedule:**
-   - Review 1 hour after learning -> next morning -> Day 3 -> Day 7.
-
-*Would you like me to quiz you on a set of terms right now? Just send me the list!*`;
+*Visit the **College Prep tab** in LunchLit to filter by field, compensation, and add deadlines directly to your task list with 1 tap!*`;
   }
 
-  // Focus / Pomodoro / motivation / procrastination
-  if (q.includes('focus') || q.includes('procrastinat') || q.includes('tired') || q.includes('distract') || q.includes('motivation')) {
-    return `### 🎯 Overcoming Procrastination & Entering Deep Focus
+  // 4. TEST PREP / EXAMS / QUIZZES / FINALS
+  if (
+    q.includes('test') ||
+    q.includes('exam') ||
+    q.includes('quiz') ||
+    q.includes('finals') ||
+    q.includes('midterm') ||
+    q.includes('cram')
+  ) {
+    const classes = context?.currentClasses?.map(c => c.class_name).join(', ') || 'your courses';
+
+    return `### 📅 High-Impact Exam Preparation Framework
+
+Here is a cognitive-science protocol to maximize retention for tests in ${classes}:
+
+1. **Step 1: The Diagnostic Audit (Day 1)**
+   - Don't start by re-reading notes (passive reading has <10% retention).
+   - Take a timed practice test or do 8 random end-of-chapter problems.
+   - Categorize mistakes: **Red** (conceptual gaps), **Yellow** (careless/speed errors), and **Green** (mastered).
+   - Spend 70% of your time attacking the Red topics first.
+
+2. **Step 2: The Feynman Technique (Days 2 - 3)**
+   - Take a blank sheet of paper.
+   - Explain the hardest concept out loud as if teaching a 6th grader without looking at notes.
+   - Whenever you stall or use jargon to hide confusion, reopen the textbook and re-learn the exact bottleneck.
+
+3. **Step 3: Dual-Paced Retrieval (Day Before)**
+   - Alternate 25 minutes of deep problem-solving with 5-minute rest breaks using the **Pomodoro Study Bar** on Today.
+   - Sleep 8+ hours: REM sleep is when synaptic memory consolidation locks in facts.
+
+*Tell me what specific subject or chapter you're studying, and I will generate 3 practice test questions for you!*`;
+  }
+
+  // 5. MATH (ALGEBRA, CALCULUS, GEOMETRY, STATS)
+  if (
+    q.includes('math') ||
+    q.includes('algebra') ||
+    q.includes('calculus') ||
+    q.includes('derivative') ||
+    q.includes('integral') ||
+    q.includes('geometry') ||
+    q.includes('trig') ||
+    q.includes('matrix') ||
+    q.includes('quadratic') ||
+    q.includes('solve') ||
+    q.includes('x =') ||
+    q.includes('equation')
+  ) {
+    return `### 📐 Math Problem-Solving Protocol
+
+To conquer any math problem systematically:
+
+1. **Deconstruct the Givens & Goal:**
+   - Write out every known quantity with its exact units.
+   - State the target variable clearly: *"I need to find \\(x\\)"* or *"I need \\(\\frac{dy}{dx}\\)"*.
+
+2. **Select the Master Principle:**
+   - **Calculus:** Is this Chain Rule, Product Rule, u-Substitution, or Integration by Parts?
+   - **Algebra:** Can you factor, complete the square, or apply the Quadratic Formula \\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\)?
+   - **Trigonometry:** Remember SOH-CAH-TOA and \\(\\sin^2(\\theta) + \\cos^2(\\theta) = 1\\).
+
+3. **Algebra Hygiene (Where 80% of points are lost):**
+   - Distribute negative signs carefully across parentheses: \\(-(a - b) = -a + b\\).
+   - Keep equal signs aligned down the page.
+
+*Paste or type the exact equation or problem statement you have, and I will walk you through each step!*`;
+  }
+
+  // 6. SCIENCE (PHYSICS, CHEMISTRY, BIOLOGY)
+  if (
+    q.includes('science') ||
+    q.includes('physics') ||
+    q.includes('chemistry') ||
+    q.includes('biology') ||
+    q.includes('chem') ||
+    q.includes('bio') ||
+    q.includes('force') ||
+    q.includes('cell') ||
+    q.includes('reaction')
+  ) {
+    return `### 🔬 Science Concept Mastery
+
+- **Physics:** Always begin by sketching a **Free Body Diagram (FBD)**. Label all active vectors: Gravity (\\(mg\\)), Normal Force (\\(F_N\\)), Friction (\\(f_k\\)), and Applied Force. Apply Newton's Second Law along each axis: \\(\\sum F_x = ma_x\\) and \\(\\sum F_y = ma_y\\).
+- **Chemistry:** Balance atoms first before charges. In stoichiometry, always convert into **moles** first via molar mass (\\(n = \\frac{m}{M}\\)), then apply the mole ratio from the balanced chemical equation.
+- **Biology:** Focus on input/output mechanisms rather than isolated flashcards. For example, in Cellular Respiration: Glycolysis (Cytoplasm) → Krebs Cycle (Mitochondrial Matrix) → Electron Transport Chain (Inner Membrane) yielding ~32 ATP.
+
+*What specific question or reaction are you working on? Send it over and we will solve it together!*`;
+  }
+
+  // 7. ENGLISH & ESSAYS
+  if (
+    q.includes('essay') ||
+    q.includes('thesis') ||
+    q.includes('english') ||
+    q.includes('writing') ||
+    q.includes('paragraph') ||
+    q.includes('prompt') ||
+    q.includes('hook')
+  ) {
+    return `### ✍️ High-Scoring Essay & Thesis Architecture
+
+Whether drafting an AP Literature essay or your Common App Personal Statement:
+
+1. **The Counterargument Thesis Formula:**
+   > *"Although [Acknowledged counter-perspective or historical context], [Author/Subject] utilizes [Literary Device / Method 1] and [Method 2] in order to reveal [Deeper universal significance or thematic truth]."*
+
+2. **The MEAL Paragraph Structure:**
+   - **Main Idea:** Clear topic sentence asserting an argument, not mere plot summary.
+   - **Evidence:** Concrete quote or historical evidence integrated smoothly into your own sentence.
+   - **Analysis:** 2-3 sentences explaining *why* specific diction or imagery reinforces your claim.
+   - **Link:** Connect back to the central thesis prompt.
+
+*Paste your working prompt, topic, or draft paragraph and I will provide sentence-by-sentence feedback!*`;
+  }
+
+  // 8. CODING & COMPUTER SCIENCE
+  if (
+    q.includes('code') ||
+    q.includes('coding') ||
+    q.includes('python') ||
+    q.includes('java') ||
+    q.includes('javascript') ||
+    q.includes('algorithm') ||
+    q.includes('function') ||
+    q.includes('bug') ||
+    q.includes('programming')
+  ) {
+    return `### 💻 Computer Science & Debugging Assistant
+
+When building programs or troubleshooting errors in Python, Java, or web tech:
+
+1. **Isolate the Stack Trace:** Read the exact line number and error type (*IndexOutOfBoundsException*, *TypeError*, *NullPointerException*).
+2. **Rubber Duck Debugging:** Trace variable states step-by-step before and after loop iterations using print statements or breakpoints.
+3. **Time & Space Complexity:** Always ask: *"Can this \\(O(n^2)\\) nested loop be solved in \\(O(n)\\) using a Hash Map or Set?"*
+
+*Paste your code snippet or programming problem and let's inspect the logic together!*`;
+  }
+
+  // 9. FOCUS & MOTIVATION
+  if (
+    q.includes('focus') ||
+    q.includes('procrastinat') ||
+    q.includes('tired') ||
+    q.includes('distract') ||
+    q.includes('lazy') ||
+    q.includes('motivation')
+  ) {
+    return `### 🎯 Instant Anti-Procrastination Protocol
 
 Here is the cognitive protocol to get into flow within 5 minutes:
 
-- **The 2-Minute Rule:** Tell yourself: *"I don't have to finish this entire assignment right now, I just have to open the document and write 2 sentences."* Once friction is broken, momentum takes over.
-- **Dopamine Shield:** Put your phone in another room or turn on Do Not Disturb. Every notification switches cognitive context and costs 23 minutes of focus recovery.
-- **Study Soundscapes:** Use LunchLit's built-in Pomodoro player with Lofi or Binaural 40Hz focus audio.
-- **Micro-Milestones:** Don't write "Study Chemistry" on your to-do list; write *"Complete problems #3, #4, and #5 on page 142"*.
+- **The 2-Minute Momentum Rule:** Tell yourself: *"I don't have to complete the whole assignment right now. I just have to open the file and type 2 sentences."* Once friction is broken, neurochemical momentum takes over.
+- **Dopamine Shield:** Put your phone in another room or turn on Airplane Mode. Every interruption switches cognitive context and costs 23 minutes of focus recovery.
+- **Tune into Lofi Girl:** Use LunchLit's built-in **Lofi Girl Radio** on the Today dashboard for steady background focus.
+- **Micro-Milestones:** Instead of "Study for finals", write down *"Solve questions #1 through #5 on page 42"*.
 
-Take a deep breath, pick your single most urgent micro-task, and let's tackle it right now!`;
+Pick your single most urgent micro-task, set a 25-minute timer, and let's crush it!`;
   }
 
-  // Essay / writing / English
-  if (q.includes('essay') || q.includes('thesis') || q.includes('english') || q.includes('writing') || q.includes('paragraph') || q.includes('prompt')) {
-    return `### ✍️ Essay & Thesis Construction Guide
+  // 10. GENERAL / COMPREHENSIVE INTELLIGENT DEFAULT
+  const studentName = context?.fullName ? ` ${context.fullName}` : '';
+  const classesMention = context?.currentClasses && context.currentClasses.length > 0
+    ? `Your active courses: **${context.currentClasses.map(c => c.class_name).join(', ')}**`
+    : 'All middle & high school subjects';
 
-A standout high school/AP essay succeeds on its thesis and analytical commentary:
-
-1. **The 'So What?' Thesis Formula:**
-   - **Although** [Opposing viewpoint / context],
-   - **[Author/Subject] utilizes** [Method/Device 1] and [Method/Device 2]
-   - **In order to reveal** [Specific deeper meaning or universal truth].
-
-2. **The Paragraph Architecture (CEAL / MEAL):**
-   - **Claim:** Topic sentence that asserts a sub-claim of your thesis (no plain plot summary).
-   - **Evidence:** Concrete quote or historical evidence smoothly embedded into your own sentence.
-   - **Analysis:** 2-3 sentences explaining *how* the specific word choices or historical factors generate the effect.
-   - **Link:** Tie back directly to the overarching thesis prompt.
-
-*Paste your essay prompt or working thesis draft and I will provide actionable feedback to level it up!*`;
-  }
-
-  // Default encouraging study response
   return `### 💡 LunchLit AI Study Buddy
 
-I'm ready to help you succeed! Here are some of the ways we can work together:
+Hey${studentName}! I am here to help you excel academically and prepare for college. ${classesMention}.
 
-- **Step-by-step problem solver:** Send me a tough question from your homework in Math, Chemistry, Physics, or Biology.
-- **Essay thesis & outline review:** Share your writing prompt or topic, and we'll craft an argumentative thesis.
-- **Test prep schedule:** Tell me what exams you have coming up and how many days you have to prepare.
-- **Concept explanations:** Ask me to explain any topic "like I'm 10" or "for an AP/Honors student".
+Here is what we can do together right now:
+- **📐 Homework Problem Solving:** Paste any difficult math, science, or physics problem for a step-by-step walkthrough.
+- **🎯 College Admissions Audit:** Ask *"What are my college chances?"* and I will evaluate your GPA and reach schools!
+- **📝 Brag Sheet Optimization:** Ask *"How can I improve my extracurriculars?"* to turn activities into leadership spikes.
+- **✍️ Essay Thesis & Outline:** Share a prompt or draft to receive constructive feedback.
+- **🏆 Competitions & Internships:** Ask for top opportunities in STEM, coding, business, or arts for your grade level.
 
-What subject or assignment are you working on today?`;
+What would you like to tackle today?`;
 }
 
 // ─────────────────────────────────────────────────────────────

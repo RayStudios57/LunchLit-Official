@@ -50,10 +50,11 @@ export function CollegePredictor() {
   const [prediction, setPrediction] = useState<PredictionResult | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
-  const totalHours = entries.reduce((sum, e) => sum + (e.hours_spent || 0), 0);
-  const awardCount = entries.filter(e => e.category === 'award' || e.category === 'academic').length;
-  const leadershipCount = entries.filter(e => e.category === 'leadership').length;
-  const activityCount = entries.length;
+  const safeEntries = entries || [];
+  const totalHours = safeEntries.reduce((sum, e) => sum + (e?.hours_spent || 0), 0);
+  const awardCount = safeEntries.filter(e => e?.category === 'award' || e?.category === 'academic').length;
+  const leadershipCount = safeEntries.filter(e => e?.category === 'leadership').length;
+  const activityCount = safeEntries.length;
 
   const calculatePrediction = () => {
     if (!schoolName.trim()) return;

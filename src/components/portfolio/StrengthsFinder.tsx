@@ -22,17 +22,19 @@ interface CareerPath {
   reason: string;
 }
 
-function analyzeStrengths(entries: any[], academics: any): { topStrengths: Strength[]; suggestedPaths: CareerPath[] } {
+function analyzeStrengths(entries: any[] = [], academics: any): { topStrengths: Strength[]; suggestedPaths: CareerPath[] } {
+  const safeEntries = entries || [];
   const categoryHours: Record<string, number> = {};
   const categoryCount: Record<string, number> = {};
   
-  entries.forEach(e => {
+  safeEntries.forEach(e => {
+    if (!e) return;
     categoryHours[e.category] = (categoryHours[e.category] || 0) + (e.hours_spent || 0);
     categoryCount[e.category] = (categoryCount[e.category] || 0) + 1;
   });
 
   const totalHours = Object.values(categoryHours).reduce((s, v) => s + v, 0);
-  const totalEntries = entries.length;
+  const totalEntries = safeEntries.length;
   
   const strengths: Strength[] = [];
 

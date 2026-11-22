@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useTasks } from '@/hooks/useTasks';
 import { useBragSheet } from '@/hooks/useBragSheet';
 import { useWorkouts } from '@/hooks/useWorkouts';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { toast } from 'sonner';
 import {
   OWNER_EMAIL,
@@ -169,43 +169,104 @@ export function useAchievements() {
 
   const isOwner = isOwnerEmail(user?.email);
 
+  // Local storage cache to guarantee achievements never loop or disappear
+  const storageKey = user ? `lunchlit_unlocked_badges_${user.id}` : 'lunchlit_unlocked_badges_guest';
+  const getStoredBadges = (): string[] => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const inFlightBadges = useRef(new Set<string>());
+  const notifiedBadges = useRef(new Set<string>(getStoredBadges()));
+
   const { data: dbUnlocked = [], isLoading } = useQuery({
     queryKey: ['achievements', user?.id],
     queryFn: async () => {
-      if (!user) return [];
-      const { data, error } = await supabase
-        .from('user_achievements')
-        .select('*')
-        .eq('user_id', user.id);
-      if (error) throw error;
-      return data.map(d => d.badge_key);
+      if (!user) return getStoredBadges();
+      try {
+        const { data, error } = await supabase
+          .from('user_achievements')
+          .select('badge_key')
+          .eq('user_id', user.id);
+        if (error) {
+          console.warn('Could not fetch user achievements from Supabase, using local cache:', error.message);
+          return getStoredBadges();
+        }
+        const dbKeys = (data || []).map(d => d.badge_key);
+        // Sync with local cache
+        const merged = Array.from(new Set([...dbKeys, ...getStoredBadges()]));
+        localStorage.setItem(storageKey, JSON.stringify(merged));
+        return merged;
+      } catch {
+        return getStoredBadges();
+      }
     },
     enabled: !!user,
   });
 
-  // Owner override: every badge is unlocked from the start
-  const unlocked = useMemo(
-    () => (isOwner ? ALL_BADGE_KEYS : dbUnlocked),
-    [isOwner, dbUnlocked]
-  );
+  // Combine DB + local cache
+  const combinedUnlocked = useMemo(() => {
+    if (isOwner) return ALL_BADGE_KEYS;
+    const local = getStoredBadges();
+    return Array.from(new Set([...(dbUnlocked || []), ...local]));
+  }, [isOwner, dbUnlocked]);
 
   const unlockBadge = useMutation({
     mutationFn: async (badgeKey: string) => {
-      if (!user) throw new Error('Not authenticated');
-      const { error } = await supabase
-        .rpc('award_achievement', { _user_id: user.id, _badge_key: badgeKey });
-      if (error && !error.message.includes('duplicate')) throw error;
-    },
-    onSuccess: (_, badgeKey) => {
-      queryClient.invalidateQueries({ queryKey: ['achievements'] });
-      const badge = ALL_BADGES_INCLUDING_MASTER.find(b => b.key === badgeKey);
-      if (badge) {
-        toast.success(`${badge.icon} Badge unlocked: ${badge.name}!`);
+      // Always store locally first so it immediately persists and never loops
+      const stored = getStoredBadges();
+      if (!stored.includes(badgeKey)) {
+        stored.push(badgeKey);
+        localStorage.setItem(storageKey, JSON.stringify(stored));
       }
+      inFlightBadges.current.add(badgeKey);
+
+      if (!user) return badgeKey;
+
+      try {
+        // Attempt award_achievement RPC
+        const { error: rpcError } = await supabase
+          .rpc('award_achievement', { _user_id: user.id, _badge_key: badgeKey });
+        
+        if (rpcError) {
+          // If RPC doesn't exist or fails, attempt direct insert
+          await supabase
+            .from('user_achievements')
+            .upsert({ user_id: user.id, badge_key: badgeKey }, { onConflict: 'user_id,badge_key' });
+        }
+      } catch (err) {
+        console.warn('Achievement persistence error (persisted locally):', err);
+      }
+      return badgeKey;
+    },
+    onSuccess: (badgeKey) => {
+      // Optimistically update React Query cache so re-renders see the badge immediately
+      queryClient.setQueryData(['achievements', user?.id], (old: string[] = []) => {
+        return Array.from(new Set([...old, badgeKey]));
+      });
+
+      // Show toast only ONCE per badge
+      if (!notifiedBadges.current.has(badgeKey)) {
+        notifiedBadges.current.add(badgeKey);
+        const badge = ALL_BADGES_INCLUDING_MASTER.find(b => b.key === badgeKey);
+        if (badge) {
+          toast.success(`${badge.icon} Badge unlocked: ${badge.name}!`, {
+            description: badge.description,
+            duration: 4000,
+          });
+        }
+      }
+    },
+    onError: (err, badgeKey) => {
+      console.warn(`Badge ${badgeKey} unlock handled locally:`, err);
     },
   });
 
-  const completedTasks = tasks.filter(t => t.is_completed).length;
+  const completedTasks = (tasks || []).filter(t => t.is_completed).length;
   const uniqueWorkoutDays = useMemo(() => {
     const days = new Set((logs || []).map((l: { created_at?: string; date?: string }) => (l.created_at || l.date || '').slice(0, 10)).filter(Boolean));
     return days.size;
@@ -213,34 +274,47 @@ export function useAchievements() {
 
   const context: BadgeContext = useMemo(() => ({
     completedTasks,
-    totalTasks: tasks.length,
+    totalTasks: (tasks || []).length,
     bragEntries: entries?.length || 0,
-    totalWorkouts: logs.length,
-    workoutStreak: dayStreak,
+    totalWorkouts: (logs || []).length,
+    workoutStreak: dayStreak || 0,
     taskStreak: recordTaskStreak(completedTasks),
     wellnessDays: uniqueWorkoutDays,
     pomodoroSessions: parseInt(localStorage.getItem('lunchlit_pomodoro_total_sessions') || '0', 10),
   }), [tasks, entries, logs, dayStreak, completedTasks, uniqueWorkoutDays]);
 
-  // Auto-check for new badges
+  // Auto-check for new badges without infinite looping
   useEffect(() => {
     if (!user || isLoading || isOwner) return;
+
+    const unlockedSet = new Set(combinedUnlocked);
+
     BADGES.forEach(badge => {
-      if (!dbUnlocked.includes(badge.key) && badge.check(context)) {
+      if (
+        !unlockedSet.has(badge.key) &&
+        !inFlightBadges.current.has(badge.key) &&
+        !notifiedBadges.current.has(badge.key) &&
+        badge.check(context)
+      ) {
+        inFlightBadges.current.add(badge.key);
+        notifiedBadges.current.add(badge.key);
         unlockBadge.mutate(badge.key);
       }
     });
-    // Master badge: ALL regular badges unlocked AND secret code redeemed
-    const allRegularUnlocked = BADGES.every(b => dbUnlocked.includes(b.key));
-    if (allRegularUnlocked && isCodeRedeemed() && !dbUnlocked.includes(MASTER_BADGE.key)) {
+
+    // Master badge check
+    const allRegularUnlocked = BADGES.every(b => unlockedSet.has(b.key) || notifiedBadges.current.has(b.key));
+    if (allRegularUnlocked && isCodeRedeemed() && !unlockedSet.has(MASTER_BADGE.key) && !inFlightBadges.current.has(MASTER_BADGE.key)) {
+      inFlightBadges.current.add(MASTER_BADGE.key);
+      notifiedBadges.current.add(MASTER_BADGE.key);
       unlockBadge.mutate(MASTER_BADGE.key);
     }
-  }, [context, dbUnlocked, user, isLoading, isOwner, unlockBadge]);
+  }, [context, combinedUnlocked, user, isLoading, isOwner]);
 
-  const hasMaster = isOwner || unlocked.includes(MASTER_BADGE.key);
+  const hasMaster = isOwner || combinedUnlocked.includes(MASTER_BADGE.key);
 
   return {
-    unlocked,
+    unlocked: combinedUnlocked,
     badges: BADGES,
     allBadges: ALL_BADGES_INCLUDING_MASTER,
     masterBadge: MASTER_BADGE,

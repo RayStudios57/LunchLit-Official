@@ -3,7 +3,6 @@ import { Header } from '@/components/Header';
 import { usePresenceBroadcast } from '@/hooks/usePresence';
 import { TodayView } from '@/components/TodayView';
 import { WellnessView } from '@/components/wellness/WellnessView';
-import { StudyHallsRealtime } from '@/components/StudyHallsRealtime';
 import { TutorSection } from '@/components/TutorSection';
 import { PlannerView } from '@/components/planner/PlannerView';
 import { TasksView } from '@/components/tasks/TasksView';
@@ -26,6 +25,7 @@ import { useProfile } from '@/hooks/useProfile';
 import { useGradeProgression } from '@/hooks/useGradeProgression';
 import { Helmet } from 'react-helmet';
 import { LandingPage } from '@/components/landing/LandingPage';
+import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { useNavigate } from 'react-router-dom';
 import { PhoneSidebarNav } from '@/components/navigation/PhoneSidebarNav';
 import { MobileBottomNav } from '@/components/navigation/MobileBottomNav';
@@ -63,6 +63,9 @@ const Index = () => {
   const [showTutorial, setShowTutorial] = useState(false);
   const [phoneNavOpen, setPhoneNavOpen] = useState(false);
   const [navLayout, setNavLayoutState] = useState<NavLayout>(getNavLayout());
+  const [hasEntered, setHasEntered] = useState<boolean>(() => {
+    return sessionStorage.getItem('lunchlit_entered') === 'true';
+  });
 
   useEffect(() => {
     const handler = () => setNavLayoutState(getNavLayout());
@@ -91,6 +94,18 @@ const Index = () => {
       }
     }
   }, [user, profile]);
+
+  // Show official landing page for first-time unauthenticated visitors
+  if (!authLoading && !user && !hasEntered) {
+    return (
+      <LandingPage
+        onGetStarted={() => {
+          sessionStorage.setItem('lunchlit_entered', 'true');
+          setHasEntered(true);
+        }}
+      />
+    );
+  }
 
 
 
@@ -139,15 +154,10 @@ const Index = () => {
               <WellnessView />
             </AuthOverlay>
           )}
-          {activeTab === 'study' && (
-            <AuthOverlay isAuthenticated={!!user}>
-              <StudyHallsRealtime />
-            </AuthOverlay>
-          )}
           {activeTab === 'tutor' && (
-            <AuthOverlay isAuthenticated={!!user}>
+            <ErrorBoundary fallbackTitle="Tutoring Community Poll">
               <TutorSection />
-            </AuthOverlay>
+            </ErrorBoundary>
           )}
           {activeTab === 'planner' && (
             <AuthOverlay isAuthenticated={!!user}>
@@ -170,7 +180,9 @@ const Index = () => {
             </AuthOverlay>
           )}
           {activeTab === 'portfolio' && (
-            <StudentPortfolioView />
+            <ErrorBoundary fallbackTitle="College Prep Module">
+              <StudentPortfolioView />
+            </ErrorBoundary>
           )}
           {activeTab === 'profiles' && (
             <AuthOverlay isAuthenticated={!!user}>

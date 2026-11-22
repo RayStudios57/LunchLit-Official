@@ -39,7 +39,6 @@ const allTabs = [
   { id: 'portfolio' as const, label: 'College Prep', icon: Target },
   { id: 'tasks' as const, label: 'Tasks', icon: CheckSquare },
   { id: 'discuss' as const, label: 'Community', icon: Users },
-  { id: 'study' as const, label: 'Study Hall', icon: BookOpen },
   { id: 'chat' as const, label: 'AI Chat', icon: MessageCircle },
   { id: 'tutor' as const, label: 'Tutors', icon: GraduationCap },
   { id: 'profiles' as const, label: 'Friends', icon: Users },

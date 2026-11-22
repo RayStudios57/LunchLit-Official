@@ -12,7 +12,18 @@ import { dummyChatHistory } from '@/data/presentationDummyData';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { generateLocalStudyBuddyResponse, getStoredGeminiKey } from '@/lib/aiService';
+import { useProfile } from '@/hooks/useProfile';
+import { useBragSheet } from '@/hooks/useBragSheet';
+import { useBragSheetAcademics } from '@/hooks/useBragSheetAcademics';
+import { useTargetSchools } from '@/hooks/useTargetSchools';
+import { useStudentGoals } from '@/hooks/useStudentGoals';
+import { useClassSchedule } from '@/hooks/useClassSchedule';
+import {
+  generateLocalStudyBuddyResponse,
+  getStoredGeminiKey,
+  buildStudentSystemPrompt,
+  StudentAcademicContext,
+} from '@/lib/aiService';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -31,6 +42,13 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/study-chat`;
 export function ChatBot() {
   const { user } = useAuth();
   const { isPresentationMode } = usePresentationMode();
+  const { profile } = useProfile();
+  const { entries } = useBragSheet();
+  const { academics } = useBragSheetAcademics();
+  const { schools } = useTargetSchools();
+  const { goals } = useStudentGoals();
+  const { classes } = useClassSchedule();
+
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -38,6 +56,41 @@ export function ChatBot() {
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+
+  const studentContext: StudentAcademicContext = {
+    fullName: profile?.full_name || undefined,
+    gradeLevel: profile?.grade_level || undefined,
+    gpaWeighted: academics?.gpa_weighted ?? null,
+    gpaUnweighted: academics?.gpa_unweighted ?? null,
+    testScores: academics?.test_scores || [],
+    bragEntries: (entries || []).map(e => ({
+      title: e.title,
+      category: e.category,
+      impact: e.impact,
+      hours_spent: e.hours_spent,
+      position_role: e.position_role,
+    })),
+    targetSchools: (schools || []).map(s => ({
+      school_name: s.school_name,
+      is_reach: s.is_reach,
+      is_match: s.is_match,
+      is_safety: s.is_safety,
+      acceptance_rate: s.acceptance_rate,
+      notes: s.notes,
+    })),
+    studentGoals: (goals || []).map(g => ({
+      title: g.title,
+      goal_type: g.goal_type,
+      status: g.status,
+      priority: g.priority,
+      target_date: g.target_date,
+    })),
+    currentClasses: (classes || []).map(c => ({
+      class_name: c.class_name,
+      teacher_name: c.teacher_name,
+      period_number: c.period_number,
+    })),
+  };
 
   // Fetch past chat sessions from DB
   const { data: dbChatSessions = [] } = useQuery({
@@ -147,7 +200,7 @@ export function ChatBot() {
               parts: [{ text: m.content }]
             })),
             systemInstruction: {
-              parts: [{ text: "You are LunchLit's AI Study Buddy - a friendly, encouraging tutor for middle and high school students. Guide students step-by-step with analogies and clear bullet points." }]
+              parts: [{ text: buildStudentSystemPrompt(studentContext) }]
             }
           })
         });
@@ -238,7 +291,7 @@ export function ChatBot() {
     // 3. Guaranteed intelligent local study assistant fallback
     if (!edgeSuccess) {
       const latestUserMsg = userMessages[userMessages.length - 1]?.content || '';
-      const fallbackResponse = generateLocalStudyBuddyResponse(latestUserMsg, userMessages);
+      const fallbackResponse = generateLocalStudyBuddyResponse(latestUserMsg, userMessages, studentContext);
       await simulateLocalStream(fallbackResponse);
     }
   };
@@ -289,52 +342,55 @@ export function ChatBot() {
   };
 
   const quickPrompts = [
-    { text: "How do I study for a math test?", icon: "📐" },
-    { text: "Help me plan for my history exam next week", icon: "📚" },
-    { text: "What's the best way to memorize vocabulary?", icon: "🔤" },
-    { text: "How can I stay focused while studying?", icon: "🎯" },
+    { text: "🎯 Analyze my college admission chances based on my Brag Sheet & GPA", icon: "🎓" },
+    { text: "📋 Review my extracurriculars and recommend high school internships", icon: "💼" },
+    { text: "🏆 What competitions should I enter to strengthen my college application?", icon: "🏆" },
+    { text: "📐 Help me step-by-step with my math or science homework", icon: "📐" },
+    { text: "📚 Give me a personalized study schedule for my upcoming exams", icon: "📅" },
+    { text: "✍️ Help me brainstorm and outline my college admissions essay", icon: "✍️" },
   ];
-
-  if (!user) {
-    return (
-      <div className="text-center py-16">
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-info/20 to-primary/20 flex items-center justify-center mx-auto mb-6">
-          <Bot className="h-10 w-10 text-info" />
-        </div>
-        <h2 className="font-display text-2xl font-bold mb-2">Meet Your AI Study Buddy</h2>
-        <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-          Get personalized study tips, homework help, and test preparation advice. Sign in to start chatting!
-        </p>
-        <Button asChild>
-          <Link to="/auth">
-            <LogIn className="h-4 w-4 mr-2" />
-            Sign In
-          </Link>
-        </Button>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold mb-1 flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-info" />
-            AI Study Buddy
+            <Sparkles className="h-6 w-6 text-primary" />
+            AI Study & College Buddy
           </h2>
-          <p className="text-muted-foreground">Get help with studying, homework, and test prep</p>
+          <p className="text-muted-foreground text-sm">
+            Personalized guidance for classes, test prep, Brag Sheet reviews, and college admissions.
+          </p>
+          {user && (entries.length > 0 || schools.length > 0 || academics?.gpa_unweighted) && (
+            <div className="flex items-center gap-2 mt-2 text-xs text-primary font-medium bg-primary/10 px-2.5 py-1 rounded-full w-fit">
+              <span>🎓 Context Active:</span>
+              <span>
+                {academics?.gpa_unweighted ? `GPA: ${academics.gpa_unweighted} • ` : ''}
+                {entries.length} Brag Sheet entries • {schools.length} Target Schools
+              </span>
+            </div>
+          )}
         </div>
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setShowHistory(!showHistory)}
-            className="gap-2"
-          >
-            <History className="h-4 w-4" />
-            Past Chats
-          </Button>
+          {!user && (
+            <Button variant="outline" size="sm" asChild className="gap-1.5 text-xs">
+              <Link to="/auth">
+                <LogIn className="h-3.5 w-3.5" />
+                Sign In to Save Chats
+              </Link>
+            </Button>
+          )}
+          {user && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowHistory(!showHistory)}
+              className="gap-2"
+            >
+              <History className="h-4 w-4" />
+              Past Chats
+            </Button>
+          )}
           {messages.length > 0 && (
             <Button
               variant="outline"
@@ -457,10 +513,26 @@ export function ChatBot() {
           </ScrollArea>
 
           {/* Input Area */}
-          <div className="p-4 border-t border-border">
+          <div className="p-4 border-t border-border space-y-3">
+            {/* Quick Prompt Pills */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+              <span className="text-muted-foreground whitespace-nowrap text-[11px] font-medium pr-1">Try asking:</span>
+              {quickPrompts.slice(0, 4).map((p, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setInput(p.text)}
+                  className="whitespace-nowrap px-2.5 py-1 rounded-full bg-secondary/80 hover:bg-secondary text-secondary-foreground text-xs transition-colors border border-border/50 shrink-0 flex items-center gap-1"
+                >
+                  <span>{p.icon}</span>
+                  <span className="truncate max-w-[180px]">{p.text}</span>
+                </button>
+              ))}
+            </div>
+
             <div className="flex gap-2">
               <Input
-                placeholder="Ask about studying, homework, or test prep..."
+                placeholder="Ask about studying, college prep, ECs, or homework..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage()}
