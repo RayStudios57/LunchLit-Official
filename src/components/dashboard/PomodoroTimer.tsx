@@ -144,7 +144,7 @@ export function PomodoroTimer() {
           </Button>
         </div>
 
-        {/* Lofi Girl Radio Stream Player */}
+        {/* 24/7 Study Radio Stream Player */}
         <LofiGirlPlayer />
 
         {/* Working on Task */}

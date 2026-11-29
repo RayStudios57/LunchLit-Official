@@ -248,6 +248,146 @@ export const HIGH_SCHOOL_COMPETITIONS: Competition[] = [
     url: 'https://www.biotechinstitute.org/biogeneius/',
     tags: ['Biotech', 'Genomics', 'Bio International', 'Lab Research'],
   },
+  {
+    id: 'usabo-biology',
+    title: 'USA Biology Olympiad (USABO)',
+    organizer: 'Center for Excellence in Education (CEE)',
+    category: 'stem',
+    format: 'individual',
+    tier: 'Premier / Tier 1',
+    prizes: 'National Team medals, CEE National Finals, and International Biology Olympiad (IBO) selection',
+    deadline: 'Registration in November - December; Semifinals in March',
+    gradeLevel: 'Grades 9 - 12 (Free registration options available)',
+    description: 'The premier biology competition in the US. Over 10,000 students take the rigorous Open Exam testing cell biology, plant physiology, animal genetics, ethology, and ecology.',
+    url: 'https://www.usabo-trc.org/',
+    tags: ['Biology', 'Olympiad', 'Pre-Med', 'Genetics', 'Tier 1', 'IBO'],
+  },
+  {
+    id: 'usnco-chemistry',
+    title: 'U.S. National Chemistry Olympiad (USNCO)',
+    organizer: 'American Chemical Society (ACS)',
+    category: 'stem',
+    format: 'individual',
+    tier: 'Premier / Tier 1',
+    prizes: 'National Study Camp at US Air Force Academy & International Chemistry Olympiad (IChO)',
+    deadline: 'Local sections test in March -> National Exam in April',
+    gradeLevel: 'High school students under 20 years old',
+    description: 'Multi-tiered chemistry competition organized by the American Chemical Society. Tests organic chemistry, thermodynamics, kinetics, and laboratory synthesis skills.',
+    url: 'https://www.acs.org/education/students/highschool/olympiad.html',
+    tags: ['Chemistry', 'ACS', 'Olympiad', 'Laboratory', 'Tier 1', 'IChO'],
+  },
+  {
+    id: 'usapho-physics',
+    title: 'U.S. Physics Olympiad (USAPhO) & F=ma Contest',
+    organizer: 'American Association of Physics Teachers (AAPT)',
+    category: 'stem',
+    format: 'individual',
+    tier: 'Premier / Tier 1',
+    prizes: 'U.S. Physics Team Training Camp & International Physics Olympiad (IPhO)',
+    deadline: 'F=ma contest in February -> USAPhO exam in April',
+    gradeLevel: 'High school students in the United States',
+    description: 'The premier competitive physics series. Begins with the challenging 25-question F=ma mechanics contest, qualifying top scorers for the comprehensive calculus-based USAPhO exam.',
+    url: 'https://aapt.org/physicsteam/',
+    tags: ['Physics', 'Mechanics', 'Calculus', 'Olympiad', 'Tier 1', 'IPhO'],
+  },
+  {
+    id: 'wharton-investment-comp',
+    title: 'Wharton Global High School Investment Competition',
+    organizer: 'Wharton School, University of Pennsylvania',
+    category: 'business',
+    format: 'team',
+    tier: 'International',
+    prizes: 'Global Finale at Wharton Philadelphia, trophy, and international prestige',
+    deadline: 'Team registration in September -> Competition runs Oct - Dec',
+    gradeLevel: 'High school students ages 14 - 18 (Teams of 4-7)',
+    description: 'Free, 10-week global finance simulation. Student teams manage a $100,000 virtual portfolio using Wharton’s trading simulator to design a personalized investment strategy for a real-world case client.',
+    url: 'https://globalyouth.wharton.upenn.edu/investment-competition/',
+    tags: ['Wharton', 'UPenn', 'Finance', 'Investing', 'Stock Market', 'Free', 'Team'],
+  },
+  {
+    id: 'mit-think-scholars',
+    title: 'MIT THINK Scholars Program',
+    organizer: 'MIT Undergraduate Association & Faculty',
+    category: 'stem',
+    format: 'both',
+    tier: 'Premier / Tier 1',
+    prizes: '$1,000 project funding, MIT mentorship, and all-expenses-paid trip to MIT',
+    deadline: 'January 1 annually',
+    gradeLevel: 'High school students residing in the United States',
+    description: 'Unique educational initiative where students submit original STEM research proposals. Selected finalists receive weekly 1-on-1 mentorship from MIT researchers and $1,000 seed funding to build their projects.',
+    url: 'https://think.mit.edu/',
+    tags: ['MIT', 'Research Proposal', '$1,000 Grant', 'Mentorship', 'Free Trip'],
+  },
+  {
+    id: 'samsung-solve-for-tomorrow',
+    title: 'Samsung Solve for Tomorrow',
+    organizer: 'Samsung Electronics America',
+    category: 'stem',
+    format: 'team',
+    tier: 'National',
+    prizes: '$2M+ total school technology prize packages ($100k National Winner grants)',
+    deadline: 'November annually',
+    gradeLevel: 'Public school students in grades 6 - 12 with a faculty sponsor',
+    description: 'Nationwide challenge asking public school students to harness STEM skills to solve urgent issues in their local community, such as environmental sustainability, healthcare access, or public safety.',
+    url: 'https://www.samsung.com/us/solvefortomorrow/',
+    tags: ['Community Tech', 'Public Schools', '$100k Grants', 'STEM Innovation'],
+  },
+  {
+    id: 'breakthrough-junior-challenge',
+    title: 'Breakthrough Junior Challenge',
+    organizer: 'Breakthrough Prize Foundation & Khan Academy',
+    category: 'stem',
+    format: 'individual',
+    tier: 'International',
+    prizes: '$250,000 college scholarship, $100,000 school science lab, $50,000 teacher award',
+    deadline: 'June annually',
+    gradeLevel: 'Students ages 13 to 18 worldwide',
+    description: 'Global science video competition. Create an engaging, creative 2-minute video that explains an intricate theory or concept in life sciences, physics, or mathematics.',
+    url: 'https://breakthroughjuniorchallenge.org/',
+    tags: ['Video', 'Science Communication', '$250k Scholarship', 'Khan Academy'],
+  },
+  {
+    id: 'acsl-computer-science',
+    title: 'American Computer Science League (ACSL)',
+    organizer: 'ACSL Inc.',
+    category: 'coding',
+    format: 'both',
+    tier: 'National',
+    prizes: 'National trophies, medals, and qualification for the ACSL All-Star Finals',
+    deadline: '4 regular season contests (Dec, Feb, March, April) -> All-Star in May',
+    gradeLevel: 'Grades 3 - 12 (Junior, Intermediate, and Senior divisions)',
+    description: 'One of the oldest computer science competitions in the US. Each contest features theoretical questions (Boolean algebra, graph theory, data structures) and an algorithmic programming challenge.',
+    url: 'https://www.acsl.org/',
+    tags: ['Algorithms', 'Python', 'Boolean Logic', 'Graph Theory', 'Data Structures'],
+  },
+  {
+    id: 'hmun-model-un',
+    title: 'Harvard National High School Model UN (HMUN)',
+    organizer: 'Harvard International Relations Council',
+    category: 'debate',
+    format: 'both',
+    tier: 'International',
+    prizes: 'Best Delegate Gavels, Outstanding Delegation, and diplomacy awards',
+    deadline: 'Early registration in Autumn -> Conference in late January (Boston, MA)',
+    gradeLevel: 'High school students worldwide',
+    description: 'The world’s premier high school Model UN conference. Over 4,000 high school delegates from 50+ countries gather in Boston to debate complex global treaties, international law, and diplomatic crises.',
+    url: 'https://www.harvardmun.org/',
+    tags: ['Harvard', 'Model UN', 'Diplomacy', 'International Law', 'Boston', 'Debate'],
+  },
+  {
+    id: 'national-economics-challenge',
+    title: 'National Economics Challenge (NEC)',
+    organizer: 'Council for Economic Education (CEE)',
+    category: 'business',
+    format: 'team',
+    tier: 'National',
+    prizes: 'Cash awards, national titles, and national televised quiz bowl recognition',
+    deadline: 'State competitions in Spring -> National Finals in May',
+    gradeLevel: 'High school students in David Ricardo (intro) or Adam Smith (advanced) divisions',
+    description: 'The only national high school competition testing students’ knowledge of microeconomics, macroeconomics, international economics, and current global financial conditions.',
+    url: 'https://www.councilforeconed.org/national-economics-challenge/',
+    tags: ['Economics', 'AP Macro', 'AP Micro', 'Finance', 'Quiz Bowl', 'Team'],
+  },
 ];
 
 export function CompetitionFinder() {
@@ -308,7 +448,10 @@ export function CompetitionFinder() {
         const matchOrg = item.organizer.toLowerCase().includes(q);
         const matchDesc = item.description.toLowerCase().includes(q);
         const matchTags = item.tags.some((t) => t.toLowerCase().includes(q));
-        if (!matchTitle && !matchOrg && !matchDesc && !matchTags) return false;
+        const matchCat = item.category.toLowerCase().includes(q);
+        const matchTier = item.tier.toLowerCase().includes(q);
+        const matchPrizes = item.prizes.toLowerCase().includes(q);
+        if (!matchTitle && !matchOrg && !matchDesc && !matchTags && !matchCat && !matchTier && !matchPrizes) return false;
       }
 
       return true;
@@ -339,11 +482,11 @@ export function CompetitionFinder() {
               High School Competition Finder
             </h2>
             <Badge variant="secondary" className="text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30">
-              v1.3 New
+              v1.4 Snowday Radar
             </Badge>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
-            Stand out to college admissions: compete in premier Olympiads, science fairs, hackathons, business pitch challenges, and writing awards.
+            Stand out to college admissions: compete in 25+ premier Olympiads, science fairs, hackathons, business pitch challenges, and prestigious writing awards (Snowday indexed).
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground bg-card/80 px-3 py-1.5 rounded-xl border border-border">
@@ -357,7 +500,7 @@ export function CompetitionFinder() {
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search by competition name (e.g. Regeneron, USACO, AMC, DECA, Congressional)..."
+            placeholder="Search by name, subject, or prize (e.g. Regeneron, USACO, AMC, biology, robotics, Wharton, scholarship)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 h-10 text-sm bg-card"

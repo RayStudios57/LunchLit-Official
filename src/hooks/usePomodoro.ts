@@ -164,6 +164,11 @@ class PomodoroManager {
         this.handleTick();
       }
     });
+    window.addEventListener('focus', () => {
+      if (this.state.isRunning && this.state.targetEndTime) {
+        this.handleTick();
+      }
+    });
   }
 
   private setupStorageListener() {
@@ -194,13 +199,18 @@ class PomodoroManager {
 
   public subscribe(cb: (state: PomodoroState) => void): () => void {
     this.listeners.add(cb);
-    cb(this.state);
+    cb({ ...this.state });
     return () => this.listeners.delete(cb);
   }
 
   private notify(save = true) {
     if (save) this.saveState(false);
-    this.listeners.forEach(cb => cb(this.state));
+    const snapshot = { ...this.state };
+    this.listeners.forEach(cb => cb(snapshot));
+  }
+
+  public tick() {
+    this.handleTick();
   }
 
   private startTicker() {
@@ -246,19 +256,22 @@ class PomodoroManager {
     document.title = `(${timeFormatted}) ${icon} | LunchLit`;
   }
 
-  private handleTick() {
+  public handleTick() {
     if (!this.state.isRunning || !this.state.targetEndTime) return;
 
     const now = Date.now();
     const remaining = Math.max(0, Math.round((this.state.targetEndTime - now) / 1000));
-    this.state.timeLeft = remaining;
+    this.state = {
+      ...this.state,
+      timeLeft: remaining,
+    };
 
     this.updateTabTitle(remaining, this.state.mode, true);
 
     if (remaining <= 0) {
       this.handleComplete();
     } else {
-      this.notify();
+      this.notify(false);
     }
   }
 
@@ -280,7 +293,6 @@ class PomodoroManager {
 
     if (finishedMode === 'work') {
       const nextSessions = this.state.sessionsCompleted + 1;
-      this.state.sessionsCompleted = nextSessions;
       try {
         localStorage.setItem(getTodayKey(), String(nextSessions));
         const total = parseInt(localStorage.getItem('lunchlit_pomodoro_total_sessions') || '0', 10) + 1;
@@ -296,10 +308,14 @@ class PomodoroManager {
         });
       } catch {}
 
-      this.state.mode = nextMode;
-      this.state.timeLeft = POMODORO_DURATIONS[nextMode];
-      this.state.isRunning = false;
-      this.state.targetEndTime = null;
+      this.state = {
+        ...this.state,
+        sessionsCompleted: nextSessions,
+        mode: nextMode,
+        timeLeft: POMODORO_DURATIONS[nextMode],
+        isRunning: false,
+        targetEndTime: null,
+      };
     } else {
       try {
         toast.info('☕ Break finished! Ready to focus again?', {
@@ -307,10 +323,13 @@ class PomodoroManager {
         });
       } catch {}
 
-      this.state.mode = 'work';
-      this.state.timeLeft = POMODORO_DURATIONS.work;
-      this.state.isRunning = false;
-      this.state.targetEndTime = null;
+      this.state = {
+        ...this.state,
+        mode: 'work',
+        timeLeft: POMODORO_DURATIONS.work,
+        isRunning: false,
+        targetEndTime: null,
+      };
     }
 
     this.updateTabTitle(this.state.timeLeft, this.state.mode, false);
@@ -340,8 +359,11 @@ class PomodoroManager {
   public start() {
     if (this.state.isRunning) return;
     const now = Date.now();
-    this.state.isRunning = true;
-    this.state.targetEndTime = now + this.state.timeLeft * 1000;
+    this.state = {
+      ...this.state,
+      isRunning: true,
+      targetEndTime: now + this.state.timeLeft * 1000,
+    };
     this.startTicker();
     this.updateTabTitle(this.state.timeLeft, this.state.mode, true);
 
@@ -359,12 +381,16 @@ class PomodoroManager {
   public pause() {
     if (!this.state.isRunning) return;
     this.stopTicker();
+    let remaining = this.state.timeLeft;
     if (this.state.targetEndTime) {
-      const remaining = Math.max(0, Math.round((this.state.targetEndTime - Date.now()) / 1000));
-      this.state.timeLeft = remaining;
+      remaining = Math.max(0, Math.round((this.state.targetEndTime - Date.now()) / 1000));
     }
-    this.state.isRunning = false;
-    this.state.targetEndTime = null;
+    this.state = {
+      ...this.state,
+      timeLeft: remaining,
+      isRunning: false,
+      targetEndTime: null,
+    };
     this.updateTabTitle(this.state.timeLeft, this.state.mode, false);
     this.saveState(true);
     this.notify(false);
@@ -373,10 +399,13 @@ class PomodoroManager {
   public reset(newMode?: PomodoroMode) {
     this.stopTicker();
     const mode = newMode || this.state.mode;
-    this.state.mode = mode;
-    this.state.timeLeft = POMODORO_DURATIONS[mode];
-    this.state.isRunning = false;
-    this.state.targetEndTime = null;
+    this.state = {
+      ...this.state,
+      mode,
+      timeLeft: POMODORO_DURATIONS[mode],
+      isRunning: false,
+      targetEndTime: null,
+    };
     this.updateTabTitle(this.state.timeLeft, this.state.mode, false);
     this.saveState(true);
     this.notify(false);
@@ -387,25 +416,34 @@ class PomodoroManager {
   }
 
   public setSubject(subject: string) {
-    this.state.selectedSubject = subject;
+    this.state = {
+      ...this.state,
+      selectedSubject: subject,
+    };
     this.saveState(true);
     this.notify(false);
   }
 
   public setTaskId(taskId: string) {
-    this.state.selectedTaskId = taskId;
+    this.state = {
+      ...this.state,
+      selectedTaskId: taskId,
+    };
     this.saveState(true);
     this.notify(false);
   }
 
   public setAutoPlayAudio(val: boolean) {
-    this.state.autoPlayAudio = val;
+    this.state = {
+      ...this.state,
+      autoPlayAudio: val,
+    };
     this.saveState(true);
     this.notify(false);
   }
 
   public getState(): PomodoroState {
-    return this.state;
+    return { ...this.state };
   }
 }
 
@@ -421,9 +459,25 @@ export function usePomodoro() {
   });
 
   useEffect(() => {
-    const unsub = pomodoroManager.subscribe(setState);
+    const unsub = pomodoroManager.subscribe((newState) => {
+      setState({ ...newState });
+    });
     return unsub;
   }, []);
+
+  // Guaranteed active in-app timer heartbeat so the UI countdown never stalls or desyncs
+  useEffect(() => {
+    if (!state.isRunning || !state.targetEndTime) return;
+
+    // Check immediately on mount/focus
+    pomodoroManager.tick();
+
+    const interval = setInterval(() => {
+      pomodoroManager.tick();
+    }, 500);
+
+    return () => clearInterval(interval);
+  }, [state.isRunning, state.targetEndTime]);
 
   const requestNotificationPermission = useCallback(async () => {
     if (typeof window === 'undefined' || !('Notification' in window)) {

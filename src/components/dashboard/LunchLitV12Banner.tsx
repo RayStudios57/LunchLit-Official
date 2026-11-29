@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { X, Sparkles, Zap, Briefcase, Trophy, Bot, Shield, ArrowRight } from 'lucide-react';
+import { X, Sparkles, Snowflake, Briefcase, Trophy, Bot, ArrowRight, Radio } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
-// Floating academic & college prep symbols falling continuously across the banner
-const FOCUS_ITEMS = ['⚡', '🎓', '💼', '🏆', '🤖', '🛡️', '📚', '🌟', '🎯', '✨', '🚀', '🧠', '💡'];
+// Winter snowflakes drifting gently across the banner
+const SNOWFLAKES = ['❄', '❅', '❆', '✧', '✦', '❄️'];
 
 interface LunchLitV12BannerProps {
   onNavigate?: (tab: string) => void;
@@ -12,28 +12,30 @@ interface LunchLitV12BannerProps {
 
 export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
   const [visible, setVisible] = useState(false);
-  const [floaters, setFloaters] = useState<Array<{
+  const [snowflakes, setSnowflakes] = useState<Array<{
     id: number;
     left: number;
     delay: number;
-    emoji: string;
+    symbol: string;
     duration: number;
     size: number;
+    opacity: number;
   }>>([]);
 
   useEffect(() => {
-    const dismissed = localStorage.getItem('lunchlit_v13_banner_dismissed');
+    const dismissed = localStorage.getItem('lunchlit_v14_banner_dismissed');
     if (!dismissed) setVisible(true);
 
-    // Generate falling academic & college prep floaters
-    setFloaters(
-      Array.from({ length: 22 }, (_, i) => ({
+    // Generate gentle winter snowflakes
+    setSnowflakes(
+      Array.from({ length: 24 }, (_, i) => ({
         id: i,
         left: Math.random() * 96 + 2, // 2% to 98%
-        delay: Math.random() * 4,
-        emoji: FOCUS_ITEMS[Math.floor(Math.random() * FOCUS_ITEMS.length)],
-        duration: 4.5 + Math.random() * 4,
-        size: 16 + Math.random() * 14,
+        delay: Math.random() * 5,
+        symbol: SNOWFLAKES[Math.floor(Math.random() * SNOWFLAKES.length)],
+        duration: 6 + Math.random() * 6,
+        size: 13 + Math.random() * 12,
+        opacity: 0.35 + Math.random() * 0.45,
       }))
     );
   }, []);
@@ -42,27 +44,27 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
 
   const dismiss = () => {
     setVisible(false);
-    localStorage.setItem('lunchlit_v13_banner_dismissed', 'true');
+    localStorage.setItem('lunchlit_v14_banner_dismissed', 'true');
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-purple-500/10 to-amber-500/15 p-5 sm:p-6 mb-2 shadow-lg backdrop-blur-sm">
-      {/* Background Animated Floating Emojis */}
-      {floaters.map((f) => (
+    <div className="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-blue-600/10 to-indigo-500/15 p-5 sm:p-6 mb-3 shadow-lg backdrop-blur-sm">
+      {/* Background Animated Winter Snowflakes */}
+      {snowflakes.map((s) => (
         <span
-          key={f.id}
-          className="absolute pointer-events-none select-none animate-[confetti-fall_var(--d)_linear_infinite]"
+          key={s.id}
+          className="absolute pointer-events-none select-none text-cyan-200/80 animate-[confetti-fall_var(--d)_linear_infinite]"
           style={{
-            left: `${f.left}%`,
+            left: `${s.left}%`,
             top: '-15%',
-            fontSize: `${f.size}px`,
-            animationDelay: `${f.delay}s`,
-            opacity: 0.85,
-            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))',
-            ...({ '--d': `${f.duration}s` } as React.CSSProperties),
+            fontSize: `${s.size}px`,
+            animationDelay: `${s.delay}s`,
+            opacity: s.opacity,
+            filter: 'drop-shadow(0 2px 6px rgba(56, 189, 248, 0.3))',
+            ...({ '--d': `${s.duration}s` } as React.CSSProperties),
           }}
         >
-          {f.emoji}
+          {s.symbol}
         </span>
       ))}
 
@@ -80,43 +82,43 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
       {/* Banner Content */}
       <div className="relative z-10 flex flex-col items-center text-center gap-3">
         {/* Version Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-primary text-xs font-bold tracking-wide uppercase shadow-sm">
-          <Zap className="h-3.5 w-3.5 text-amber-500 animate-pulse" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-400 text-xs font-bold tracking-wide uppercase shadow-sm">
+          <Snowflake className="h-3.5 w-3.5 text-cyan-400 animate-spin" style={{ animationDuration: '8s' }} />
           <span>Major Update Released</span>
           <span className="text-muted-foreground">•</span>
-          <span className="text-foreground">v1.3</span>
+          <span className="text-cyan-200">v1.4 Winter Edition</span>
         </div>
 
         {/* Title */}
         <div className="flex items-center justify-center gap-2 flex-wrap">
-          <Sparkles className="h-6 w-6 text-amber-500 animate-bounce hidden sm:inline-block" />
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display bg-gradient-to-r from-primary via-purple-500 to-amber-500 bg-clip-text text-transparent">
-            LunchLit v1.3 — College Prep Overhaul
+          <Snowflake className="h-6 w-6 text-cyan-400 hidden sm:inline-block" />
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
+            LunchLit v1.4 — Winter Edition &amp; Opportunities
           </h2>
-          <Trophy className="h-6 w-6 text-amber-500 animate-bounce style-delay-200 hidden sm:inline-block" style={{ animationDelay: '0.2s' }} />
+          <Sparkles className="h-6 w-6 text-amber-300 style-delay-200 hidden sm:inline-block" />
         </div>
 
         {/* Description */}
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Supercharge your high school journey &amp; college applications: High School Internship Finder, High School Competition Radar, resilient Dual-Engine AI Study Buddy, verified Scholarships, and 1-tap Community Suggestions right from Today! 🚀🎓
+          Welcome to the Winter 1.4 release: Expanded High School Internships &amp; Competitions database, in-app synced Pomodoro Focus Beats, smartened Socratic AI Study Buddy, and verified Congressional App Challenge submission! ❄️🎓
         </p>
 
         {/* Feature Highlights Pills */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1 max-w-3xl">
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-border/80 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Briefcase className="w-3 h-3 text-primary" /> HS Internship Finder
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <Briefcase className="w-3 h-3 text-cyan-400" /> HS Internship Finder
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-border/80 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Trophy className="w-3 h-3 text-amber-500" /> HS Competition Finder
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <Trophy className="w-3 h-3 text-amber-400" /> HS Competition Radar
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-border/80 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Bot className="w-3 h-3 text-blue-500" /> Zero-Downtime AI Companion
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <Bot className="w-3 h-3 text-sky-400" /> Smart Socratic AI Buddy
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-border/80 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <span>💰</span> Verified Scholarships
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <Radio className="w-3 h-3 text-indigo-400" /> Focus Beats Study Radio
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-border/80 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <span>💡</span> Today Suggestions Box
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <span>🏛️</span> Congressional App Challenge
           </Badge>
         </div>
 
@@ -126,7 +128,7 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
             <Button
               size="sm"
               variant="default"
-              className="text-xs font-bold gap-1.5 h-8 px-3 rounded-lg shadow-md"
+              className="text-xs font-bold gap-1.5 h-8 px-3 rounded-lg shadow-md bg-cyan-600 hover:bg-cyan-500 text-white"
               onClick={() => onNavigate('portfolio')}
             >
               Explore College Prep <ArrowRight className="w-3.5 h-3.5" />
@@ -134,10 +136,10 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
             <Button
               size="sm"
               variant="outline"
-              className="text-xs font-medium h-8 px-3 rounded-lg bg-card/60 hover:bg-card"
+              className="text-xs font-medium h-8 px-3 rounded-lg bg-card/60 hover:bg-card border-cyan-500/30"
               onClick={() => onNavigate('chat')}
             >
-              Chat with AI Study Buddy
+              Ask AI Study Buddy
             </Button>
           </div>
         )}

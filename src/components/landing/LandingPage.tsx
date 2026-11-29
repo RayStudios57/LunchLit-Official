@@ -476,22 +476,22 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             </CardContent>
           </Card>
 
-          {/* Feature 4: Pomodoro & Lofi Girl */}
+          {/* Feature 4: Pomodoro & Study Radio */}
           <Card className="card-elevated border-border/80 bg-card hover:-translate-y-1 transition-all duration-300 group">
             <CardContent className="p-6 sm:p-7 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Timer className="w-6 h-6" />
               </div>
               <h3 className="font-display font-bold text-xl text-foreground">
-                Pomodoro Focus &amp; 24/7 Lofi Girl
+                Pomodoro Focus &amp; 24/7 Study Radio
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Supercharge your study sessions with clean intervals and the official Lofi Girl 24/7 chill radio player with customizable station presets.
+                Supercharge your study sessions with clean intervals and the built-in 24/7 lo-fi chill radio player with customizable station presets.
               </p>
               <ul className="text-xs text-foreground/80 space-y-1.5 pt-2 border-t border-border/50">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  Official Lofi Girl Beats stream &amp; sleep station
+                  24/7 Focus Beats stream &amp; ambient chill stations
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />

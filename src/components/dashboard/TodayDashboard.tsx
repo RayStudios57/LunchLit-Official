@@ -61,7 +61,7 @@ interface TodayDashboardProps {
 export function TodayDashboard({ onNavigate }: TodayDashboardProps) {
   return (
     <div className="space-y-6 pb-12 animate-fade-up">
-      {/* LunchLit v1.2 Animated Update Banner (Falling academic/focus emojis) */}
+      {/* LunchLit v1.4 Winter Banner */}
       <LunchLitV12Banner onNavigate={onNavigate} />
 
       {/* 1. Dynamic Hero Section: Active Class / Period Banner */}
@@ -750,7 +750,7 @@ function IntegratedStudyBar({ onNavigate }: { onNavigate: (tab: string) => void 
           </div>
         </div>
 
-        {/* Lofi Girl 24/7 Study Radio Embed */}
+        {/* 24/7 Study Beats Radio Embed */}
         <LofiGirlPlayer />
       </CardContent>
     </Card>

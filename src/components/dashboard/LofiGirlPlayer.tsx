@@ -16,20 +16,20 @@ export interface LofiStation {
 export const LOFI_STATIONS: LofiStation[] = [
   {
     id: 'jfKfPfyJRdk',
-    name: 'Lofi Girl: Study / Relax Beats',
-    description: 'The iconic 24/7 chillhop study radio with beats to relax and focus to',
+    name: 'Focus Study Beats: 24/7 Chill',
+    description: 'Continuous 24/7 lo-fi chill beats to relax, study, and maintain deep focus',
     emoji: '☕',
   },
   {
     id: 'rUxyKA_-Db4',
-    name: 'Lofi Girl: Sleep / Chill Beats',
-    description: 'Mellow, soft ambient lofi vibes for calming deep focus sessions',
+    name: 'Ambient Relax: Deep Focus Beats',
+    description: 'Mellow, soft ambient rhythms for calming deep focus and homework sessions',
     emoji: '🌙',
   },
   {
     id: '4xDzrJKXOOY',
-    name: 'Synthwave Boy: Chill / Game Beats',
-    description: 'Retro 80s synthwave chill rhythms for energetic focus',
+    name: 'Synthwave Chill: Upbeat Focus',
+    description: 'Retro synthwave chill rhythms for energetic problem solving',
     emoji: '🌆',
   },
   {
@@ -84,7 +84,7 @@ export function LofiGirlPlayer() {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-semibold text-xs sm:text-sm text-foreground flex items-center gap-1.5">
-                Lofi Girl Study Stream
+                Study Beats Radio
                 <Badge variant="secondary" className="text-[10px] bg-pink-500/15 text-pink-600 dark:text-pink-400 border-pink-500/30">
                   Live Radio
                 </Badge>
@@ -98,7 +98,7 @@ export function LofiGirlPlayer() {
               )}
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Official 24/7 stream • beats to relax/study to
+              Continuous 24/7 stream • beats to relax &amp; study to
             </p>
           </div>
         </div>
@@ -142,7 +142,7 @@ export function LofiGirlPlayer() {
             </Button>
           </div>
 
-          {/* Embedded Lofi Girl Player */}
+          {/* Embedded Study Radio Player */}
           <div className="relative overflow-hidden rounded-xl border border-border/80 bg-black/90 shadow-md aspect-video sm:h-52 w-full">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${currentStation.id}?autoplay=1&enablejsapi=1&origin=${encodeURIComponent(typeof window !== 'undefined' ? window.location.origin : '')}`}
@@ -165,5 +165,6 @@ export function LofiGirlPlayer() {
     </div>
   );
 }
+export const StudyRadioPlayer = LofiGirlPlayer;
 export default LofiGirlPlayer;
 

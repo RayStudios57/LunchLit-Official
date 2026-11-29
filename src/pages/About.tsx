@@ -12,15 +12,16 @@ const CURRENT_VERSION = '1.4';
 const changelogData = [
   {
     version: '1.4',
-    date: 'November 2026',
+    date: 'November 2026 (Winter Edition)',
     changes: [
-      '🏛️ Official Congressional App Challenge 2026 Showcase: Featured our nationwide U.S. House of Representatives STEM submission directly on the official landing page',
-      '🎓 Major College Prep Overhaul: High School Internship Finder with 15+ verified, top-tier internships (NASA OSTEM, NIH HS-SIP, Bank of America Student Leaders, Microsoft Discovery, US Senate Pages) and High School Competition Finder (Regeneron STS/ISEF, USACO, AMC, DECA, Congressional App Challenge)',
+      '❄️ Winter 1.4 Edition Banner: Elegant winter snowfall theme replacing floating emojis, celebrating the Congressional App Challenge submission',
+      '🎓 Snowday-Inspired Opportunity Database: Expanded High School Internship Finder to 30+ programs (NASA OSTEM/SEES, MIT PRIMES, RSI, Stanford SIMR, SEAP, JAX) and Competition Finder to 25+ premier Olympiads and challenges (USACO, AMC, USABO, USNCO, USAPhO, Wharton, MIT THINK)',
+      '⏱️ Flawless In-App Pomodoro Timer Sync: Fixed in-app countdown desync with immutable state distribution and real-time heartbeat ticker',
+      '🎧 Study Beats Radio Integration: 24/7 background focus audio streams with clean, unbranded radio presets (Focus Beats, Ambient Chill, Synthwave, Piano)',
+      '🤖 Smartened Socratic AI Study Buddy: Added step-by-step algebraic equation solvers, calculus derivatives, physics kinematics, stoichiometry, and essay hook generators',
+      '🏛️ Official Congressional App Challenge 2026 Showcase: Featured our nationwide U.S. House of Representatives STEM submission on the landing page',
       '🛡️ Hardened Security & Stability: Resolved null-safety in StrengthsFinder & safe numerical GPA parsing preventing unexpected runtime crashes',
       '🗳️ Real Community Tutoring Poll: Dynamic, un-seeded student voting system for shaping future LunchLit platform modules',
-      '🎧 Lofi Girl Chill Radio Integration: 24/7 background study music streams integrated directly into Pomodoro Focus sessions',
-      '🤖 Context-Aware AI Study Buddy: Directly synced with GPA, Brag Sheet activities, and target admissions schools',
-      '🧹 Streamlined UI: Removed obsolete guest demo buttons in favor of seamless 1-click platform launch',
     ],
   },
   {

@@ -246,6 +246,244 @@ export const HIGH_SCHOOL_INTERNSHIPS: Internship[] = [
     url: 'https://www.theinterngroup.com/virtual-internships/',
     tags: ['Global', 'Remote', 'Marketing', 'Business', 'Flex Hours'],
   },
+  {
+    id: 'mit-primes',
+    title: 'MIT PRIMES & PRIMES-USA Research Program',
+    organization: 'Massachusetts Institute of Technology (MIT)',
+    category: 'stem',
+    locationType: 'hybrid',
+    location: 'Cambridge, MA & Virtual nationwide',
+    compensation: 'Tuition-Free',
+    gradeLevel: 'High school sophomores and juniors',
+    deadline: 'Late November annually',
+    description: 'Year-long elite research program where gifted high school students work on unsolved advanced research problems in mathematics, computer science, and computational biology alongside MIT researchers.',
+    url: 'https://math.mit.edu/research/highschool/primes/',
+    tags: ['MIT', 'Mathematics', 'Computer Science', 'Algorithms', 'Research Paper', 'Prestigious'],
+  },
+  {
+    id: 'rsi-mit',
+    title: 'Research Science Institute (RSI)',
+    organization: 'Center for Excellence in Education (CEE) & MIT',
+    category: 'stem',
+    locationType: 'in-person',
+    location: 'MIT Campus, Cambridge, MA',
+    compensation: 'Tuition-Free',
+    gradeLevel: 'High School Rising Seniors (11th grade)',
+    deadline: 'Mid-January annually',
+    description: 'Universally recognized as the most prestigious summer STEM research program in the world. 100 students selected globally spend 6 weeks conducting independent research with top scientists and presenting formal theses.',
+    url: 'https://www.cee.org/programs/research-science-institute',
+    tags: ['CEE', 'MIT', 'Nobel Mentors', 'Cost-Free', 'Tier 1', 'STEM Research'],
+  },
+  {
+    id: 'stanford-simr',
+    title: 'Stanford Medicine Summer Research Program (SIMR)',
+    organization: 'Stanford University School of Medicine',
+    category: 'medicine',
+    locationType: 'in-person',
+    location: 'Stanford, CA',
+    compensation: 'Stipend',
+    gradeLevel: 'Current High School Juniors & Seniors (16+)',
+    deadline: 'Late February annually',
+    description: '8-week intensive medical research internship. Students conduct hands-on laboratory research with Stanford faculty in immunology, stem cell biology, cancer biology, neuroscience, and bioengineering ($500 - $2,500 stipend).',
+    url: 'https://simr.stanford.edu/',
+    tags: ['Stanford', 'Pre-Med', 'Immunology', 'Neuroscience', 'Bioengineering', 'Stipend'],
+  },
+  {
+    id: 'seap-navy',
+    title: 'Science and Engineering Apprenticeship Program (SEAP)',
+    organization: 'Office of Naval Research (DoN / DoD)',
+    category: 'stem',
+    locationType: 'in-person',
+    location: '30+ Department of the Navy laboratories across the US',
+    compensation: 'Paid',
+    gradeLevel: 'High school students 16+ (rising sophomores - seniors)',
+    deadline: 'November 1 annually',
+    description: 'Competitive 8-week paid summer research apprenticeship ($4,000 stipend for new students, $4,500 for returning) working directly with defense scientists and naval engineers on robotics, optics, autonomous systems, and cyber research.',
+    url: 'https://www.navalsteminterns.us/seap/',
+    tags: ['Defense', 'Navy', '$4,000 Stipend', 'Robotics', 'Autonomous Systems', 'Engineering'],
+  },
+  {
+    id: 'jax-summer-student',
+    title: 'The Jackson Laboratory Summer Student Program',
+    organization: 'The Jackson Laboratory (JAX)',
+    category: 'medicine',
+    locationType: 'in-person',
+    location: 'Bar Harbor, ME & Farmington, CT',
+    compensation: 'Paid',
+    gradeLevel: 'High school seniors (18+ at start of program)',
+    deadline: 'Late January - Early February annually',
+    description: 'Premier 10-week paid summer genetics research fellowship ($6,500 stipend + room and board). Conduct independent biomedical discoveries in cancer genetics, mammalian genomics, and computational biology.',
+    url: 'https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore',
+    tags: ['Genomics', 'Genetics', 'Cancer Research', '$6,500 Stipend', 'Housing Included'],
+  },
+  {
+    id: 'fermilab-target',
+    title: 'Fermilab TARGET Science & Engineering Internship',
+    organization: 'Fermi National Accelerator Laboratory (DOE)',
+    category: 'stem',
+    locationType: 'hybrid',
+    location: 'Batavia, IL (Chicago area)',
+    compensation: 'Paid',
+    gradeLevel: 'High school sophomores and juniors in Illinois',
+    deadline: 'February annually',
+    description: '6-week paid summer internship program in high-energy particle physics, accelerator design, computing, and mechanical engineering at the nation’s premier particle physics laboratory.',
+    url: 'https://internships.fnal.gov/target/',
+    tags: ['Physics', 'Particle Physics', 'Particle Accelerators', 'Engineering', 'Paid Hourly'],
+  },
+  {
+    id: 'msk-hopp-interns',
+    title: 'Memorial Sloan Kettering (MSK) HOPP Summer Program',
+    organization: 'Memorial Sloan Kettering Cancer Center',
+    category: 'medicine',
+    locationType: 'in-person',
+    location: 'New York City, NY',
+    compensation: 'Paid',
+    gradeLevel: 'High school students who have completed 9th grade (14+)',
+    deadline: 'Early February annually',
+    description: '8-week paid summer oncology internship ($1,200 stipend). High school students conduct laboratory-based cancer research projects under the direct mentorship of MSK investigators and clinicians.',
+    url: 'https://www.mskcc.org/education-training/high-school/hopp-summer-student',
+    tags: ['Oncology', 'Cancer Biology', 'Clinical', 'NYC', 'Pre-Med', 'Stipend'],
+  },
+  {
+    id: 'nasa-sees-internship',
+    title: 'NASA SEES (STEM Enhancement in Earth Science)',
+    organization: 'University of Texas at Austin CSR & NASA',
+    category: 'stem',
+    locationType: 'hybrid',
+    location: 'Virtual learning + Austin, TX',
+    compensation: 'Tuition-Free',
+    gradeLevel: 'High school sophomores and juniors',
+    deadline: 'Late February annually',
+    description: 'Competitive, tuition-free summer internship analyzing real satellite earth imagery, climate datasets, Mars planetary geology, astronomy, and astronaut safety protocols alongside NASA subject matter experts.',
+    url: 'https://www.csr.utexas.edu/sees-internship/',
+    tags: ['NASA', 'Earth Science', 'Satellite Data', 'Astronomy', 'Remote', 'Space'],
+  },
+  {
+    id: 'brookhaven-hsrp',
+    title: 'Brookhaven High School Research Program (HSRP)',
+    organization: 'Brookhaven National Laboratory (DOE)',
+    category: 'stem',
+    locationType: 'hybrid',
+    location: 'Upton, NY',
+    compensation: 'Paid',
+    gradeLevel: 'High school juniors and seniors (16+)',
+    deadline: 'Early February annually',
+    description: '6-week summer research collaboration working with Brookhaven scientists on synchrotron light sources, nanomaterials, quantum computing, and nuclear physics experiments.',
+    url: 'https://www.bnl.gov/education/programs/program.php?q=110',
+    tags: ['Quantum', 'Nanotech', 'Nuclear Physics', 'DOE', 'Stipend', 'Lab Research'],
+  },
+  {
+    id: 'psjp-journalism',
+    title: 'Princeton Summer Journalism Program (PSJP)',
+    organization: 'Princeton University',
+    category: 'arts',
+    locationType: 'hybrid',
+    location: 'Virtual sessions + 10-day Princeton, NJ residency',
+    compensation: 'Tuition-Free',
+    gradeLevel: 'High school juniors from low-income backgrounds',
+    deadline: 'Mid-February annually',
+    description: 'All-expenses-paid intensive journalism institute. Students learn investigative reporting from New York Times, Washington Post, and CNN journalists and publish the annual Princeton Summer Journal newspaper.',
+    url: 'https://psjp.princeton.edu/',
+    tags: ['Journalism', 'Princeton', 'Investigative Writing', 'All Expenses Paid', 'Media'],
+  },
+  {
+    id: 'max-planck-florida',
+    title: 'Max Planck Neuroscience High School Internship',
+    organization: 'Max Planck Florida Institute for Neuroscience',
+    category: 'medicine',
+    locationType: 'in-person',
+    location: 'Jupiter, FL',
+    compensation: 'Paid',
+    gradeLevel: 'High school juniors and seniors (16+)',
+    deadline: 'Early March annually',
+    description: '6-week paid summer neuroscience internship ($13.50+/hour). Students participate in brain imaging, molecular biology, electrophysiology, and neural circuit analysis alongside world-renowned neuroscientists.',
+    url: 'https://mpfi.org/education/high-school-programs/internship/',
+    tags: ['Neuroscience', 'Brain Imaging', 'Molecular Biology', 'Paid Hourly', 'Florida'],
+  },
+  {
+    id: 'city-of-hope-academy',
+    title: 'Eugene and Ruth Roberts Summer Student Academy',
+    organization: 'City of Hope Comprehensive Cancer Center',
+    category: 'medicine',
+    locationType: 'in-person',
+    location: 'Duarte, CA (Los Angeles area)',
+    compensation: 'Paid',
+    gradeLevel: 'High school students 16+ by program start',
+    deadline: 'Mid-March annually',
+    description: '10-week paid summer biomedical research internship ($4,000 stipend). Students conduct original research in immunology, molecular genetics, diabetes, and cancer metabolism under mentor scientists.',
+    url: 'https://www.cityofhope.org/education/summer-student-academy',
+    tags: ['Biomedical', 'Cancer', 'Diabetes', 'Immunology', '$4,000 Stipend', 'California'],
+  },
+  {
+    id: 'federal-reserve-hs',
+    title: 'Federal Reserve Bank High School Internship Program',
+    organization: 'Federal Reserve System',
+    category: 'business',
+    locationType: 'hybrid',
+    location: 'Federal Reserve Districts (NY, SF, Chicago, Cleveland, St. Louis)',
+    compensation: 'Paid',
+    gradeLevel: 'High school juniors and seniors',
+    deadline: 'March - April annually',
+    description: 'Paid summer internship program inside the US central banking system. Interns analyze economic data, assist financial supervisors, learn macroeconomic policy, and work with professional economists.',
+    url: 'https://www.federalreserve.gov/careers.htm',
+    tags: ['Economics', 'Finance', 'Federal Reserve', 'Banking', 'Data Analytics', 'Paid'],
+  },
+  {
+    id: 'jhu-apl-aspire',
+    title: 'Johns Hopkins Applied Physics Lab ASPIRE Internship',
+    organization: 'Johns Hopkins University Applied Physics Laboratory (APL)',
+    category: 'stem',
+    locationType: 'hybrid',
+    location: 'Laurel, MD & Virtual options',
+    compensation: 'Tuition-Free',
+    gradeLevel: 'High school juniors and seniors (15+)',
+    deadline: 'Mid-February annually',
+    description: 'Holistic STEM internship pairing high schoolers with JHU engineers working on defense, planetary exploration, artificial intelligence, and aerospace engineering problems.',
+    url: 'https://www.jhuapl.edu/careers/internships/aspire',
+    tags: ['Johns Hopkins', 'Artificial Intelligence', 'Cyber', 'Aerospace', 'Engineering'],
+  },
+  {
+    id: 'library-of-congress-hs',
+    title: 'Library of Congress High School Summer Internship',
+    organization: 'Library of Congress',
+    category: 'arts',
+    locationType: 'in-person',
+    location: 'Washington, D.C.',
+    compensation: 'Paid',
+    gradeLevel: 'High school students 16+ (Sophomores - Seniors)',
+    deadline: 'Late February annually',
+    description: 'Paid internship exploring the world’s largest library collections, primary source curation, public programming, digital humanities, and legislative archives on Capitol Hill.',
+    url: 'https://www.loc.gov/careers/internships-and-fellowships/',
+    tags: ['History', 'Archives', 'Digital Humanities', 'Washington D.C.', 'Civics', 'Paid'],
+  },
+  {
+    id: 'ladder-internships-startup',
+    title: 'Ladder Virtual High School Startup Internships',
+    organization: 'Ladder Internships & Alumni Network',
+    category: 'tech',
+    locationType: 'remote',
+    location: '100% Online / Remote',
+    compensation: 'Tuition-Free',
+    gradeLevel: 'High school students worldwide (Grades 9 - 12)',
+    deadline: 'Cohorts: Winter, Spring, Summer, Fall',
+    description: 'Selective remote internship program pairing high schoolers with fast-growing venture-backed startups and non-profits in software engineering, AI, biotech, finance, and marketing, mentored by Stanford and Google alumni.',
+    url: 'https://www.ladderinternships.com/',
+    tags: ['Remote', 'Startups', 'Venture Capital', 'AI', 'Coding', 'Marketing', 'Flexible'],
+  },
+  {
+    id: 'smysp-stanford',
+    title: 'Stanford Medical Youth Science Program (SMYSP)',
+    organization: 'Stanford Medicine Office of Diversity in Medical Education',
+    category: 'medicine',
+    locationType: 'in-person',
+    location: 'Stanford Campus, CA',
+    compensation: 'Tuition-Free',
+    gradeLevel: 'Current high school sophomores and juniors in Northern/Central CA',
+    deadline: 'Mid-March annually',
+    description: '5-week tuition-free residential pre-medical summer program. Students shadow physicians in hospital clinics, perform human anatomy dissections, and develop public health research initiatives.',
+    url: 'https://med.stanford.edu/smysp.html',
+    tags: ['Stanford', 'Pre-Med', 'Clinical Shadowing', 'Anatomy', 'Hospital', 'Tuition-Free'],
+  },
 ];
 
 export function InternshipFinder() {
@@ -292,7 +530,10 @@ export function InternshipFinder() {
         const matchDesc = item.description.toLowerCase().includes(q);
         const matchTags = item.tags.some((t) => t.toLowerCase().includes(q));
         const matchLoc = item.location.toLowerCase().includes(q);
-        if (!matchTitle && !matchOrg && !matchDesc && !matchTags && !matchLoc) return false;
+        const matchGrade = item.gradeLevel.toLowerCase().includes(q);
+        const matchComp = item.compensation.toLowerCase().includes(q);
+        const matchCat = item.category.toLowerCase().includes(q);
+        if (!matchTitle && !matchOrg && !matchDesc && !matchTags && !matchLoc && !matchGrade && !matchComp && !matchCat) return false;
       }
 
       return true;
@@ -322,11 +563,11 @@ export function InternshipFinder() {
               High School Internship Finder
             </h2>
             <Badge variant="secondary" className="text-[11px] font-semibold bg-primary/15 text-primary border-primary/30">
-              v1.3 New
+              v1.4 Snowday Radar
             </Badge>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
-            Explore 20+ verified, highly prestigious paid research, government, tech, and healthcare internships curated for high school students.
+            Explore 30+ verified, highly prestigious paid research, government, tech, and healthcare internships curated from top student opportunity networks (inspired by Snowday).
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground bg-card/80 px-3 py-1.5 rounded-xl border border-border">
@@ -340,7 +581,7 @@ export function InternshipFinder() {
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search by role, company (e.g. NASA, NIH, Microsoft), or keywords..."
+            placeholder="Search by role, company, or field (e.g. AI, NASA, pre-med, remote, paid, neuroscience, MIT)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 h-10 text-sm bg-card"
