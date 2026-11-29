@@ -1,12 +1,13 @@
 # 📘 LunchLit
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.4-blue?style=for-the-badge&logo=appveyor" alt="Version 1.4">
+  <img src="https://img.shields.io/badge/Version-1.4%20Winter%20Edition-blue?style=for-the-badge&logo=appveyor" alt="Version 1.4">
   <img src="https://img.shields.io/badge/Platform-Web-green?style=for-the-badge" alt="Platform Web">
   <img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge" alt="Status Live">
+  <img src="https://img.shields.io/badge/Congressional%20App%20Challenge-2026%20Submission-gold?style=for-the-badge" alt="Congressional App Challenge 2026">
 </p>
 
-🏆 LunchLit has officially been submitted to the Congressional App Challenge for 2026! Wish me luck as the judging process begins!
+🏆 **LunchLit has officially been submitted to the Congressional App Challenge for 2026!** Wish us luck as the judging process begins!
 
 <p align="center">
   <b>The all-in-one student life platform that brings scheduling, study tools, wellness, and college prep together.</b>
@@ -30,19 +31,25 @@
 
 ## ✨ Features 
 
-### 🎓 v1.4 Updates — College Prep Overhaul
-- **High School Internship Finder:** 15+ curated, verified opportunities (NASA OSTEM, NIH HS-SIP, Bank of America, Microsoft Discovery, U.S. Senate Pages) with field, compensation, and remote/in-person filters.
-- **High School Competition Finder:** Prestigious STEM, coding, math, business, and writing competitions (Regeneron STS/ISEF, USACO, AMC, DECA, Congressional App Challenge) with 1-click deadline addition to Tasks.
-- **AI Chat Bot linked directly by LunchLIT:** Zero-downtime student tutoring, workout generation, machine scanner, and scholarship matching even when cloud edge functions are offline.
+### ❄️ v1.4 Winter Edition — College Prep & Opportunity Engine
+- **High School Internship Finder (Snowday-Inspired):** 30+ curated, verified opportunities (NASA OSTEM & SEES, MIT PRIMES, RSI at MIT, Stanford SIMR, SEAP U.S. Navy, Jackson Laboratory Genomics, Fermilab TARGET, Memorial Sloan Kettering HOPP, Brookhaven, Princeton Summer Journalism Program, Max Planck Neuroscience, City of Hope, Federal Reserve, Ladder Internships) with field, compensation, and remote/in-person filters.
+- **High School Competition Radar:** 25+ premier national and international competitions (Regeneron STS/ISEF, USACO, AMC 10/12 & AIME, USABO Biology, USNCO Chemistry, USAPhO Physics, Wharton Global High School Investment, MIT THINK Scholars, Congressional App Challenge, DECA, FBLA, Samsung Solve for Tomorrow, Breakthrough Junior Challenge) with 1-click deadline addition to Tasks.
+- **Smartened Socratic AI Study Buddy:** Upgraded zero-downtime AI tutor equipped with step-by-step algebraic equation solvers ($ax + b = c$), quadratic equations, calculus derivative rules, physics kinematics and circuits ($V=IR$), chemistry stoichiometry, biology cellular energetics, essay hook/thesis generators, and professor cold emailing templates.
+- **In-App Synced Pomodoro Focus Timer:** Real-time countdown with immutable state distribution, background desktop alerts, and integrated **Study Beats Radio** streaming continuous 24/7 beats (Focus Beats, Ambient Chill, Synthwave, and Peaceful Piano).
+- **Winter Snowflake Atmosphere:** Elegant winter theme with gentle drifting snowflakes and a frosty aesthetic.
+- **Official Landing Page Showcase:** Full Congressional App Challenge 2026 feature showcase directly on the live landing page.
 - **Today Community Suggestions:** 1-tap feedback and idea submissions placed directly at the bottom of the daily Today dashboard.
 
 ### 📅 Daily Planning & Today Dashboard
 - **Dynamic Hero Section:** Real-time current class/period tracker featuring a live countdown progress bar to the next bell and "Up Next" preview guidance.
 - **Unified Action Hub:** Combines daily focus intention ("Today's #1 Priority"), interactive task checklists pulling from your classes, and a 48-hour exam radar.
-- **Elevated Focus Bar:** Quick-launch Pomodoro timer (Focus/Short Break/Long Break) with subject tagging and integrated lofi music streams.
+- **Study Beats Radio Player:** Embedded 24/7 focus audio player connected to Pomodoro intervals with customizable channel presets.
 - **Quick Win Capture:** One-tap modal to instantly log achievements and milestones directly to your Brag Sheet.
-------------------------------------------------------------------------------------------------------------------------------------------
-Main Features
+
+---
+
+## 🚀 Core Platform Features
+
 ### 📝 Classes & Schedules
 - **Advanced Block & Period Management:** Custom categorization for Standard Classes, Lunch Blocks, Passing/Advisory Periods, and Clubs/Extracurriculars.
 - **Rotation Schedules:** Seamless toggle support for Gold/Blue days and alternative block schedules.
@@ -51,7 +58,7 @@ Main Features
 ### 💚 Wellness & Fitness
 - **Nutrition & Mindset:** Healthy snack ideas, brain-food tips, daily mood trend charts, and guided breathing exercises.
 - **Hydration Tracker:** Log daily intake with periodic reminders and monthly totals.
-- **AI Gym Scanner:** Scan gym equipment with your camera to instantly learn how to use it.
+- **AI Gym Scanner:** Scan gym equipment with your camera to instantly learn how to use it safely.
 - **Custom Routines:** AI-generated workout plans, age-adjusted goals, rest timers, and streak rewards.
 
 ### 📚 Study Tools & Gamification
@@ -65,22 +72,22 @@ Main Features
 - **Future Planning:** Target college lists, goal setting, and a Strengths Finder tool.
 
 ### 💬 Community & AI Support
-- **AI Study Chat:** Context-aware homework helper with saved conversation history.
+- **AI Study Chat:** Context-aware homework helper synced with your GPA, courses, and target universities.
 - **Discussion Boards:** School-based communication system with threaded replies.
-- **Tutor Directory:** Browse and filter school or online tutors by subject, ratings, and availability.
+- **Community Tutoring Poll:** Dynamic student voting system for shaping future LunchLit tutoring and peer-support features.
 
 ### 🎨 Customization & System Controls
 - **6 Custom Themes:** Choose from *Ocean, Forest, Sunset, Midnight, Lavender,* and *Emerald* in light or dark mode.
 - **Role Management:** Built-in views for Students, Teachers, Counselors, and Admins.
-- **Multi-School Ready:** Domain management, study hall controls, and presentation modes.
+- **Multi-School Ready:** Domain management, presentation modes, and custom bell schedules.
 
 ---
 
 ## ⚡ Technical Highlights
 
-- 🌐 **Responsive Web Application** — Accessible across phone, tablet, and desktop browsers.
+- 🌐 **Responsive Web Application** — Fast, fluid experience across phone, tablet, and desktop browsers.
 - 🔐 **Google OAuth** — Quick and secure sign-in experience.
-- ⚡ **Real-Time Data** — Live synchronization for study halls and discussion boards.
+- ⚡ **Real-Time Data** — Live synchronization for tasks, focus timers, and discussion boards.
 - 🔒 **Privacy-First** — Full user control over data management and deletion.
 
 ---
@@ -94,10 +101,10 @@ Stay connected with the LunchLit community and check out video guides and projec
 
 ---
 
-## 🚀 Roadmap
+## 🗺️ Roadmap
 
+- [x] **Dedicated Landing Page:** Public homepage showcasing the Congressional App Challenge submission, feature previews, and direct 1-click app launch.
 - [ ] **Deeper Google Workspace Integration:** Sync with Google Classroom and Google Calendar to automatically import assignment due dates into LunchLit and export class schedules directly to student calendars.
-- [ ] **Dedicated Landing Page:** Build a full public homepage before the login screen to showcase core features (Brag Sheet Builder, college prep, wellness tools) so new users understand the value before signing up.
 - [ ] **Google Play Store Mobile App:** Expand beyond the web browser by publishing LunchLit to the Google Play Store for direct native mobile downloads.
 
 ---
