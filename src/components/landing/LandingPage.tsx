@@ -168,7 +168,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
         <div className="container mx-auto px-4 sm:px-6 text-center max-w-4xl relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/80 border border-border/80 text-foreground text-xs sm:text-sm font-medium mb-6 shadow-sm">
             <Sparkles className="w-4 h-4 text-primary" />
-            <span>Built by students, for students in grades 5 through 12</span>
+            <span>Built by a student, for students </span>
           </div>
 
           <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-foreground">
