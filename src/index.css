@@ -357,6 +357,14 @@ html.animated-bg-active .card-elevated {
   animation: scenic-matrix-drop 6s linear infinite;
 }
 
+@keyframes scenic-gem-float {
+  0%, 100% { filter: brightness(0.95); }
+  50% { filter: brightness(1.22); }
+}
+.scenic-gem-float {
+  animation: scenic-gem-float 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scenic-twinkle,
   .scenic-breathe,
@@ -365,7 +373,8 @@ html.animated-bg-active .card-elevated {
   .scenic-wave-drift-slow,
   .scenic-firefly,
   .scenic-aurora-sway,
-  .scenic-matrix-drop {
+  .scenic-matrix-drop,
+  .scenic-gem-float {
     animation: none !important;
   }
 }

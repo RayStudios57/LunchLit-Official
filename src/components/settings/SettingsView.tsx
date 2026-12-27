@@ -649,12 +649,12 @@ export function SettingsView() {
                     : theme === 'sunset'
                     ? 'Warm dusk sun sinking behind layered mountains.'
                     : theme === 'forest'
-                    ? 'Misty pine canopy with softly drifting fireflies.'
+                    ? 'Layered misty pine forest with drifting fireflies.'
                     : theme === 'lavender'
                     ? 'Dreamy pastel aurora ribbons and twinkling stardust.'
                     : theme === 'matrix'
                     ? 'Subtle emerald glow with gentle falling light streams.'
-                    : 'Calm emerald aurora waves with soft winter sparkles.'}
+                    : 'Floating faceted emerald gems with shimmering crystal glints.'}
                 </p>
               </button>
             </div>

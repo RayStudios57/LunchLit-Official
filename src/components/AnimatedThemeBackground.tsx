@@ -251,44 +251,147 @@ export function AnimatedThemeBackground() {
     );
   }
 
-  // ── 4. FOREST: Misty canopy gradient with softly drifting fireflies ──
+  // ── 4. FOREST: Actual layered pine forest with drifting mist & fireflies ──
   if (theme === 'forest') {
+    // Reusable SVG path for a realistic multi-tier pine tree silhouette
+    const pineTree = (cx: number, baseY: number, height: number, width: number) => {
+      const top = baseY - height;
+      const w1 = width * 0.42;
+      const w2 = width * 0.68;
+      const w3 = width * 0.92;
+      const w4 = width;
+      const y1 = top + height * 0.28;
+      const y2 = top + height * 0.50;
+      const y3 = top + height * 0.72;
+      const y4 = top + height * 0.91;
+      const trunkW = Math.max(2, width * 0.1);
+      return `M${cx},${top} L${cx + w1},${y1} L${cx + w1 * 0.45},${y1 - height * 0.04} L${cx + w2},${y2} L${cx + w2 * 0.48},${y2 - height * 0.05} L${cx + w3},${y3} L${cx + w3 * 0.52},${y3 - height * 0.05} L${cx + w4},${y4} L${cx + trunkW},${y4} L${cx + trunkW},${baseY} L${cx - trunkW},${baseY} L${cx - trunkW},${y4} L${cx - w4},${y4} L${cx - w3 * 0.52},${y3 - height * 0.05} L${cx - w3},${y3} L${cx - w2 * 0.48},${y2 - height * 0.05} L${cx - w2},${y2} L${cx - w1 * 0.45},${y1 - height * 0.04} L${cx - w1},${y1} Z`;
+    };
+
+    const farTrees = [
+      { cx: 50, h: 120, w: 30 }, { cx: 125, h: 145, w: 34 }, { cx: 210, h: 110, w: 28 },
+      { cx: 305, h: 138, w: 32 }, { cx: 400, h: 115, w: 26 }, { cx: 495, h: 142, w: 35 },
+      { cx: 590, h: 108, w: 28 }, { cx: 685, h: 136, w: 32 }, { cx: 775, h: 122, w: 30 },
+      { cx: 870, h: 146, w: 34 }, { cx: 960, h: 114, w: 28 }, { cx: 1055, h: 140, w: 33 },
+      { cx: 1150, h: 118, w: 29 }, { cx: 1245, h: 144, w: 34 }, { cx: 1340, h: 126, w: 30 },
+      { cx: 1410, h: 112, w: 26 },
+    ];
+
+    const midTrees = [
+      { cx: 20, h: 175, w: 46 }, { cx: 95, h: 150, w: 38 }, { cx: 175, h: 190, w: 48 },
+      { cx: 280, h: 145, w: 38 }, { cx: 370, h: 168, w: 42 }, { cx: 525, h: 142, w: 36 },
+      { cx: 640, h: 160, w: 40 }, { cx: 820, h: 148, w: 38 }, { cx: 930, h: 170, w: 44 },
+      { cx: 1040, h: 152, w: 38 }, { cx: 1190, h: 182, w: 46 }, { cx: 1295, h: 158, w: 40 },
+      { cx: 1390, h: 188, w: 50 },
+    ];
+
+    const nearTrees = [
+      { cx: 10, h: 245, w: 68 }, { cx: 88, h: 210, w: 56 }, { cx: 165, h: 165, w: 44 },
+      { cx: 1280, h: 172, w: 46 }, { cx: 1355, h: 222, w: 58 }, { cx: 1430, h: 255, w: 72 },
+    ];
+
     return (
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         style={{
           background: isDark
-            ? `linear-gradient(180deg, #07140d 0%, #0d2618 ${45 - scrollProgress * 8}%, #113320 78%, #07180f 100%)`
-            : `linear-gradient(180deg, #e7f4e8 0%, #cfe8d4 ${45 - scrollProgress * 8}%, #b3dab9 80%, #8fc59a 100%)`,
+            ? `linear-gradient(180deg, #06140c 0%, #0b2416 ${36 - scrollProgress * 8}%, #123622 68%, #071b10 100%)`
+            : `linear-gradient(180deg, #e6f5e6 0%, #cde9d0 ${38 - scrollProgress * 8}%, #a6d6b1 72%, #6ea87f 100%)`,
         }}
       >
-        {particles.slice(0, 18).map((p) => (
+        {/* Soft forest canopy sunbeams / moonlight shafts */}
+        <div
+          className="absolute inset-0 opacity-35"
+          style={{
+            background: isDark
+              ? 'radial-gradient(ellipse at 50% 8%, rgba(134, 239, 172, 0.22) 0%, transparent 62%)'
+              : 'linear-gradient(125deg, transparent 15%, rgba(255, 255, 230, 0.45) 30%, transparent 45%, rgba(255, 255, 230, 0.3) 65%, transparent 78%)',
+          }}
+        />
+
+        {/* Fireflies drifting gently between the trees */}
+        {particles.slice(0, 20).map((p) => (
           <span
             key={p.id}
             className="absolute rounded-full scenic-firefly"
             style={{
               left: `${p.left}%`,
-              top: `${p.top + 18}%`,
+              top: `${p.top + 22}%`,
               width: `${p.size + 2}px`,
               height: `${p.size + 2}px`,
-              backgroundColor: isDark ? 'rgba(217, 249, 157, 0.75)' : 'rgba(255, 255, 210, 0.85)',
-              boxShadow: isDark ? '0 0 10px rgba(163, 230, 53, 0.7)' : '0 0 8px rgba(132, 204, 22, 0.4)',
+              backgroundColor: isDark ? 'rgba(217, 249, 157, 0.85)' : 'rgba(254, 249, 195, 0.9)',
+              boxShadow: isDark ? '0 0 10px rgba(163, 230, 53, 0.75)' : '0 0 8px rgba(163, 230, 53, 0.45)',
               animationDelay: `${p.delay}s`,
               animationDuration: `${p.duration + 3}s`,
             }}
           />
         ))}
+
+        {/* Far misty pine treeline */}
         <svg
-          viewBox="0 0 1440 200"
+          viewBox="0 0 1440 260"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 h-[22vh] w-full"
-          style={{ transform: `translateY(${horizonRise * 0.5}px)` }}
+          className="absolute inset-x-0 bottom-[6%] h-[28vh] min-h-[160px] w-full transition-transform duration-300 ease-out"
+          style={{ transform: `translateY(${horizonRise * 0.9}px)` }}
         >
           <path
-            d="M0,130 C240,80 480,155 720,105 C960,55 1200,145 1440,100 L1440,200 L0,200 Z"
-            fill={isDark ? 'rgba(8, 28, 17, 0.82)' : 'rgba(45, 110, 68, 0.22)'}
+            d="M0,210 C280,175 560,225 840,185 C1120,150 1300,205 1440,180 L1440,260 L0,260 Z"
+            fill={isDark ? 'rgba(20, 62, 38, 0.55)' : 'rgba(72, 138, 92, 0.25)'}
           />
+          {farTrees.map((t, i) => (
+            <path
+              key={i}
+              d={pineTree(t.cx, 260, t.h, t.w)}
+              fill={isDark ? 'rgba(18, 56, 34, 0.72)' : 'rgba(62, 128, 82, 0.34)'}
+            />
+          ))}
+        </svg>
+
+        {/* Soft rolling mist layer between far and mid forest */}
+        <div
+          className="absolute inset-x-0 bottom-[4%] h-24 blur-2xl opacity-45 scenic-aurora-sway"
+          style={{
+            background: isDark
+              ? 'linear-gradient(90deg, rgba(167, 243, 208, 0.08), rgba(110, 231, 183, 0.16), rgba(167, 243, 208, 0.08))'
+              : 'linear-gradient(90deg, rgba(255,255,255,0.4), rgba(240,253,244,0.65), rgba(255,255,255,0.4))',
+          }}
+        />
+
+        {/* Mid-ground pine trees */}
+        <svg
+          viewBox="0 0 1440 280"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 bottom-0 h-[30vh] min-h-[180px] w-full transition-transform duration-300 ease-out"
+          style={{ transform: `translateY(${horizonRise * 0.5}px)` }}
+        >
+          {midTrees.map((t, i) => (
+            <path
+              key={i}
+              d={pineTree(t.cx, 280, t.h, t.w)}
+              fill={isDark ? 'rgba(10, 38, 22, 0.88)' : 'rgba(42, 102, 62, 0.48)'}
+            />
+          ))}
+        </svg>
+
+        {/* Foreground framing pine trees & forest floor */}
+        <svg
+          viewBox="0 0 1440 300"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 bottom-0 h-[34vh] min-h-[200px] w-full transition-transform duration-300 ease-out"
+          style={{ transform: `translateY(${horizonRise * 0.18}px)` }}
+        >
+          <path
+            d="M0,268 Q360,252 720,270 T1440,262 L1440,300 L0,300 Z"
+            fill={isDark ? 'rgba(5, 22, 12, 0.96)' : 'rgba(28, 76, 44, 0.65)'}
+          />
+          {nearTrees.map((t, i) => (
+            <path
+              key={i}
+              d={pineTree(t.cx, 300, t.h, t.w)}
+              fill={isDark ? 'rgba(5, 22, 12, 0.96)' : 'rgba(28, 76, 44, 0.62)'}
+            />
+          ))}
         </svg>
       </div>
     );
@@ -368,40 +471,140 @@ export function AnimatedThemeBackground() {
     );
   }
 
-  // Default: Emerald serene aurora & gentle winter sparkles
+  // Default: Emerald — faceted gemmy crystal emeralds & prismatic glints
+  const emeraldGems = [
+    { left: '8%', top: '14%', size: 84, rot: -18, delay: 0, dur: 9, op: 0.42 },
+    { left: '82%', top: '12%', size: 96, rot: 22, delay: 1.5, dur: 11, op: 0.45 },
+    { left: '22%', top: '58%', size: 62, rot: 12, delay: 0.8, dur: 10, op: 0.34 },
+    { left: '74%', top: '62%', size: 78, rot: -24, delay: 2.2, dur: 12, op: 0.38 },
+    { left: '48%', top: '26%', size: 46, rot: 30, delay: 3.1, dur: 8, op: 0.26 },
+    { left: '12%', top: '80%', size: 110, rot: 14, delay: 0.4, dur: 13, op: 0.32 },
+    { left: '86%', top: '82%', size: 88, rot: -12, delay: 1.9, dur: 11, op: 0.34 },
+    { left: '54%', top: '78%', size: 54, rot: -32, delay: 2.6, dur: 9.5, op: 0.25 },
+  ];
+
+  const sparkles = [
+    { left: '15%', top: '22%', size: 16, delay: 0.2 },
+    { left: '78%', top: '20%', size: 20, delay: 1.1 },
+    { left: '36%', top: '14%', size: 13, delay: 2.4 },
+    { left: '62%', top: '38%', size: 15, delay: 0.7 },
+    { left: '25%', top: '64%', size: 18, delay: 1.8 },
+    { left: '88%', top: '54%', size: 14, delay: 3.0 },
+    { left: '46%', top: '74%', size: 16, delay: 1.5 },
+    { left: '70%', top: '82%', size: 13, delay: 2.7 },
+  ];
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{
         background: isDark
-          ? `linear-gradient(180deg, #071713 0%, #0c2c24 ${42 - scrollProgress * 8}%, #10382e 78%, #071b16 100%)`
-          : `linear-gradient(180deg, #ecf8f2 0%, #d4efe3 ${42 - scrollProgress * 8}%, #b7e4d0 80%, #98d4b9 100%)`,
+          ? `linear-gradient(150deg, #041914 0%, #062b22 ${38 - scrollProgress * 8}%, #093b2f 70%, #031712 100%)`
+          : `linear-gradient(150deg, #eafaf3 0%, #ccf2e1 ${40 - scrollProgress * 8}%, #a6e6cb 74%, #7ed5b2 100%)`,
       }}
     >
+      {/* Faceted crystal ambient glow */}
       <div
-        className="absolute -left-[10%] top-[6%] w-[120%] h-[38vh] rounded-full blur-3xl scenic-aurora-sway opacity-55"
+        className="absolute inset-0 opacity-50 scenic-breathe"
         style={{
           background: isDark
-            ? 'linear-gradient(90deg, rgba(16,185,129,0.22), rgba(56,189,248,0.18), rgba(52,211,153,0.22))'
-            : 'linear-gradient(90deg, rgba(255,255,255,0.7), rgba(110,231,183,0.35), rgba(125,211,252,0.3))',
-          transform: `translateY(${celestialShift * 0.4}px)`,
+            ? 'radial-gradient(circle at 20% 22%, rgba(16,185,129,0.28) 0%, transparent 48%), radial-gradient(circle at 82% 76%, rgba(45,212,191,0.22) 0%, transparent 50%)'
+            : 'radial-gradient(circle at 22% 20%, rgba(255,255,255,0.85) 0%, transparent 50%), radial-gradient(circle at 80% 74%, rgba(52,211,153,0.32) 0%, transparent 52%)',
         }}
       />
-      {particles.slice(0, 18).map((p) => (
-        <span
-          key={p.id}
-          className="absolute rounded-full scenic-twinkle"
+
+      {/* Soft geometric crystal facet rays */}
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="none"
+        className="absolute inset-0 w-full h-full opacity-20"
+        style={{ transform: `translateY(${-scrollProgress * 24}px)` }}
+      >
+        <polygon points="0,0 480,0 240,420" fill={isDark ? '#10b981' : '#ffffff'} opacity="0.28" />
+        <polygon points="960,0 1440,0 1180,380" fill={isDark ? '#14b8a6' : '#ffffff'} opacity="0.22" />
+        <polygon points="480,0 960,0 720,340" fill={isDark ? '#34d399' : '#6ee7b7'} opacity="0.16" />
+        <polygon points="240,900 780,520 1200,900" fill={isDark ? '#059669' : '#10b981'} opacity="0.22" />
+      </svg>
+
+      {/* Floating Faceted Emerald Gems */}
+      {emeraldGems.map((gem, idx) => (
+        <div
+          key={idx}
+          className="absolute scenic-gem-float"
           style={{
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            width: `${p.size}px`,
-            height: `${p.size}px`,
-            backgroundColor: isDark ? 'rgba(209, 250, 229, 0.7)' : 'rgba(255, 255, 255, 0.85)',
-            animationDelay: `${p.delay}s`,
-            animationDuration: `${p.duration + 1}s`,
+            left: gem.left,
+            top: gem.top,
+            width: `${gem.size}px`,
+            height: `${gem.size * 1.18}px`,
+            opacity: gem.op,
+            animationDelay: `${gem.delay}s`,
+            animationDuration: `${gem.dur}s`,
+            transform: `translateY(${-scrollProgress * (20 + (idx % 3) * 12)}px) rotate(${gem.rot}deg)`,
           }}
-        />
+        >
+          <svg viewBox="0 0 100 120" className="w-full h-full drop-shadow-[0_0_18px_rgba(16,185,129,0.45)]">
+            {/* Outer emerald cut octagon/hex crystal */}
+            <polygon
+              points="50,2 90,32 90,88 50,118 10,88 10,32"
+              fill={isDark ? '#059669' : '#10b981'}
+            />
+            {/* Top bright facet */}
+            <polygon
+              points="50,2 90,32 50,48 10,32"
+              fill={isDark ? '#6ee7b7' : '#d1fae5'}
+              opacity="0.85"
+            />
+            {/* Left mid-light facet */}
+            <polygon
+              points="10,32 50,48 30,80 10,88"
+              fill={isDark ? '#34d399' : '#6ee7b7'}
+              opacity="0.72"
+            />
+            {/* Right deep facet */}
+            <polygon
+              points="90,32 90,88 70,80 50,48"
+              fill={isDark ? '#047857' : '#059669'}
+              opacity="0.9"
+            />
+            {/* Bottom deep shadow facet */}
+            <polygon
+              points="30,80 70,80 50,118"
+              fill={isDark ? '#064e3b' : '#047857'}
+              opacity="0.92"
+            />
+            {/* Center table facet */}
+            <polygon
+              points="50,24 72,42 72,76 50,94 28,76 28,42"
+              fill={isDark ? '#10b981' : '#34d399'}
+              stroke={isDark ? 'rgba(209,250,229,0.6)' : 'rgba(255,255,255,0.8)'}
+              strokeWidth="1.5"
+              opacity="0.75"
+            />
+          </svg>
+        </div>
+      ))}
+
+      {/* Crisp 4-point diamond crystal glints */}
+      {sparkles.map((sp, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 24 24"
+          className="absolute scenic-twinkle"
+          style={{
+            left: sp.left,
+            top: sp.top,
+            width: `${sp.size}px`,
+            height: `${sp.size}px`,
+            animationDelay: `${sp.delay}s`,
+            animationDuration: `${3.2 + (i % 3)}s`,
+          }}
+        >
+          <path
+            d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z"
+            fill={isDark ? 'rgba(209, 250, 229, 0.92)' : 'rgba(255, 255, 255, 0.95)'}
+          />
+        </svg>
       ))}
     </div>
   );
