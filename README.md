@@ -31,11 +31,10 @@
 
 ## ✨ Features 
 
-### 🛡️ v1.5 Safety & Community Edition (Google Play Ready)
+### 🛡️ v1.5 Safety & Community Edition
 - **Block Users & Hide Content:** Block users directly from Community posts, replies, Friend Chat, Profiles, or Poll comments. Blocked users' content is immediately hidden, with 1-tap unblock management in **Settings → Blocked Users & Safety**.
 - **Report Users & Content:** Built-in reporting dialog across discussions, replies, direct messages, poll comments, and profiles with reason categories and optional auto-block.
 - **Upgraded Chat & Community Moderation:** Word-boundary-safe filter blocks slurs, hate speech, self-harm harassment, explicit content, and spam — without false-positives on normal school words like "class" or "assignment".
-- **Admin Safety Queue:** Dedicated **Safety** tab in the Admin Dashboard to review user reports and auto-flagged chat messages, approve messages, or remove violating posts.
 - **Live AI Study Buddy Community Poll:** Retired the Tutor tab and launched a real database-backed poll right inside AI Chat so students can vote & comment on keeping or removing AI Study Buddy.
 - **College Directory Quick-Add:** 62+ curated colleges across 21 states + DC (including 24 T20/Ivies flagged as Reaches) with official addresses, deadlines, and state filtering.
 
