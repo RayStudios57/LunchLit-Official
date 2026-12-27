@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Sparkles, Snowflake, ShieldCheck, Vote, GraduationCap, Bot, ArrowRight, Flag } from 'lucide-react';
+import { X, Sparkles, Snowflake, ShieldCheck, Vote, GraduationCap, ArrowRight, Flag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -8,9 +8,10 @@ const SNOWFLAKES = ['❄', '❅', '❆', '✧', '✦', '❄️'];
 
 interface LunchLitV12BannerProps {
   onNavigate?: (tab: string) => void;
+  onOpenWrapped?: () => void;
 }
 
-export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
+export function LunchLitV12Banner({ onNavigate, onOpenWrapped }: LunchLitV12BannerProps) {
   const [visible, setVisible] = useState(false);
   const [snowflakes, setSnowflakes] = useState<Array<{
     id: number;
@@ -86,25 +87,34 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
           <Snowflake className="h-3.5 w-3.5 text-cyan-400 animate-spin" style={{ animationDuration: '8s' }} />
           <span>Major Update Released</span>
           <span className="text-muted-foreground">•</span>
-          <span className="text-cyan-200">v1.5 Safety Edition</span>
+          <span className="text-cyan-200">v1.5 Year-End Edition</span>
         </div>
 
         {/* Title */}
         <div className="flex items-center justify-center gap-2 flex-wrap">
           <ShieldCheck className="h-6 w-6 text-cyan-400 hidden sm:inline-block" />
           <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
-            LunchLit v1.5 — Safety &amp; Community Edition
+            LunchLit v1.5 — Safety, Scenic Themes &amp; Year-End Edition
           </h2>
           <Sparkles className="h-6 w-6 text-amber-300 style-delay-200 hidden sm:inline-block" />
         </div>
 
         {/* Description */}
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Now Google Play ready! Block users, report posts &amp; messages, enjoy upgraded word-boundary chat moderation, quick-add 62+ colleges (T20 reaches + state schools), and vote in the live AI Study Buddy community poll. 🛡️❄️
+          Ending 2026 strong! Now with scroll-linked Animated Scenic Backgrounds (like Midnight’s moonlit river!), custom Profile Flairs, a 2026 Year-End Recap, Google Play Block/Report &amp; Chat Moderation, 62+ College Directory, and the live AI Study Buddy poll. 🌙✨
         </p>
 
         {/* Feature Highlights Pills */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1 max-w-3xl">
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <Sparkles className="w-3 h-3 text-cyan-400" /> Animated Scenic Themes
+          </Badge>
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <span>🏷️</span> Profile Flairs
+          </Badge>
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+            <span>🎆</span> 2026 Year-End Recap
+          </Badge>
           <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
             <ShieldCheck className="w-3 h-3 text-emerald-400" /> Block &amp; Chat Moderation
           </Badge>
@@ -117,30 +127,41 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
           <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
             <GraduationCap className="w-3 h-3 text-sky-400" /> 62+ College Directory
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Bot className="w-3 h-3 text-indigo-400" /> Smarter Moderation Filter
-          </Badge>
         </div>
 
         {/* Quick Action Navigation */}
-        {onNavigate && (
+        {(onNavigate || onOpenWrapped) && (
           <div className="flex items-center gap-2 pt-1 flex-wrap justify-center">
-            <Button
-              size="sm"
-              variant="default"
-              className="text-xs font-bold gap-1.5 h-8 px-3 rounded-lg shadow-md bg-cyan-600 hover:bg-cyan-500 text-white"
-              onClick={() => onNavigate('chat')}
-            >
-              Vote in AI Buddy Poll <ArrowRight className="w-3.5 h-3.5" />
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="text-xs font-medium h-8 px-3 rounded-lg bg-card/60 hover:bg-card border-cyan-500/30"
-              onClick={() => onNavigate('portfolio')}
-            >
-              Explore College Prep
-            </Button>
+            {onOpenWrapped && (
+              <Button
+                size="sm"
+                variant="default"
+                className="text-xs font-bold gap-1.5 h-8 px-3 rounded-lg shadow-md bg-amber-500 hover:bg-amber-400 text-slate-950"
+                onClick={onOpenWrapped}
+              >
+                <Sparkles className="w-3.5 h-3.5" /> See 2026 Recap
+              </Button>
+            )}
+            {onNavigate && (
+              <Button
+                size="sm"
+                variant="outline"
+                className="text-xs font-medium h-8 px-3 rounded-lg bg-card/60 hover:bg-card border-cyan-500/30 gap-1"
+                onClick={() => onNavigate('settings')}
+              >
+                Try Scenic Themes &amp; Flairs <ArrowRight className="w-3.5 h-3.5" />
+              </Button>
+            )}
+            {onNavigate && (
+              <Button
+                size="sm"
+                variant="outline"
+                className="text-xs font-medium h-8 px-3 rounded-lg bg-card/60 hover:bg-card border-cyan-500/30"
+                onClick={() => onNavigate('chat')}
+              >
+                Vote in AI Buddy Poll
+              </Button>
+            )}
           </div>
         )}
       </div>

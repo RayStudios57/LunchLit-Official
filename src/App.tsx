@@ -23,6 +23,7 @@ import LandingPage from "@/components/landing/LandingPage";
 import { HiddenCornerAnchor } from "@/components/HiddenCornerAnchor";
 import { ConsoleDetector } from "@/components/ConsoleDetector";
 import { GrandmasterCelebration } from "@/components/GrandmasterCelebration";
+import { AnimatedThemeBackground } from "@/components/AnimatedThemeBackground";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,7 @@ const App = () => (
         <PresentationModeProvider>
           <ThemeFaviconHandler>
             <TooltipProvider>
+              <AnimatedThemeBackground />
               <Toaster />
               <Sonner />
               <PresentationModeBanner />

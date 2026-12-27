@@ -280,3 +280,92 @@
     min-width: 48px;
   }
 }
+
+/* ── v1.5 Animated Scenic Backgrounds ── */
+html.animated-bg-active .min-h-screen.bg-background {
+  background-color: transparent !important;
+  position: relative;
+  z-index: 1;
+}
+
+html.animated-bg-active .bg-card,
+html.animated-bg-active .card-elevated {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: hsl(var(--card) / 0.84);
+}
+
+@keyframes scenic-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.2); }
+}
+.scenic-twinkle {
+  animation: scenic-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes scenic-breathe {
+  0%, 100% { opacity: 0.88; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+.scenic-breathe {
+  animation: scenic-breathe 7s ease-in-out infinite;
+}
+
+@keyframes scenic-river-shimmer {
+  0%, 100% { opacity: 0.2; transform: translateX(-6px) scaleX(0.92); }
+  50% { opacity: 0.65; transform: translateX(6px) scaleX(1.08); }
+}
+.scenic-river-shimmer {
+  animation: scenic-river-shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes scenic-wave-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.scenic-wave-drift {
+  animation: scenic-wave-drift 18s linear infinite;
+}
+.scenic-wave-drift-slow {
+  animation: scenic-wave-drift 28s linear infinite reverse;
+}
+
+@keyframes scenic-firefly {
+  0%, 100% { opacity: 0.15; transform: translate(0, 0); }
+  30% { opacity: 0.85; transform: translate(8px, -16px); }
+  65% { opacity: 0.45; transform: translate(-6px, -28px); }
+}
+.scenic-firefly {
+  animation: scenic-firefly 8s ease-in-out infinite;
+}
+
+@keyframes scenic-aurora-sway {
+  0%, 100% { transform: translateX(-2%) scaleY(1); }
+  50% { transform: translateX(2%) scaleY(1.12); }
+}
+.scenic-aurora-sway {
+  animation: scenic-aurora-sway 14s ease-in-out infinite;
+}
+
+@keyframes scenic-matrix-drop {
+  0% { transform: translateY(-20vh); opacity: 0; }
+  15% { opacity: 0.6; }
+  85% { opacity: 0.4; }
+  100% { transform: translateY(120vh); opacity: 0; }
+}
+.scenic-matrix-drop {
+  animation: scenic-matrix-drop 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scenic-twinkle,
+  .scenic-breathe,
+  .scenic-river-shimmer,
+  .scenic-wave-drift,
+  .scenic-wave-drift-slow,
+  .scenic-firefly,
+  .scenic-aurora-sway,
+  .scenic-matrix-drop {
+    animation: none !important;
+  }
+}

@@ -33,6 +33,7 @@ import { AiSettingsCard } from './AiSettingsCard';
 import { UserRolesCard } from './UserRolesCard';
 import { RedemptionCodeCard } from './RedemptionCodeCard';
 import { BlockedUsersCard } from '@/components/safety/BlockedUsersCard';
+import { FlairPickerCard } from './FlairPickerCard';
 
 export function SettingsView() {
   const {
@@ -51,9 +52,11 @@ export function SettingsView() {
     theme,
     colorMode,
     useThemeBackground,
+    animatedBackground,
     setTheme,
     setColorMode,
     setUseThemeBackground,
+    setAnimatedBackground,
     themes
   } = useTheme();
   const { preferences } = useUserPreferences();
@@ -608,15 +611,63 @@ export function SettingsView() {
 
           <Separator />
 
-           {/* Theme Background */}
+           {/* Background Style Choice: Normal vs Animated Scenic */}
+          <div className="space-y-3">
+            <Label>Background Style</Label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setAnimatedBackground(false)}
+                className={`p-3 rounded-xl border-2 text-left transition-all ${
+                  !animatedBackground
+                    ? 'border-primary bg-primary/5 shadow-sm'
+                    : 'border-border hover:border-primary/40'
+                }`}
+              >
+                <p className="text-sm font-semibold">Classic Solid</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Clean, minimal solid background color.
+                </p>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAnimatedBackground(true)}
+                className={`p-3 rounded-xl border-2 text-left transition-all ${
+                  animatedBackground
+                    ? 'border-primary bg-primary/10 shadow-sm'
+                    : 'border-border hover:border-primary/40'
+                }`}
+              >
+                <p className="text-sm font-semibold flex items-center gap-1.5">
+                  ✨ Animated Scenic
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {theme === 'midnight'
+                    ? 'Glowing moon fading into a calm night river as you scroll.'
+                    : theme === 'ocean'
+                    ? 'Horizon glow fading into gentle rolling ocean waves.'
+                    : theme === 'sunset'
+                    ? 'Warm dusk sun sinking behind layered mountains.'
+                    : theme === 'forest'
+                    ? 'Misty pine canopy with softly drifting fireflies.'
+                    : theme === 'lavender'
+                    ? 'Dreamy pastel aurora ribbons and twinkling stardust.'
+                    : theme === 'matrix'
+                    ? 'Subtle emerald glow with gentle falling light streams.'
+                    : 'Calm emerald aurora waves with soft winter sparkles.'}
+                </p>
+              </button>
+            </div>
+          </div>
+
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label>Theme Background</Label>
+              <Label>Theme-Tinted Solid Background</Label>
               <p className="text-sm text-muted-foreground">
-                Use theme-colored background instead of default
+                Tint the Classic Solid background with your theme color
               </p>
             </div>
-            <Switch checked={useThemeBackground} onCheckedChange={setUseThemeBackground} />
+            <Switch checked={useThemeBackground} onCheckedChange={setUseThemeBackground} disabled={animatedBackground} />
           </div>
 
           <Separator />
@@ -653,6 +704,9 @@ export function SettingsView() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Profile Flairs */}
+      <FlairPickerCard />
 
       {/* User Roles & Permissions */}
       <UserRolesCard />

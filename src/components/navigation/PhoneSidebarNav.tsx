@@ -16,6 +16,7 @@ import { useAchievements, ALL_BADGES_INCLUDING_MASTER } from '@/hooks/useAchieve
 import { friendCodeFromUserId, redeemSecretCode } from '@/lib/secrets';
 import { toast } from 'sonner';
 import { GoldName } from '@/components/GoldName';
+import { ProfileFlairBadge } from '@/components/ProfileFlairBadge';
 import type { TabType } from '@/pages/Index';
 
 interface PhoneSidebarNavProps {
@@ -163,6 +164,9 @@ export function PhoneSidebarNav({ open, onClose, activeTab, onNavigate }: PhoneS
                   <p className="text-xs opacity-80 truncate">
                     {profile?.custom_status || profile?.school_name || 'LunchLIT member'}
                   </p>
+                  <div className="mt-1">
+                    <ProfileFlairBadge userId={user?.id} compact />
+                  </div>
                 </div>
               </div>
             </div>

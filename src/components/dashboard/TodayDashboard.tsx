@@ -47,6 +47,7 @@ import { isRotationEnabled, getRotationLetter, classMatchesRotation } from '@/li
 import { GraduationCountdown } from '@/components/dashboard/GraduationCountdown';
 import { MotivationalQuote } from '@/components/dashboard/MotivationalQuote';
 import { LunchLitV12Banner } from '@/components/dashboard/LunchLitV12Banner';
+import { YearEndWrappedModal } from '@/components/dashboard/YearEndWrappedModal';
 import { SuggestionsSection } from '@/components/about/SuggestionsSection';
 import { LofiGirlPlayer } from '@/components/dashboard/LofiGirlPlayer';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
@@ -59,10 +60,27 @@ interface TodayDashboardProps {
 }
 
 export function TodayDashboard({ onNavigate }: TodayDashboardProps) {
+  const [wrappedOpen, setWrappedOpen] = useState(false);
+
   return (
     <div className="space-y-6 pb-12 animate-fade-up">
-      {/* LunchLit v1.5 Safety & Community Banner */}
-      <LunchLitV12Banner onNavigate={onNavigate} />
+      {/* LunchLit v1.5 Safety, Scenic Themes & Year-End Banner */}
+      <LunchLitV12Banner onNavigate={onNavigate} onOpenWrapped={() => setWrappedOpen(true)} />
+
+      {/* 2026 Year-End Recap Trigger */}
+      <div className="flex justify-end -mt-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setWrappedOpen(true)}
+          className="h-8 text-xs font-semibold gap-1.5 rounded-full border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          View Your 2026 Recap
+        </Button>
+      </div>
+
+      <YearEndWrappedModal open={wrappedOpen} onOpenChange={setWrappedOpen} />
 
       {/* 1. Dynamic Hero Section: Active Class / Period Banner */}
       <ActiveClassHero onNavigate={onNavigate} />

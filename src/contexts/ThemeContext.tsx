@@ -10,9 +10,11 @@ interface ThemeContextType {
   theme: ThemeName;
   colorMode: ColorMode;
   useThemeBackground: boolean;
+  animatedBackground: boolean;
   setTheme: (theme: ThemeName) => void;
   setColorMode: (mode: ColorMode) => void;
   setUseThemeBackground: (val: boolean) => void;
+  setAnimatedBackground: (val: boolean) => void;
   themes: { id: ThemeName; name: string; colors: { primary: string; accent: string } }[];
 }
 
@@ -258,6 +260,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeName>('midnight');
   const [colorMode, setColorModeState] = useState<ColorMode>('light');
   const [useThemeBackground, setUseThemeBackgroundState] = useState(false);
+  const [animatedBackground, setAnimatedBackgroundState] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('lunchlit_animated_bg') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  // Sync animated background class on <html>
+  useEffect(() => {
+    document.documentElement.classList.toggle('animated-bg-active', animatedBackground);
+  }, [animatedBackground]);
 
   // Load preferences from localStorage on mount
   useEffect(() => {
@@ -396,8 +410,29 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const setAnimatedBackground = (val: boolean) => {
+    setAnimatedBackgroundState(val);
+    try {
+      localStorage.setItem('lunchlit_animated_bg', String(val));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, colorMode, useThemeBackground, setTheme, setColorMode, setUseThemeBackground, themes }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        colorMode,
+        useThemeBackground,
+        animatedBackground,
+        setTheme,
+        setColorMode,
+        setUseThemeBackground,
+        setAnimatedBackground,
+        themes,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );

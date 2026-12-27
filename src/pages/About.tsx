@@ -12,15 +12,18 @@ const CURRENT_VERSION = '1.5';
 const changelogData = [
   {
     version: '1.5',
-    date: 'December 2026 (Safety & Community Edition)',
+    date: 'December 2026 (Safety, Scenic Themes & Year-End Edition)',
     changes: [
+      '🌙 Animated Scenic Theme Backgrounds: Toggle between Classic Solid and soothing scroll-linked living backgrounds for every theme — including Midnight’s glowing moon fading into a calm night river, Ocean waves, Sunset mountains, Forest fireflies, Lavender aurora, and Emerald Northern Lights',
+      '🏷️ Profile Flairs: Choose from 19 custom flair pills (Night Owl, 2026 Legend, Winter Edition, Coffee Powered, Class of ’27–’30, Code Wizard, LunchLit OG, and more) displayed beside your name and badge showcase',
+      '🎆 2026 Year-End Recap: Interactive multi-slide summary pulling your real completed tasks, unlocked badges, streak, brag sheet wins/hours, target colleges, theme, and flair — with 1-click copy to share',
       '🛡️ Block Users & Content: Block abusive users directly from Community posts, replies, Friend Chat, Profiles, or Poll comments, and manage/unblock anytime in Settings',
       '🚩 Report Users & Content: Built-in reporting dialog with reason categories and optional auto-block, backed by Supabase for real moderation review',
       '🤖 Upgraded Chat & Community Moderation: Word-boundary-safe filtering blocks hate speech, self-harm harassment, explicit content, and spam while eliminating false positives on school words like "class" and "assignment"',
       '🧑‍⚖️ Admin Safety Queue: New Safety tab in Admin Dashboard to review UGC reports and auto-flagged direct messages, approve messages, or delete reported posts',
       '🗳️ Live AI Study Buddy Community Poll: Retired the Tutor tab and launched a real, database-backed poll in AI Chat to vote & comment on keeping or removing AI Study Buddy',
       '🎓 College Directory Quick-Add: Browse 62+ colleges across 21 states + DC (including 24 T20/Ivies flagged as Reaches) with official addresses, deadlines, and state filtering',
-      '🐛 Bug Fixes: Fixed missing student context in AI Study Buddy offline fallback, timezone-safe college deadline display, and duplicate category counters',
+      '🐛 Bug Fixes: Fixed MobileBottomNav badge count bug (`unlocked.size` → `unlocked.length`), Deep Diver badge unreachable tabs, missing student context in AI fallback, and timezone-safe college deadline display',
     ],
   },
   {

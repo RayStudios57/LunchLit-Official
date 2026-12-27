@@ -9,8 +9,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { GoldName } from '@/components/GoldName';
 import { Link } from 'react-router-dom';
 import { ThemeLogo } from '@/components/ThemeLogo';
-import { LogOut, LogIn } from 'lucide-react';
+import { LogOut, LogIn, Moon } from 'lucide-react';
 import { NotificationBell } from '@/components/NotificationBell';
+import { useTheme } from '@/contexts/ThemeContext';
+import { ProfileFlairBadge } from '@/components/ProfileFlairBadge';
 import { useState, useEffect } from 'react';
 import type { TabType } from '@/pages/Index';
 
@@ -49,6 +51,7 @@ export function Header({ activeTab, onTabChange, onOpenSidebar }: HeaderProps) {
   const { profile } = useProfile();
   const { isAdmin } = useUserRoles();
   const { isPresentationMode, togglePresentationMode, canAccessPresentationMode } = usePresentationMode();
+  const { animatedBackground, setAnimatedBackground } = useTheme();
   const [navLayout, setNavLayoutState] = useState<NavLayout>(getNavLayout());
 
   useEffect(() => {
@@ -81,6 +84,15 @@ export function Header({ activeTab, onTabChange, onOpenSidebar }: HeaderProps) {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className={`h-9 w-9 rounded-full ${animatedBackground ? 'text-primary bg-primary/10' : 'text-muted-foreground'}`}
+              onClick={() => setAnimatedBackground(!animatedBackground)}
+              title={animatedBackground ? 'Switch to Classic Solid background' : 'Enable Animated Scenic background'}
+            >
+              {animatedBackground ? <Sparkles className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </Button>
             {user && <NotificationBell />}
             {user ? (
               <DropdownMenu>
@@ -92,8 +104,9 @@ export function Header({ activeTab, onTabChange, onOpenSidebar }: HeaderProps) {
                         {profile?.full_name?.charAt(0) || user.email?.charAt(0) || '?'}
                       </AvatarFallback>
                     </Avatar>
-                    <span className="hidden sm:inline text-sm">
+                    <span className="hidden sm:inline-flex items-center gap-1.5 text-sm">
                       <GoldName name={profile?.full_name || 'Account'} email={user.email} showcaseBadge={profile?.showcase_badge} crownSize={14} />
+                      <ProfileFlairBadge userId={user.id} compact className="hidden lg:inline-flex" />
                     </span>
                   </Button>
                 </DropdownMenuTrigger>

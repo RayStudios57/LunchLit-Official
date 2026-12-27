@@ -1,7 +1,7 @@
 # 📘 LunchLit
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.5%20Safety%20Edition-blue?style=for-the-badge&logo=appveyor" alt="Version 1.5">
+  <img src="https://img.shields.io/badge/Version-1.5%20Year--End%20Edition-blue?style=for-the-badge&logo=appveyor" alt="Version 1.5">
   <img src="https://img.shields.io/badge/Platform-Web-green?style=for-the-badge" alt="Platform Web">
   <img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge" alt="Status Live">
   <img src="https://img.shields.io/badge/Congressional%20App%20Challenge-2026%20Submission-gold?style=for-the-badge" alt="Congressional App Challenge 2026">
@@ -31,7 +31,10 @@
 
 ## ✨ Features 
 
-### 🛡️ v1.5 Safety & Community Edition
+### 🛡️✨ v1.5 Safety, Scenic Themes & Year-End Edition
+- **Animated Scenic Theme Backgrounds:** Choose between **Classic Solid** or scroll-responsive **Animated Scenic** backgrounds for every theme — including **Midnight's** glowing moon fading into a shimmering night river as you scroll, Ocean waves, Sunset mountains, Forest fireflies, Lavender aurora, and Emerald Northern Lights (accessible via Settings or the 1-tap header toggle).
+- **Profile Flairs:** 19 customizable flair pills (*Night Owl, 2026 Legend, Winter Edition, Coffee Powered, Class of '27–'30, Code Wizard, LunchLit OG*, etc.) shown beside your name and showcase badge across the app.
+- **2026 Year-End Recap:** Interactive multi-slide summary pulling your real LunchLit stats (tasks done, unlocked badges, streak, brag sheet wins/hours, target schools, theme, and flair) with 1-click copy/share.
 - **Block Users & Hide Content:** Block users directly from Community posts, replies, Friend Chat, Profiles, or Poll comments. Blocked users' content is immediately hidden, with 1-tap unblock management in **Settings → Blocked Users & Safety**.
 - **Report Users & Content:** Built-in reporting dialog across discussions, replies, direct messages, poll comments, and profiles with reason categories and optional auto-block.
 - **Upgraded Chat & Community Moderation:** Word-boundary-safe filter blocks slurs, hate speech, self-harm harassment, explicit content, and spam — without false-positives on normal school words like "class" or "assignment".

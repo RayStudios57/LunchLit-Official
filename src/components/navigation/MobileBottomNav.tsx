@@ -23,6 +23,7 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { GoldName } from '@/components/GoldName';
+import { ProfileFlairBadge } from '@/components/ProfileFlairBadge';
 import { useAuth } from '@/contexts/AuthContext';
 import { useProfile } from '@/hooks/useProfile';
 import { useUserRoles } from '@/hooks/useUserRoles';
@@ -161,13 +162,14 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
                 </AvatarFallback>
               </Avatar>
               <div className="text-left">
-                <div className="text-sm font-semibold flex items-center gap-1.5">
+                <div className="text-sm font-semibold flex items-center gap-1.5 flex-wrap">
                   <GoldName
                     name={profile?.full_name || 'LunchLit Student'}
                     email={user?.email}
                     showcaseBadge={profile?.showcase_badge}
                     crownSize={14}
                   />
+                  <ProfileFlairBadge userId={user?.id} compact />
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span>{profile?.grade_level ? `${profile.grade_level}th Grade` : 'Student'}</span>
@@ -176,10 +178,10 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
                       <Flame className="w-3 h-3 fill-amber-500" />
                       {taskStreak}d streak
                     </span>
-                  ) : unlocked && unlocked.size > 0 ? (
+                  ) : Array.isArray(unlocked) && unlocked.length > 0 ? (
                     <span className="inline-flex items-center gap-0.5 text-primary font-semibold">
                       <Award className="w-3 h-3" />
-                      {unlocked.size} badges
+                      {unlocked.length} badges
                     </span>
                   ) : null}
                 </div>
