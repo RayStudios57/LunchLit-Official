@@ -1,7 +1,7 @@
 # 📘 LunchLit
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.4%20Winter%20Edition-blue?style=for-the-badge&logo=appveyor" alt="Version 1.4">
+  <img src="https://img.shields.io/badge/Version-1.5%20Safety%20Edition-blue?style=for-the-badge&logo=appveyor" alt="Version 1.5">
   <img src="https://img.shields.io/badge/Platform-Web-green?style=for-the-badge" alt="Platform Web">
   <img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge" alt="Status Live">
   <img src="https://img.shields.io/badge/Congressional%20App%20Challenge-2026%20Submission-gold?style=for-the-badge" alt="Congressional App Challenge 2026">
@@ -30,6 +30,14 @@
 ---
 
 ## ✨ Features 
+
+### 🛡️ v1.5 Safety & Community Edition (Google Play Ready)
+- **Block Users & Hide Content:** Block users directly from Community posts, replies, Friend Chat, Profiles, or Poll comments. Blocked users' content is immediately hidden, with 1-tap unblock management in **Settings → Blocked Users & Safety**.
+- **Report Users & Content:** Built-in reporting dialog across discussions, replies, direct messages, poll comments, and profiles with reason categories and optional auto-block.
+- **Upgraded Chat & Community Moderation:** Word-boundary-safe filter blocks slurs, hate speech, self-harm harassment, explicit content, and spam — without false-positives on normal school words like "class" or "assignment".
+- **Admin Safety Queue:** Dedicated **Safety** tab in the Admin Dashboard to review user reports and auto-flagged chat messages, approve messages, or remove violating posts.
+- **Live AI Study Buddy Community Poll:** Retired the Tutor tab and launched a real database-backed poll right inside AI Chat so students can vote & comment on keeping or removing AI Study Buddy.
+- **College Directory Quick-Add:** 62+ curated colleges across 21 states + DC (including 24 T20/Ivies flagged as Reaches) with official addresses, deadlines, and state filtering.
 
 ### ❄️ v1.4 Winter Edition — College Prep & Opportunity Engine
 - **High School Internship Finder:** 30+ curated, verified opportunities (NASA OSTEM & SEES, MIT PRIMES, RSI at MIT, Stanford SIMR, SEAP U.S. Navy, Jackson Laboratory Genomics, Fermilab TARGET, Memorial Sloan Kettering HOPP, Brookhaven, Princeton Summer Journalism Program, Max Planck Neuroscience, City of Hope, Federal Reserve, Ladder Internships) with field, compensation, and remote/in-person filters.

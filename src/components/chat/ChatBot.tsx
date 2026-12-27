@@ -24,6 +24,7 @@ import {
   buildStudentSystemPrompt,
   StudentAcademicContext,
 } from '@/lib/aiService';
+import { AiBuddyPollBanner } from './AiBuddyPollBanner';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -321,8 +322,8 @@ export function ChatBot() {
     try {
       await streamChat(updatedMessages);
     } catch (error) {
-      // Graceful local study fallback
-      const fallbackResponse = generateLocalStudyBuddyResponse(userText, updatedMessages);
+      // Graceful local study fallback with full student context
+      const fallbackResponse = generateLocalStudyBuddyResponse(userText, updatedMessages, studentContext);
       await simulateLocalStream(fallbackResponse);
     } finally {
       setIsLoading(false);
@@ -352,6 +353,9 @@ export function ChatBot() {
 
   return (
     <div className="space-y-6">
+      {/* Live Community Poll for AI Study Buddy Tab */}
+      <AiBuddyPollBanner />
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold mb-1 flex items-center gap-2">

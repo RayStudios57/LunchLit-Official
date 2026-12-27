@@ -58,7 +58,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
             variant="outline"
             className="bg-primary/20 border-primary/40 text-primary text-[10px] font-bold tracking-wider uppercase px-2 py-0.5"
           >
-            v1.4 Official Release
+            v1.5 Safety &amp; Community Edition
           </Badge>
           <span className="font-semibold text-foreground">
             Congressional App Challenge 2026 Submission &amp; College Prep Opportunity Engine
@@ -111,7 +111,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                   LunchLIT
                 </span>
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/15 text-primary border border-primary/30 uppercase tracking-widest hidden sm:inline-block">
-                  v1.4
+                  v1.5
                 </span>
               </div>
               <span className="text-xs sm:text-sm font-medium text-muted-foreground tracking-tight -mt-0.5">
@@ -124,7 +124,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
           <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
             <a href="#award-section" className="hover:text-foreground transition-colors">Awards &amp; Recognition</a>
             <a href="#features-section" className="hover:text-foreground transition-colors">Core Features</a>
-            <a href="#college-prep" className="hover:text-foreground transition-colors">College Prep 1.4</a>
+            <a href="#college-prep" className="hover:text-foreground transition-colors">College Prep</a>
             <a href="#community" className="hover:text-foreground transition-colors">Community</a>
           </nav>
 

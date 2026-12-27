@@ -13,6 +13,12 @@ export interface Suggestion {
   created_at: string;
 }
 
+const INTERNAL_CATEGORIES = new Set([
+  'ugc_report',
+  'ai_buddy_poll_vote',
+  'ai_buddy_poll_comment',
+]);
+
 export function useSuggestions() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -26,7 +32,9 @@ export function useSuggestions() {
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      return data as Suggestion[];
+      return (data as Suggestion[]).filter(
+        (s) => !INTERNAL_CATEGORIES.has(s.category || '')
+      );
     },
   });
 

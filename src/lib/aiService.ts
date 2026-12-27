@@ -428,7 +428,7 @@ ${schoolsList}
    Top admissions committees (MIT, Stanford, Ivies) value deep, focused commitment in one domain over a shallow list of 10 clubs. Connect your coursework to tangible external impact (e.g., publishing research, competing in USACO/AMC, or launching a civic tech project).
 2. **Impact-Oriented Brag Sheet Descriptions:**
    Use the executive formula: *"Accomplished [X], as measured by [Y], by doing [Z]"*. Turn *"Tutored middle schoolers"* into *"Mentored 12 middle school students in algebra weekly, resulting in a 1.2 letter-grade improvement across the term"*.
-3. **Explore LunchLit v1.4 Opportunities:**
+3. **Explore LunchLit v1.5 Opportunities:**
    - Browse our expanded **High School Internship Finder** (30+ programs including NASA OSTEM, NIH HS-SIP, Bank of America Student Leaders).
    - Check the **Competition Radar** for USACO, AMC 10/12, Wharton Global Youth, and the Congressional App Challenge!
 
@@ -478,7 +478,7 @@ Keep it under 150 words:
   ) {
     return `### 🏆 Top High School Competitions & Internships (Snowday Indexed)
 
-Here are the highest-impact opportunities curated in LunchLit's **v1.4 College Prep module**:
+Here are the highest-impact opportunities curated in LunchLit's **v1.5 College Prep module**:
 
 #### 🌟 Premier STEM & Tech Competitions:
 - **STEM Research:** *Regeneron STS* ($250k top prize), *Regeneron ISEF*, *MIT THINK Scholars*.
@@ -533,7 +533,7 @@ Here is what we can do together:
 - **🔬 Science & Labs:** Review AP Physics mechanics, chemistry stoichiometry, and biology pathways.
 - **✍️ Essay Feedback:** Submit your working thesis statement, essay hook, or draft for editorial critique.
 - **🎓 College Strategy:** Evaluate reach/match schools, brag sheet extracurriculars, and recommendation letters.
-- **🏆 Internships & Competitions:** Discover top programs from our **v1.4 Opportunity Radar** tailored to your grade level.
+- **🏆 Internships & Competitions:** Discover top programs from our **v1.5 Opportunity Radar** tailored to your grade level.
 
 What would you like to tackle right now?`;
 }

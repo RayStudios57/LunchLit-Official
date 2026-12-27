@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Sparkles, Snowflake, Briefcase, Trophy, Bot, ArrowRight, Radio } from 'lucide-react';
+import { X, Sparkles, Snowflake, ShieldCheck, Vote, GraduationCap, Bot, ArrowRight, Flag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -23,7 +23,7 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
   }>>([]);
 
   useEffect(() => {
-    const dismissed = localStorage.getItem('lunchlit_v14_banner_dismissed');
+    const dismissed = localStorage.getItem('lunchlit_v15_banner_dismissed');
     if (!dismissed) setVisible(true);
 
     // Generate gentle winter snowflakes
@@ -44,7 +44,7 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
 
   const dismiss = () => {
     setVisible(false);
-    localStorage.setItem('lunchlit_v14_banner_dismissed', 'true');
+    localStorage.setItem('lunchlit_v15_banner_dismissed', 'true');
   };
 
   return (
@@ -86,60 +86,60 @@ export function LunchLitV12Banner({ onNavigate }: LunchLitV12BannerProps) {
           <Snowflake className="h-3.5 w-3.5 text-cyan-400 animate-spin" style={{ animationDuration: '8s' }} />
           <span>Major Update Released</span>
           <span className="text-muted-foreground">•</span>
-          <span className="text-cyan-200">v1.4 Winter Edition</span>
+          <span className="text-cyan-200">v1.5 Safety Edition</span>
         </div>
 
         {/* Title */}
         <div className="flex items-center justify-center gap-2 flex-wrap">
-          <Snowflake className="h-6 w-6 text-cyan-400 hidden sm:inline-block" />
+          <ShieldCheck className="h-6 w-6 text-cyan-400 hidden sm:inline-block" />
           <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
-            LunchLit v1.4 — Winter Edition &amp; Opportunities
+            LunchLit v1.5 — Safety &amp; Community Edition
           </h2>
           <Sparkles className="h-6 w-6 text-amber-300 style-delay-200 hidden sm:inline-block" />
         </div>
 
         {/* Description */}
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Welcome to the Winter 1.4 release: Expanded High School Internships &amp; Competitions database, in-app synced Pomodoro Focus Beats, smartened Socratic AI Study Buddy, and verified Congressional App Challenge submission! ❄️🎓
+          Now Google Play ready! Block users, report posts &amp; messages, enjoy upgraded word-boundary chat moderation, quick-add 62+ colleges (T20 reaches + state schools), and vote in the live AI Study Buddy community poll. 🛡️❄️
         </p>
 
         {/* Feature Highlights Pills */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1 max-w-3xl">
           <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Briefcase className="w-3 h-3 text-cyan-400" /> HS Internship Finder
+            <ShieldCheck className="w-3 h-3 text-emerald-400" /> Block &amp; Chat Moderation
           </Badge>
           <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Trophy className="w-3 h-3 text-amber-400" /> HS Competition Radar
+            <Flag className="w-3 h-3 text-destructive" /> Content &amp; User Reporting
           </Badge>
           <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Bot className="w-3 h-3 text-sky-400" /> Smart Socratic AI Buddy
+            <Vote className="w-3 h-3 text-amber-400" /> Live AI Buddy Poll
           </Badge>
           <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Radio className="w-3 h-3 text-indigo-400" /> Focus Beats Study Radio
+            <GraduationCap className="w-3 h-3 text-sky-400" /> 62+ College Directory
           </Badge>
           <Badge variant="secondary" className="text-[11px] font-semibold bg-card/80 border border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <span>🏛️</span> Congressional App Challenge
+            <Bot className="w-3 h-3 text-indigo-400" /> Smarter Moderation Filter
           </Badge>
         </div>
 
         {/* Quick Action Navigation */}
         {onNavigate && (
-          <div className="flex items-center gap-2 pt-1">
+          <div className="flex items-center gap-2 pt-1 flex-wrap justify-center">
             <Button
               size="sm"
               variant="default"
               className="text-xs font-bold gap-1.5 h-8 px-3 rounded-lg shadow-md bg-cyan-600 hover:bg-cyan-500 text-white"
-              onClick={() => onNavigate('portfolio')}
+              onClick={() => onNavigate('chat')}
             >
-              Explore College Prep <ArrowRight className="w-3.5 h-3.5" />
+              Vote in AI Buddy Poll <ArrowRight className="w-3.5 h-3.5" />
             </Button>
             <Button
               size="sm"
               variant="outline"
               className="text-xs font-medium h-8 px-3 rounded-lg bg-card/60 hover:bg-card border-cyan-500/30"
-              onClick={() => onNavigate('chat')}
+              onClick={() => onNavigate('portfolio')}
             >
-              Ask AI Study Buddy
+              Explore College Prep
             </Button>
           </div>
         )}

@@ -8,13 +8,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Search, Users, Award, Crown, UserPlus, Heart, Check, X, PartyPopper, Calendar, CheckSquare, MessageCircle, ShieldOff, Eye, EyeOff, Star } from 'lucide-react';
+import { Search, Users, Award, Crown, UserPlus, Heart, Check, X, PartyPopper, Calendar, CheckSquare, MessageCircle, ShieldOff, Eye, EyeOff, Star, Flag, Ban, Unlock } from 'lucide-react';
 import { ALL_BADGES_INCLUDING_MASTER, MASTER_BADGE } from '@/hooks/useAchievements';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFriends } from '@/hooks/useFriends';
 import { FriendChat } from './FriendChat';
 import { useToast } from '@/hooks/use-toast';
 import { usePresenceTracker, type PresenceStatus } from '@/hooks/usePresence';
+import { useUserSafety } from '@/hooks/useUserSafety';
+import { ReportDialog, type ReportTarget } from '@/components/safety/ReportDialog';
+import { BlockedUsersCard } from '@/components/safety/BlockedUsersCard';
 
 const OWNER_USER_ID = '724c21f3-d6ba-497a-8ad9-a80dab24b55d';
 
@@ -38,6 +41,8 @@ export function FriendsView() {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [chatWith, setChatWith] = useState<{ userId: string; name: string; avatar?: string | null } | null>(null);
   const { acceptedFriends, pendingReceived, pendingSent, sendRequest, acceptRequest, removeFriend, sendCheer } = useFriends();
+  const { isBlocked, blockUser, unblockUser } = useUserSafety();
+  const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
 
   // Rich presence tracking for friends
   const friendIds = useMemo(() => 
@@ -210,7 +215,7 @@ export function FriendsView() {
   );
 
   const filtered = profiles.filter(p =>
-    p.user_id !== user?.id && (
+    p.user_id !== user?.id && !isBlocked(p.user_id) && (
       p.full_name?.toLowerCase().includes(search.toLowerCase()) ||
       p.school_name?.toLowerCase().includes(search.toLowerCase())
     )
@@ -285,7 +290,8 @@ export function FriendsView() {
               )}
               
               {/* Friend actions */}
-              <div className="flex gap-2 mt-2">
+              <div className="flex flex-col items-center gap-2 mt-2">
+                <div className="flex gap-2 flex-wrap justify-center">
                 {user && selectedUserId !== user.id && (
                   isFriend ? (
                     <div className="flex flex-wrap gap-2">
@@ -310,10 +316,57 @@ export function FriendsView() {
                     </Button>
                   )
                 )}
+                </div>
+                {user && selectedUserId !== user.id && (
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-7 text-xs gap-1"
+                      onClick={() =>
+                        setReportTarget({
+                          targetType: 'user',
+                          targetId: selectedUserId,
+                          reportedUserId: selectedUserId,
+                          displayLabel: selectedProfile.full_name || 'Student',
+                          preview: `User profile: ${selectedProfile.full_name || 'Student'}`,
+                        })
+                      }
+                    >
+                      <Flag className="w-3 h-3 text-destructive" />
+                      Report User
+                    </Button>
+                    {isBlocked(selectedUserId) ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-7 text-xs gap-1"
+                        onClick={() => unblockUser(selectedUserId)}
+                      >
+                        <Unlock className="w-3 h-3" />
+                        Unblock
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-7 text-xs gap-1 text-destructive hover:text-destructive"
+                        onClick={() => {
+                          blockUser(selectedUserId, selectedProfile.full_name || 'Student');
+                          setSelectedUserId(null);
+                        }}
+                      >
+                        <Ban className="w-3 h-3" />
+                        Block User
+                      </Button>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </CardContent>
         </Card>
+        <ReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
 
         <Card className="card-elevated">
           <CardHeader>
@@ -694,6 +747,8 @@ export function FriendsView() {
           )}
         </TabsContent>
       </Tabs>
+      <BlockedUsersCard />
+      <ReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
     </div>
   );
 }

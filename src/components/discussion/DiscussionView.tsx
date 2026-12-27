@@ -14,13 +14,17 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { MessageSquare, Send, Plus, ArrowLeft, Trash2, Pin, School, Eye, EyeOff } from 'lucide-react';
+import { MessageSquare, Send, Plus, ArrowLeft, Trash2, Pin, School, Eye, EyeOff, Flag, Ban, MoreVertical, ShieldCheck } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { RoleIcon } from './RoleIcon';
 import { useQuery } from '@tanstack/react-query';
+import { useUserSafety } from '@/hooks/useUserSafety';
+import { ReportDialog, type ReportTarget } from '@/components/safety/ReportDialog';
+import { BlockedUsersCard } from '@/components/safety/BlockedUsersCard';
 
 const CATEGORIES = [
   { id: 'all', label: 'All' },
@@ -167,18 +171,23 @@ export function DiscussionView() {
   
   const { discussions, isLoading, createDiscussion, deleteDiscussion } = useDiscussions(category);
   const { toast } = useToast();
+  const { isBlocked, blockUser, blockedUsers } = useUserSafety();
   
   const [peekedUserId, setPeekedUserId] = useState<string | null>(null);
+  const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
+  const [showBlockedModal, setShowBlockedModal] = useState(false);
 
   // Get unique user IDs from discussions for role display
   const discussionUserIds = [...new Set(discussions.map(d => d.user_id))];
   const { data: roleDisplays = {} } = useUserRoleDisplays(discussionUserIds);
   const { data: publicAuthors = {} } = usePublicAuthors(discussionUserIds);
 
-  // Filter discussions by school if toggled
-  const filteredDiscussions = showSchoolOnly && profile?.school_id
+  // Filter discussions by school if toggled, and hide posts from blocked users
+  const schoolFilteredDiscussions = showSchoolOnly && profile?.school_id
     ? discussions.filter(d => d.school_id === profile.school_id || !d.school_id)
     : discussions;
+  const filteredDiscussions = schoolFilteredDiscussions.filter(d => !isBlocked(d.user_id));
+  const hiddenBlockedCount = schoolFilteredDiscussions.length - filteredDiscussions.length;
 
   const handlePinToggle = async (discussionId: string) => {
     if (!isAdmin) return;
@@ -271,11 +280,37 @@ export function DiscussionView() {
         </div>
       </div>
 
-      {/* Anonymous Mode Notice */}
-      <div className="flex items-center gap-2 text-sm text-muted-foreground bg-secondary/50 p-3 rounded-lg">
-        <EyeOff className="h-4 w-4" />
-        <span>Your posts appear anonymously unless your profile is set to Public in Settings.</span>
+      {/* Anonymous Mode & Community Safety Notice */}
+      <div className="flex items-center justify-between gap-3 flex-wrap text-sm text-muted-foreground bg-secondary/50 p-3 rounded-lg">
+        <div className="flex items-center gap-2 min-w-0">
+          <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
+          <span className="text-xs sm:text-sm">
+            Moderated community · Posts appear anonymously unless your profile is Public. Use <strong>⋮</strong> on any post to report or block.
+          </span>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          className="h-7 text-xs gap-1.5 shrink-0"
+          onClick={() => setShowBlockedModal(true)}
+        >
+          <Ban className="w-3.5 h-3.5" />
+          Blocked ({blockedUsers.length})
+        </Button>
       </div>
+
+      {hiddenBlockedCount > 0 && (
+        <div className="text-xs text-muted-foreground flex items-center justify-between bg-muted/40 px-3 py-2 rounded-lg border border-border/50">
+          <span>{hiddenBlockedCount} post{hiddenBlockedCount !== 1 ? 's' : ''} hidden from blocked users.</span>
+          <button
+            type="button"
+            className="text-primary hover:underline font-medium"
+            onClick={() => setShowBlockedModal(true)}
+          >
+            Manage blocked users
+          </button>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="space-y-4">
@@ -375,7 +410,7 @@ export function DiscussionView() {
                       </>
                     );
                   })()}
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1 shrink-0">
                     <Badge variant="secondary">{discussion.category}</Badge>
                     {isAdmin && (
                       <Button
@@ -390,6 +425,53 @@ export function DiscussionView() {
                         <Pin className={`w-4 h-4 ${discussion.is_pinned ? 'text-primary fill-primary' : ''}`} />
                       </Button>
                     )}
+                    {discussion.user_id !== user.id && (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8"
+                            onClick={(e) => e.stopPropagation()}
+                            title="Safety options"
+                          >
+                            <MoreVertical className="w-4 h-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              const pub = publicAuthors[discussion.user_id];
+                              const isAnon = !pub || BOT_USER_IDS.has(discussion.user_id);
+                              const displayName = isAnon ? getAnonymousName(discussion.user_id) : (pub!.full_name || 'Student');
+                              setReportTarget({
+                                targetType: 'discussion',
+                                targetId: discussion.id,
+                                reportedUserId: BOT_USER_IDS.has(discussion.user_id) ? null : discussion.user_id,
+                                displayLabel: displayName,
+                                preview: `${discussion.title || ''}: ${discussion.content}`.slice(0, 140),
+                              });
+                            }}
+                          >
+                            <Flag className="w-4 h-4 mr-2 text-destructive" />
+                            Report Post
+                          </DropdownMenuItem>
+                          {!BOT_USER_IDS.has(discussion.user_id) && (
+                            <DropdownMenuItem
+                              className="text-destructive focus:text-destructive"
+                              onClick={() => {
+                                const pub = publicAuthors[discussion.user_id];
+                                const displayName = pub?.full_name || getAnonymousName(discussion.user_id);
+                                blockUser(discussion.user_id, displayName);
+                              }}
+                            >
+                              <Ban className="w-4 h-4 mr-2" />
+                              Block User
+                            </DropdownMenuItem>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
                   </div>
                 </div>
               </CardContent>
@@ -399,6 +481,12 @@ export function DiscussionView() {
       )}
 
       <ProfilePeekDialog userId={peekedUserId} onClose={() => setPeekedUserId(null)} />
+      <ReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
+      <Dialog open={showBlockedModal} onOpenChange={setShowBlockedModal}>
+        <DialogContent className="max-w-lg">
+          <BlockedUsersCard />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -528,9 +616,12 @@ function DiscussionThread({
   const { discussions } = useDiscussions();
   const { replies, isLoading } = useDiscussionReplies(discussionId);
   const { createDiscussion, deleteDiscussion } = useDiscussions();
+  const { isBlocked, blockUser } = useUserSafety();
   const [replyContent, setReplyContent] = useState('');
+  const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
 
   const discussion = discussions.find(d => d.id === discussionId);
+  const visibleReplies = replies.filter(r => !isBlocked(r.user_id));
 
   const handleReply = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -575,18 +666,57 @@ function DiscussionThread({
                 {getAnonymousName(discussion.user_id)} • {formatDistanceToNow(new Date(discussion.created_at), { addSuffix: true })}
               </p>
             </div>
-            {(discussion.user_id === user?.id || isAdmin) && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => {
-                  deleteDiscussion.mutate(discussionId);
-                  onBack();
-                }}
-              >
-                <Trash2 className="w-4 h-4 text-destructive" />
-              </Button>
-            )}
+            <div className="flex items-center gap-1">
+              {discussion.user_id !== user?.id && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" title="Safety options">
+                      <MoreVertical className="w-4 h-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                      onClick={() =>
+                        setReportTarget({
+                          targetType: 'discussion',
+                          targetId: discussionId,
+                          reportedUserId: BOT_USER_IDS.has(discussion.user_id) ? null : discussion.user_id,
+                          displayLabel: getAnonymousName(discussion.user_id),
+                          preview: `${discussion.title || ''}: ${discussion.content}`.slice(0, 140),
+                        })
+                      }
+                    >
+                      <Flag className="w-4 h-4 mr-2 text-destructive" />
+                      Report Post
+                    </DropdownMenuItem>
+                    {!BOT_USER_IDS.has(discussion.user_id) && (
+                      <DropdownMenuItem
+                        className="text-destructive focus:text-destructive"
+                        onClick={() => {
+                          blockUser(discussion.user_id, getAnonymousName(discussion.user_id));
+                          onBack();
+                        }}
+                      >
+                        <Ban className="w-4 h-4 mr-2" />
+                        Block User
+                      </DropdownMenuItem>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+              {(discussion.user_id === user?.id || isAdmin) && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => {
+                    deleteDiscussion.mutate(discussionId);
+                    onBack();
+                  }}
+                >
+                  <Trash2 className="w-4 h-4 text-destructive" />
+                </Button>
+              )}
+            </div>
           </div>
         </CardHeader>
         <CardContent>
@@ -596,10 +726,10 @@ function DiscussionThread({
 
       <div className="space-y-3">
         <h3 className="font-medium text-sm text-muted-foreground">
-          {replies.length} {replies.length === 1 ? 'Reply' : 'Replies'}
+          {visibleReplies.length} {visibleReplies.length === 1 ? 'Reply' : 'Replies'}
         </h3>
 
-        {replies.map((reply, index) => (
+        {visibleReplies.map((reply, index) => (
           <Card key={reply.id} className="animate-fade-up" style={{ animationDelay: `${index * 0.05}s` }}>
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
@@ -620,16 +750,50 @@ function DiscussionThread({
                   </div>
                   <p className="text-sm whitespace-pre-wrap">{reply.content}</p>
                 </div>
-                {(reply.user_id === user?.id || isAdmin) && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
-                    onClick={() => deleteDiscussion.mutate(reply.id)}
-                  >
-                    <Trash2 className="w-3 h-3 text-destructive" />
-                  </Button>
-                )}
+                <div className="flex items-center gap-0.5 shrink-0">
+                  {reply.user_id !== user?.id && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" title="Safety options">
+                          <MoreVertical className="w-3.5 h-3.5" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem
+                          onClick={() =>
+                            setReportTarget({
+                              targetType: 'reply',
+                              targetId: reply.id,
+                              reportedUserId: reply.user_id,
+                              displayLabel: getAnonymousName(reply.user_id),
+                              preview: reply.content.slice(0, 140),
+                            })
+                          }
+                        >
+                          <Flag className="w-4 h-4 mr-2 text-destructive" />
+                          Report Reply
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-destructive focus:text-destructive"
+                          onClick={() => blockUser(reply.user_id, getAnonymousName(reply.user_id))}
+                        >
+                          <Ban className="w-4 h-4 mr-2" />
+                          Block User
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                  {(reply.user_id === user?.id || isAdmin) && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8"
+                      onClick={() => deleteDiscussion.mutate(reply.id)}
+                    >
+                      <Trash2 className="w-3 h-3 text-destructive" />
+                    </Button>
+                  )}
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -638,7 +802,7 @@ function DiscussionThread({
 
       <form onSubmit={handleReply} className="flex gap-2">
         <Input
-          placeholder="Write a reply (anonymous)..."
+          placeholder="Write a reply (anonymous, moderated)..."
           value={replyContent}
           onChange={(e) => setReplyContent(e.target.value)}
           maxLength={1000}
@@ -647,6 +811,8 @@ function DiscussionThread({
           <Send className="w-4 h-4" />
         </Button>
       </form>
+
+      <ReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
     </div>
   );
 }

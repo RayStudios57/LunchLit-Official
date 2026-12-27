@@ -9,10 +9,11 @@ import { AdminProfiles } from '@/components/admin/AdminProfiles';
 import { AdminStudyHalls } from '@/components/admin/AdminStudyHalls';
 import { AdminRoleRequests } from '@/components/admin/AdminRoleRequests';
 import { AdminFeedback } from '@/components/admin/AdminFeedback';
+import { AdminModeration } from '@/components/admin/AdminModeration';
 import { AdminGuard } from '@/components/admin/AdminGuard';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, Shield, Users, Mail, School, Utensils, UserCheck, BookOpen, ShieldCheck, ArrowUpCircle, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Shield, Users, Mail, School, Utensils, UserCheck, BookOpen, ShieldCheck, ArrowUpCircle, MessageSquare, ShieldAlert } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 
@@ -44,10 +45,14 @@ function AdminContent() {
         
         <main className="container mx-auto px-4 py-8 max-w-6xl">
           <Tabs defaultValue="users" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-9">
+            <TabsList className="grid w-full grid-cols-5 sm:grid-cols-10 h-auto">
               <TabsTrigger value="users" className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
                 <span className="hidden sm:inline">Roles</span>
+              </TabsTrigger>
+              <TabsTrigger value="moderation" className="flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4 text-destructive" />
+                <span className="hidden sm:inline">Safety</span>
               </TabsTrigger>
               <TabsTrigger value="requests" className="flex items-center gap-2">
                 <ArrowUpCircle className="h-4 w-4" />
@@ -85,6 +90,10 @@ function AdminContent() {
             
             <TabsContent value="users">
               <AdminUserRoles />
+            </TabsContent>
+
+            <TabsContent value="moderation">
+              <AdminModeration />
             </TabsContent>
 
             <TabsContent value="requests">

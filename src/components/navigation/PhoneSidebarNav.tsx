@@ -35,7 +35,6 @@ const TILES: { id: TabType; label: string; icon: typeof Calendar }[] = [
   { id: 'classes', label: 'Classes', icon: Book },
   { id: 'portfolio', label: 'College Prep', icon: Target },
   { id: 'chat', label: 'AI Chat', icon: MessageCircle },
-  { id: 'tutor', label: 'Tutors', icon: GraduationCap },
   { id: 'profiles', label: 'Friends', icon: UserRound },
 ];
 

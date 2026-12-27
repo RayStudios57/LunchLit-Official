@@ -7,23 +7,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { ArrowLeft, Send, Image as ImageIcon, Smile, Check, CheckCheck, AlertTriangle, X } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { ArrowLeft, Send, Image as ImageIcon, Smile, Check, CheckCheck, AlertTriangle, MoreVertical, Flag, Ban, Unlock } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
-
-// Simple inappropriate content filter
-const FLAGGED_WORDS = [
-  'fuck', 'shit', 'bitch', 'ass', 'damn', 'dick', 'pussy', 'cock', 'cunt',
-  'nigger', 'nigga', 'faggot', 'retard', 'kys', 'kill yourself', 'suicide',
-  'nude', 'nudes', 'sext', 'porn', 'xxx',
-];
-
-function checkInappropriate(text: string): string | null {
-  const lower = text.toLowerCase();
-  for (const word of FLAGGED_WORDS) {
-    if (lower.includes(word)) return `Contains inappropriate language: "${word}"`;
-  }
-  return null;
-}
+import { moderateText } from '@/lib/moderation';
+import { useUserSafety } from '@/hooks/useUserSafety';
+import { ReportDialog, type ReportTarget } from '@/components/safety/ReportDialog';
 
 const EMOJI_LIST = ['😊', '😂', '❤️', '👍', '🎉', '🔥', '💪', '📚', '✨', '😢', '😡', '🤔', '👀', '💯', '🙏', '😎', '🥳', '😴', '🤝', '👋'];
 
@@ -37,14 +26,17 @@ interface FriendChatProps {
 export function FriendChat({ friendUserId, friendName, friendAvatar, onBack }: FriendChatProps) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const { isBlocked, blockUser, unblockUser } = useUserSafety();
   const [message, setMessage] = useState('');
   const [showEmojis, setShowEmojis] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [friendTyping, setFriendTyping] = useState(false);
+  const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const typingChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  const friendIsBlocked = isBlocked(friendUserId);
 
   const { data: messages = [] } = useQuery({
     queryKey: ['direct-messages', user?.id, friendUserId],
@@ -161,8 +153,18 @@ export function FriendChat({ friendUserId, friendName, friendAvatar, onBack }: F
       const imageUrl = opts?.imageUrl;
       if (!content && !imageUrl) return;
 
-      // Check moderation
-      const flagReason = content ? checkInappropriate(content) : null;
+      // Check word-boundary-safe moderation (prevents false positives on words like "class" or "assignment")
+      const mod = content ? moderateText(content, false) : { allowed: true, flagged: false, reason: null, severity: 'none' as const };
+      if (!mod.allowed) {
+        toast({
+          title: 'Message blocked',
+          description: mod.reason || 'This message violates LunchLit community guidelines.',
+          variant: 'destructive',
+        });
+        throw new Error(mod.reason || 'Message blocked');
+      }
+
+      const flagReason = mod.flagged ? mod.reason : null;
 
       const { error } = await supabase.from('direct_messages').insert({
         sender_id: user.id,
@@ -242,12 +244,68 @@ export function FriendChat({ friendUserId, friendName, friendAvatar, onBack }: F
           </Avatar>
           <div className="flex-1 min-w-0">
             <CardTitle className="text-base font-medium">{friendName}</CardTitle>
-            {friendTyping && (
+            {friendTyping && !friendIsBlocked && (
               <p className="text-xs text-primary animate-pulse">typing...</p>
             )}
           </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="shrink-0" title="Chat safety options">
+                <MoreVertical className="w-4 h-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem
+                onClick={() =>
+                  setReportTarget({
+                    targetType: 'user',
+                    targetId: friendUserId,
+                    reportedUserId: friendUserId,
+                    displayLabel: friendName,
+                    preview: `Direct chat with ${friendName}`,
+                  })
+                }
+              >
+                <Flag className="w-4 h-4 mr-2 text-destructive" />
+                Report User / Chat
+              </DropdownMenuItem>
+              {friendIsBlocked ? (
+                <DropdownMenuItem onClick={() => unblockUser(friendUserId)}>
+                  <Unlock className="w-4 h-4 mr-2" />
+                  Unblock {friendName}
+                </DropdownMenuItem>
+              ) : (
+                <DropdownMenuItem
+                  className="text-destructive focus:text-destructive"
+                  onClick={() => blockUser(friendUserId, friendName)}
+                >
+                  <Ban className="w-4 h-4 mr-2" />
+                  Block {friendName}
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </CardHeader>
 
+        {friendIsBlocked ? (
+          <div className="flex-1 flex flex-col items-center justify-center p-6 text-center gap-3">
+            <Ban className="w-10 h-10 text-muted-foreground" />
+            <div>
+              <p className="font-medium text-sm">You have blocked {friendName}</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Messages in this conversation are hidden. Unblock them anytime to chat again.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={onBack}>Back</Button>
+              <Button size="sm" onClick={() => unblockUser(friendUserId)}>
+                <Unlock className="w-3.5 h-3.5 mr-1.5" />
+                Unblock User
+              </Button>
+            </div>
+          </div>
+        ) : (
+        <>
         <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
           {messages.length === 0 ? (
             <div className="flex items-center justify-center h-full text-muted-foreground text-sm">
@@ -258,7 +316,7 @@ export function FriendChat({ friendUserId, friendName, friendAvatar, onBack }: F
               const isMine = msg.sender_id === user?.id;
               const isFlagged = msg.is_flagged;
               return (
-                <div key={msg.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
+                <div key={msg.id} className={`group flex items-end gap-1.5 ${isMine ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-[75%] rounded-2xl px-4 py-2 text-sm ${
                     isFlagged
                       ? 'bg-destructive/10 border border-destructive/30 text-muted-foreground italic'
@@ -301,6 +359,25 @@ export function FriendChat({ friendUserId, friendName, friendAvatar, onBack }: F
                       )}
                     </div>
                   </div>
+                  {!isMine && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6 opacity-40 hover:opacity-100 text-muted-foreground hover:text-destructive shrink-0"
+                      title="Report message"
+                      onClick={() =>
+                        setReportTarget({
+                          targetType: 'direct_message',
+                          targetId: msg.id,
+                          reportedUserId: msg.sender_id,
+                          displayLabel: friendName,
+                          preview: msg.content?.slice(0, 140),
+                        })
+                      }
+                    >
+                      <Flag className="w-3 h-3" />
+                    </Button>
+                  )}
                 </div>
               );
             })
@@ -383,7 +460,10 @@ export function FriendChat({ friendUserId, friendName, friendAvatar, onBack }: F
             <Send className="w-4 h-4" />
           </Button>
         </form>
+        </>
+        )}
       </Card>
+      <ReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
     </div>
   );
 }

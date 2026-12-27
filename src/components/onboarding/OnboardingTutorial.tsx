@@ -85,8 +85,8 @@ const TUTORIAL_STEPS: TutorialStep[] = [
   },
   {
     icon: BookOpen,
-    title: 'Study Hall & Tutors',
-    description: 'Find available study halls in real-time and connect with tutors for extra help.',
+    title: 'College Prep & Opportunities',
+    description: 'Browse 62+ target colleges (T20 reaches + state schools), internships, competitions, and scholarships.',
     color: 'from-teal-500 to-cyan-500',
   },
   {

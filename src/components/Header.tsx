@@ -1,4 +1,4 @@
-import { Calendar, CheckSquare, Book, Heart, BookOpen, GraduationCap, MessageCircle, Users, Settings, Trophy, Shield, Target, Presentation, Menu, Sparkles } from 'lucide-react';
+import { Calendar, CheckSquare, Book, Heart, MessageCircle, Users, Settings, Trophy, Shield, Target, Presentation, Menu, Sparkles } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useProfile } from '@/hooks/useProfile';
 import { useUserRoles } from '@/hooks/useUserRoles';
@@ -40,7 +40,6 @@ const allTabs = [
   { id: 'tasks' as const, label: 'Tasks', icon: CheckSquare },
   { id: 'discuss' as const, label: 'Community', icon: Users },
   { id: 'chat' as const, label: 'AI Chat', icon: MessageCircle },
-  { id: 'tutor' as const, label: 'Tutors', icon: GraduationCap },
   { id: 'profiles' as const, label: 'Friends', icon: Users },
   { id: 'settings' as const, label: 'Settings', icon: Settings },
 ];
@@ -59,7 +58,7 @@ export function Header({ activeTab, onTabChange, onOpenSidebar }: HeaderProps) {
   }, []);
 
   const primaryTabs = allTabs.slice(0, 5);
-  const secondaryTabs = allTabs.slice(5, 11); // exclude settings
+  const secondaryTabs = allTabs.slice(5);
 
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border pt-[env(safe-area-inset-top,0px)]">

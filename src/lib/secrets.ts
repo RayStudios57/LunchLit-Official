@@ -141,7 +141,7 @@ export function hasSeenSecretWarning(): boolean {
 // ── Deep Diver: track which core views have been visited ──
 const CORE_VIEWS = [
   'home', 'menu', 'classes', 'bragsheet', 'portfolio',
-  'tasks', 'discuss', 'study', 'chat', 'tutor', 'profiles', 'settings',
+  'tasks', 'discuss', 'chat', 'profiles', 'settings',
 ];
 
 export function recordViewVisit(view: string) {

@@ -6,6 +6,7 @@ import { usePresentationMode } from '@/contexts/PresentationModeContext';
 import { dummyDiscussions, dummyDiscussionReplies } from '@/data/presentationDummyData';
 import { useEffect } from 'react';
 import { z } from 'zod';
+import { moderateText } from '@/lib/moderation';
 
 // Validation schemas for discussion content
 const discussionSchema = z.object({
@@ -122,6 +123,18 @@ export function useDiscussions(category?: string) {
       
       if (!validationResult.success) {
         throw new Error(validationResult.error.errors[0]?.message || 'Invalid input');
+      }
+
+      // Public discussion moderation check (blocks slurs, harassment, spam, and profanity)
+      const contentCheck = moderateText(data.content, true);
+      if (!contentCheck.allowed) {
+        throw new Error(contentCheck.reason || 'Content violates community guidelines.');
+      }
+      if (data.title) {
+        const titleCheck = moderateText(data.title, true);
+        if (!titleCheck.allowed) {
+          throw new Error(titleCheck.reason || 'Title violates community guidelines.');
+        }
       }
       
       const { data: result, error } = await supabase

@@ -7,9 +7,22 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { CreatorSocialLinks } from '@/components/about/CreatorSocialLinks';
 import { Separator } from '@/components/ui/separator';
 
-const CURRENT_VERSION = '1.4';
+const CURRENT_VERSION = '1.5';
 
 const changelogData = [
+  {
+    version: '1.5',
+    date: 'December 2026 (Safety & Community Edition)',
+    changes: [
+      '🛡️ Block Users & Content: Block abusive users directly from Community posts, replies, Friend Chat, Profiles, or Poll comments, and manage/unblock anytime in Settings',
+      '🚩 Report Users & Content: Built-in reporting dialog with reason categories and optional auto-block, backed by Supabase for real moderation review',
+      '🤖 Upgraded Chat & Community Moderation: Word-boundary-safe filtering blocks hate speech, self-harm harassment, explicit content, and spam while eliminating false positives on school words like "class" and "assignment"',
+      '🧑‍⚖️ Admin Safety Queue: New Safety tab in Admin Dashboard to review UGC reports and auto-flagged direct messages, approve messages, or delete reported posts',
+      '🗳️ Live AI Study Buddy Community Poll: Retired the Tutor tab and launched a real, database-backed poll in AI Chat to vote & comment on keeping or removing AI Study Buddy',
+      '🎓 College Directory Quick-Add: Browse 62+ colleges across 21 states + DC (including 24 T20/Ivies flagged as Reaches) with official addresses, deadlines, and state filtering',
+      '🐛 Bug Fixes: Fixed missing student context in AI Study Buddy offline fallback, timezone-safe college deadline display, and duplicate category counters',
+    ],
+  },
   {
     version: '1.4',
     date: 'November 2026 (Winter Edition)',

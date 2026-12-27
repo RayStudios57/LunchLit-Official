@@ -3,7 +3,6 @@ import { Header } from '@/components/Header';
 import { usePresenceBroadcast } from '@/hooks/usePresence';
 import { TodayView } from '@/components/TodayView';
 import { WellnessView } from '@/components/wellness/WellnessView';
-import { TutorSection } from '@/components/TutorSection';
 import { PlannerView } from '@/components/planner/PlannerView';
 import { TasksView } from '@/components/tasks/TasksView';
 import { ClassSchedule } from '@/components/planner/ClassSchedule';
@@ -32,7 +31,7 @@ import { MobileBottomNav } from '@/components/navigation/MobileBottomNav';
 import { getNavLayout, NavLayout } from '@/components/Header';
 import { recordViewVisit } from '@/lib/secrets';
 
-export type TabType = 'home' | 'menu' | 'study' | 'tutor' | 'planner' | 'chat' | 'discuss' | 'settings' | 'tasks' | 'classes' | 'bragsheet' | 'portfolio' | 'profiles';
+export type TabType = 'home' | 'menu' | 'study' | 'planner' | 'chat' | 'discuss' | 'settings' | 'tasks' | 'classes' | 'bragsheet' | 'portfolio' | 'profiles';
 
 function AuthOverlay({ isAuthenticated, children }: { isAuthenticated: boolean; children: ReactNode }) {
   if (isAuthenticated) return <>{children}</>;
@@ -153,11 +152,6 @@ const Index = () => {
             <AuthOverlay isAuthenticated={!!user}>
               <WellnessView />
             </AuthOverlay>
-          )}
-          {activeTab === 'tutor' && (
-            <ErrorBoundary fallbackTitle="Tutoring Community Poll">
-              <TutorSection />
-            </ErrorBoundary>
           )}
           {activeTab === 'planner' && (
             <AuthOverlay isAuthenticated={!!user}>

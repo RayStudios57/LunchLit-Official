@@ -32,6 +32,7 @@ import { NotificationPreferencesCard } from './NotificationPreferencesCard';
 import { AiSettingsCard } from './AiSettingsCard';
 import { UserRolesCard } from './UserRolesCard';
 import { RedemptionCodeCard } from './RedemptionCodeCard';
+import { BlockedUsersCard } from '@/components/safety/BlockedUsersCard';
 
 export function SettingsView() {
   const {
@@ -745,6 +746,9 @@ export function SettingsView() {
       </Card>
 
       <OnboardingTutorial open={showTutorial} onComplete={() => setShowTutorial(false)} />
+
+      {/* Blocked Users & Safety */}
+      <BlockedUsersCard />
 
       {/* Privacy & Legal */}
       <Card className="card-elevated">

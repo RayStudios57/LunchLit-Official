@@ -61,7 +61,7 @@ interface TodayDashboardProps {
 export function TodayDashboard({ onNavigate }: TodayDashboardProps) {
   return (
     <div className="space-y-6 pb-12 animate-fade-up">
-      {/* LunchLit v1.4 Winter Banner */}
+      {/* LunchLit v1.5 Safety & Community Banner */}
       <LunchLitV12Banner onNavigate={onNavigate} />
 
       {/* 1. Dynamic Hero Section: Active Class / Period Banner */}

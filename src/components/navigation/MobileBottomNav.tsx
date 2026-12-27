@@ -53,8 +53,7 @@ const MORE_TOOLS: { id: TabType; label: string; desc: string; icon: typeof Calen
   { id: 'portfolio', label: 'College Prep', desc: 'Target colleges & scholarships', icon: Target, color: 'text-indigo-500 bg-indigo-500/10' },
   { id: 'discuss', label: 'Community', desc: 'Student discussions & Q&A', icon: Users, color: 'text-emerald-500 bg-emerald-500/10' },
   { id: 'profiles', label: 'Friends', desc: 'Cheer on classmates', icon: Users, color: 'text-sky-500 bg-sky-500/10' },
-  { id: 'chat', label: 'AI Study Chat', desc: 'Instant homework assistance', icon: MessageCircle, color: 'text-purple-500 bg-purple-500/10' },
-  { id: 'tutor', label: 'Tutors', desc: 'Online & school peer tutors', icon: GraduationCap, color: 'text-blue-500 bg-blue-500/10' },
+  { id: 'chat', label: 'AI Study Chat', desc: 'Instant help & live poll', icon: MessageCircle, color: 'text-purple-500 bg-purple-500/10' },
   { id: 'settings', label: 'Badges & Stats', desc: '54 badges & achievements', icon: Award, color: 'text-yellow-500 bg-yellow-500/10' },
   { id: 'settings', label: 'Settings', desc: 'Theme, profile & account', icon: Settings, color: 'text-neutral-500 bg-neutral-500/10' },
 ];
@@ -193,7 +192,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
               className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-full bg-secondary/80 text-secondary-foreground hover:bg-secondary"
             >
               <Info className="w-3.5 h-3.5" />
-              v1.4
+              v1.5
             </Link>
           </div>
 
