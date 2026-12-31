@@ -312,7 +312,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <Badge className="bg-blue-500/15 text-blue-500 border-blue-500/30 uppercase tracking-widest text-[11px] font-bold px-3 py-1 flex items-center gap-1.5">
                       <Landmark className="w-3.5 h-3.5" />
-                      Official 2026 Submission
+                      2026 CAC — 7th Place (20.40/25)
                     </Badge>
                     <span className="text-[11px] text-muted-foreground font-semibold">U.S. House of Representatives STEM</span>
                   </div>
@@ -333,7 +333,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
 
                   <div className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     <p>
-                      I officially applied and submitted <strong>LunchLit</strong> to the <strong>Congressional App Challenge</strong> — the nation's premier computer science competition hosted by Members of the U.S. Congress to encourage youth engagement in STEM.
+                      I officially applied and submitted <strong>LunchLit</strong> to the <strong>Congressional App Challenge</strong> for Illinois&apos; 7th Congressional District (Office of Rep. Danny K. Davis), earning <strong>7th place with an average judging score of 20.40 out of 25 points</strong>.
                     </p>
                     <p>
                       <strong>Why I built LunchLit:</strong> High school students are overwhelmed having to juggle 6 to 8 disparate apps for bell rotations, GPA calculations, homework help, mental health, and college admissions. LunchLit brings all of these essential tools into a single, unified, privacy-first platform that is 100% free and accessible to every student.
@@ -348,9 +348,9 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                       <span className="text-[10px] text-muted-foreground">Bell Countdown</span>
                     </div>
                     <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
-                      <Bot className="w-4 h-4 text-blue-500 mx-auto mb-1" />
-                      <span className="font-bold text-foreground text-xs block">AI Tutor</span>
-                      <span className="text-[10px] text-muted-foreground">Socratic Helper</span>
+                      <FileText className="w-4 h-4 text-blue-500 mx-auto mb-1" />
+                      <span className="font-bold text-foreground text-xs block">Brag Sheet</span>
+                      <span className="text-[10px] text-muted-foreground">Common App PDF</span>
                     </div>
                     <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
                       <GraduationCap className="w-4 h-4 text-amber-500 mx-auto mb-1" />
@@ -364,6 +364,21 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                     </div>
                   </div>
                 </div>
+
+                <div className="mt-6 pt-4 border-t border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <a
+                    href="https://www.congressionalappchallenge.us/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-semibold transition-colors border border-blue-500/30"
+                  >
+                    <span>Congressional App Challenge Official Site</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <span className="text-[11px] text-muted-foreground font-medium">Nationwide U.S. House STEM Initiative</span>
+                </div>
+              </div>
+            </div>
 
                 <div className="mt-6 pt-4 border-t border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <a
