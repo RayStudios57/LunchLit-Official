@@ -394,7 +394,6 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                 </div>
               </div>
             </div>
-          </div>
         </div>
       </section>
 
