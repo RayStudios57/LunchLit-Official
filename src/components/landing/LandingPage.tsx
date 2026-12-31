@@ -209,7 +209,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
         </div>
       </section>
 
-      {/* SECTION 2: Winter of Code Award Winner & Congressional App Challenge */}
+    {/* SECTION 2: Winter of Code Award Winner & Congressional App Challenge */}
       <section
         id="award-section"
         className="py-14 sm:py-20 bg-card/60 border-y border-border/60 relative overflow-hidden"
@@ -223,7 +223,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
               Award-Winning Impact &amp; Congressional Recognition
             </h2>
             <p className="mt-2 text-sm sm:text-base text-muted-foreground">
-              Recognized in premier tech showcases and submitted for America's top congressional STEM competition.
+              Recognized in premier tech showcases and submitted for America&apos;s top congressional STEM competition.
             </p>
           </div>
 
@@ -305,7 +305,7 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
               </div>
             </div>
 
-            {/* Right Column (7 cols): How I Applied to Congressional App Challenge */}
+            {/* Right Column (7 cols): Congressional App Challenge */}
             <div className="lg:col-span-7 flex flex-col">
               <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-blue-500/10 via-card to-card border-2 border-blue-500/30 shadow-xl text-left h-full flex flex-col justify-between">
                 <div>
@@ -318,85 +318,6 @@ export function LandingPage({ onGetStarted }: LandingPageProps) {
                   </div>
 
                   <div className="flex items-center gap-3.5 mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0 shadow-sm">
-                      <Award className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-extrabold text-xl sm:text-2xl text-foreground">
-                        Congressional App Challenge 2026
-                      </h3>
-                      <p className="text-xs text-muted-foreground font-medium mt-0.5">
-                        Created &amp; Submitted by Student Developer Ramakrishna Krishna
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    <p>
-                      I officially applied and submitted <strong>LunchLit</strong> to the <strong>Congressional App Challenge</strong> for Illinois&apos; 7th Congressional District (Office of Rep. Danny K. Davis), earning <strong>7th place with an average judging score of 20.40 out of 25 points</strong>.
-                    </p>
-                    <p>
-                      <strong>Why I built LunchLit:</strong> High school students are overwhelmed having to juggle 6 to 8 disparate apps for bell rotations, GPA calculations, homework help, mental health, and college admissions. LunchLit brings all of these essential tools into a single, unified, privacy-first platform that is 100% free and accessible to every student.
-                    </p>
-                  </div>
-
-                  {/* Submission Pillars */}
-                  <div className="mt-5 pt-4 border-t border-border/60 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
-                      <CalendarDays className="w-4 h-4 text-primary mx-auto mb-1" />
-                      <span className="font-bold text-foreground text-xs block">Schedule</span>
-                      <span className="text-[10px] text-muted-foreground">Bell Countdown</span>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
-                      <FileText className="w-4 h-4 text-blue-500 mx-auto mb-1" />
-                      <span className="font-bold text-foreground text-xs block">Brag Sheet</span>
-                      <span className="text-[10px] text-muted-foreground">Common App PDF</span>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
-                      <GraduationCap className="w-4 h-4 text-amber-500 mx-auto mb-1" />
-                      <span className="font-bold text-foreground text-xs block">College Prep</span>
-                      <span className="text-[10px] text-muted-foreground">Internships &amp; ECs</span>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-secondary/50 border border-border/50">
-                      <HeartPulse className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
-                      <span className="font-bold text-foreground text-xs block">Wellness</span>
-                      <span className="text-[10px] text-muted-foreground">Water &amp; Fitness</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                  <a
-                    href="https://www.congressionalappchallenge.us/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-semibold transition-colors border border-blue-500/30"
-                  >
-                    <span>Congressional App Challenge Official Site</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <span className="text-[11px] text-muted-foreground font-medium">Nationwide U.S. House STEM Initiative</span>
-                </div>
-              </div>
-            </div>
-
-                <div className="mt-6 pt-4 border-t border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                  <a
-                    href="https://www.congressionalappchallenge.us/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-semibold transition-colors border border-blue-500/30"
-                  >
-                    <span>Congressional App Challenge Official Site</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <span className="text-[11px] text-muted-foreground font-medium">Nationwide U.S. House STEM Initiative</span>
-                </div>
-              </div>
-            </div>
-        </div>
-      </section>
-
       {/* SECTION 3: Main Features of LunchLit Showcase */}
       <section id="features-section" className="py-16 sm:py-24 container mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
