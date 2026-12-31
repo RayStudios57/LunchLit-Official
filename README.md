@@ -4,10 +4,9 @@
   <img src="https://img.shields.io/badge/Version-1.5%20Year--End%20Edition-blue?style=for-the-badge&logo=appveyor" alt="Version 1.5">
   <img src="https://img.shields.io/badge/Platform-Web-green?style=for-the-badge" alt="Platform Web">
   <img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge" alt="Status Live">
-  <img src="https://img.shields.io/badge/Congressional%20App%20Challenge-2026%20Submission-gold?style=for-the-badge" alt="Congressional App Challenge 2026">
 </p>
 
-🏆 **LunchLit has officially been submitted to the Congressional App Challenge for 2026!** Wish us luck as the judging process begins!
+🏆 **LunchLit got 7th place, time to keep working
 
 <p align="center">
   <b>The all-in-one student life platform that brings scheduling, study tools, wellness, and college prep together.</b>
