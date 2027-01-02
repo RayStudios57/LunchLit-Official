@@ -49,7 +49,7 @@ export function LunchLitV12Banner({ onNavigate, onOpenWrapped }: LunchLitV12Bann
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-cyan-600/30 dark:border-cyan-500/30 bg-gradient-to-br from-cyan-100/90 via-sky-50/95 to-indigo-100/90 dark:from-cyan-500/15 dark:via-blue-600/10 dark:to-indigo-500/15 p-5 sm:p-6 mb-3 shadow-lg backdrop-blur-sm">
+    <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/20 via-card/55 to-accent/15 p-5 sm:p-6 mb-3 shadow-lg backdrop-blur-md">
       {/* Background Animated Winter Snowflakes */}
       {snowflakes.map((s) => (
         <span
@@ -106,29 +106,29 @@ export function LunchLitV12Banner({ onNavigate, onOpenWrapped }: LunchLitV12Bann
 
         {/* Feature Highlights Pills */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1 max-w-3xl">
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Sparkles className="w-3 h-3 text-cyan-600 dark:text-cyan-400" /> Animated Scenic Themes
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
+            <Sparkles className="w-3 h-3 text-cyan-700 dark:text-cyan-400" /> Animated Scenic Themes
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
             <span>🎯</span> 12 Months of Greatness
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
             <span>🏷️</span> Profile Flairs
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
             <span>🎆</span> 2026 Year-End Recap
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> Block &amp; Chat Moderation
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
+            <ShieldCheck className="w-3 h-3 text-emerald-700 dark:text-emerald-400" /> Block &amp; Chat Moderation
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
             <Flag className="w-3 h-3 text-destructive" /> Content &amp; User Reporting
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <Vote className="w-3 h-3 text-amber-600 dark:text-amber-400" /> Live AI Buddy Poll
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
+            <Vote className="w-3 h-3 text-amber-700 dark:text-amber-400" /> Live AI Buddy Poll
           </Badge>
-          <Badge variant="secondary" className="text-[11px] font-semibold bg-white/90 dark:bg-card/80 border border-cyan-600/20 dark:border-cyan-500/20 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm">
-            <GraduationCap className="w-3 h-3 text-sky-600 dark:text-sky-400" /> 62+ College Directory
+          <Badge variant="secondary" className="text-[11px] font-semibold bg-card/65 dark:bg-card/80 border border-primary/25 text-foreground py-1 px-2.5 flex items-center gap-1 shadow-sm backdrop-blur-sm">
+            <GraduationCap className="w-3 h-3 text-sky-700 dark:text-sky-400" /> 62+ College Directory
           </Badge>
         </div>
 

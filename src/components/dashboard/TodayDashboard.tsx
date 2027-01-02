@@ -74,7 +74,7 @@ export function TodayDashboard({ onNavigate }: TodayDashboardProps) {
           variant="outline"
           size="sm"
           onClick={() => setWrappedOpen(true)}
-          className="h-8 text-xs font-semibold gap-1.5 rounded-full border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20"
+          className="h-8 text-xs font-semibold gap-1.5 rounded-full border-amber-500/50 bg-amber-100/90 text-amber-900 hover:bg-amber-200/90 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/35 dark:hover:bg-amber-500/25 shadow-sm backdrop-blur-md"
         >
           <Sparkles className="w-3.5 h-3.5" />
           View Your 2026 Recap
