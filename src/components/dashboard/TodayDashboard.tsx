@@ -48,6 +48,7 @@ import { GraduationCountdown } from '@/components/dashboard/GraduationCountdown'
 import { MotivationalQuote } from '@/components/dashboard/MotivationalQuote';
 import { LunchLitV12Banner } from '@/components/dashboard/LunchLitV12Banner';
 import { YearEndWrappedModal } from '@/components/dashboard/YearEndWrappedModal';
+import { TwelveMonthsOfGreatness } from '@/components/dashboard/TwelveMonthsOfGreatness';
 import { SuggestionsSection } from '@/components/about/SuggestionsSection';
 import { LofiGirlPlayer } from '@/components/dashboard/LofiGirlPlayer';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
@@ -91,6 +92,11 @@ export function TodayDashboard({ onNavigate }: TodayDashboardProps) {
       {/* 2. Combined Action Hub: "Today at a Glance" + Daily #1 Priority */}
       <ErrorBoundary fallbackTitle="Today's Priorities">
         <CombinedActionHub onNavigate={onNavigate} />
+      </ErrorBoundary>
+
+      {/* 2.5. 12 Months of Greatness */}
+      <ErrorBoundary fallbackTitle="12 Months of Greatness">
+        <TwelveMonthsOfGreatness />
       </ErrorBoundary>
 
       {/* 3. Integrated Pomodoro & Study Bar */}

@@ -68,7 +68,7 @@ export function AnimatedThemeBackground() {
         style={{
           background: isDark
             ? `linear-gradient(180deg, #070b1e 0%, #0e1638 ${32 - scrollProgress * 8}%, #15254d ${64 - scrollProgress * 12}%, #0c233a 84%, #061426 100%)`
-            : `linear-gradient(180deg, #cfd9f7 0%, #dce4fa ${32 - scrollProgress * 8}%, #c9daf6 ${66 - scrollProgress * 10}%, #adc8ec 86%, #8eb2e0 100%)`,
+            : `linear-gradient(180deg, #93aeea 0%, #b4c8f6 ${30 - scrollProgress * 8}%, #d1dfff ${58 - scrollProgress * 10}%, #8fb1eb 82%, #5e84d6 100%)`,
         }}
       >
         {/* Subtle twinkling stars */}
@@ -116,7 +116,7 @@ export function AnimatedThemeBackground() {
           <svg viewBox="0 0 1440 200" preserveAspectRatio="none" className="w-full h-full">
             <path
               d="M0,130 C240,70 420,170 720,115 C1020,60 1220,150 1440,105 L1440,200 L0,200 Z"
-              fill={isDark ? 'rgba(15, 23, 52, 0.72)' : 'rgba(116, 142, 198, 0.28)'}
+              fill={isDark ? 'rgba(15, 23, 52, 0.72)' : 'rgba(63, 88, 158, 0.42)'}
             />
           </svg>
         </div>
@@ -128,7 +128,7 @@ export function AnimatedThemeBackground() {
             transform: `translateY(${horizonRise * 0.5}px)`,
             background: isDark
               ? 'linear-gradient(180deg, rgba(16, 42, 76, 0.85) 0%, rgba(10, 29, 54, 0.95) 60%, rgba(6, 18, 36, 0.98) 100%)'
-              : 'linear-gradient(180deg, rgba(125, 165, 224, 0.55) 0%, rgba(92, 134, 204, 0.65) 65%, rgba(69, 108, 179, 0.72) 100%)',
+              : 'linear-gradient(180deg, rgba(72, 118, 206, 0.78) 0%, rgba(50, 92, 178, 0.88) 65%, rgba(36, 68, 146, 0.94) 100%)',
           }}
         >
           {/* Moonlight reflection pillar shimmering gently on the river */}
@@ -170,7 +170,7 @@ export function AnimatedThemeBackground() {
         style={{
           background: isDark
             ? `linear-gradient(180deg, #061826 0%, #0a2a3f ${40 - scrollProgress * 10}%, #0d455e 75%, #07293c 100%)`
-            : `linear-gradient(180deg, #e0f4fc 0%, #c8eaf8 ${42 - scrollProgress * 10}%, #9dd7ee 78%, #77c2e2 100%)`,
+            : `linear-gradient(180deg, #bae6fd 0%, #7dd3fc ${38 - scrollProgress * 10}%, #38bdf8 74%, #0284c7 100%)`,
         }}
       >
         {/* Horizon glow */}
@@ -191,7 +191,7 @@ export function AnimatedThemeBackground() {
           <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="absolute bottom-0 w-[200%] h-full scenic-wave-drift opacity-55">
             <path
               d="M0,70 C240,20 480,120 720,70 C960,20 1200,120 1440,70 L1440,160 L0,160 Z"
-              fill={isDark ? 'rgba(14, 165, 233, 0.22)' : 'rgba(56, 189, 248, 0.28)'}
+              fill={isDark ? 'rgba(14, 165, 233, 0.22)' : 'rgba(2, 132, 199, 0.34)'}
             />
           </svg>
           <svg
@@ -201,7 +201,7 @@ export function AnimatedThemeBackground() {
           >
             <path
               d="M0,95 C260,135 460,40 720,95 C980,145 1180,45 1440,95 L1440,160 L0,160 Z"
-              fill={isDark ? 'rgba(6, 182, 212, 0.25)' : 'rgba(14, 165, 233, 0.28)'}
+              fill={isDark ? 'rgba(6, 182, 212, 0.25)' : 'rgba(3, 105, 161, 0.38)'}
             />
           </svg>
         </div>
@@ -218,7 +218,7 @@ export function AnimatedThemeBackground() {
         style={{
           background: isDark
             ? `linear-gradient(180deg, #1b1124 0%, #3d1d2f ${38 - scrollProgress * 8}%, #6b2f2e 72%, #29141b 100%)`
-            : `linear-gradient(180deg, #ffe8d6 0%, #ffd0b5 ${38 - scrollProgress * 8}%, #f8a997 74%, #d9828b 100%)`,
+            : `linear-gradient(180deg, #ffedd5 0%, #fdba74 ${36 - scrollProgress * 8}%, #fb7185 72%, #be123c 100%)`,
         }}
       >
         {/* Sinking sunset sun */}
@@ -240,11 +240,11 @@ export function AnimatedThemeBackground() {
         >
           <path
             d="M0,120 L180,75 L360,130 L590,60 L820,125 L1080,70 L1290,115 L1440,85 L1440,220 L0,220 Z"
-            fill={isDark ? 'rgba(28, 12, 22, 0.72)' : 'rgba(190, 95, 110, 0.25)'}
+            fill={isDark ? 'rgba(28, 12, 22, 0.72)' : 'rgba(159, 18, 57, 0.34)'}
           />
           <path
             d="M0,155 L260,125 L520,165 L780,120 L1060,160 L1320,130 L1440,150 L1440,220 L0,220 Z"
-            fill={isDark ? 'rgba(18, 9, 15, 0.88)' : 'rgba(145, 65, 85, 0.28)'}
+            fill={isDark ? 'rgba(18, 9, 15, 0.88)' : 'rgba(124, 29, 53, 0.45)'}
           />
         </svg>
       </div>
@@ -297,7 +297,7 @@ export function AnimatedThemeBackground() {
         style={{
           background: isDark
             ? `linear-gradient(180deg, #06140c 0%, #0b2416 ${36 - scrollProgress * 8}%, #123622 68%, #071b10 100%)`
-            : `linear-gradient(180deg, #e6f5e6 0%, #cde9d0 ${38 - scrollProgress * 8}%, #a6d6b1 72%, #6ea87f 100%)`,
+            : `linear-gradient(180deg, #d9f3e2 0%, #a8dfc0 ${36 - scrollProgress * 8}%, #6ec093 68%, #347d56 100%)`,
         }}
       >
         {/* Soft forest canopy sunbeams / moonlight shafts */}
@@ -406,7 +406,7 @@ export function AnimatedThemeBackground() {
         style={{
           background: isDark
             ? `linear-gradient(180deg, #130b24 0%, #241442 ${42 - scrollProgress * 8}%, #301b52 78%, #160c29 100%)`
-            : `linear-gradient(180deg, #f3ecff 0%, #e5d6fd ${42 - scrollProgress * 8}%, #d8c2fa 78%, #c7aaf6 100%)`,
+            : `linear-gradient(180deg, #ede4ff 0%, #d4b9fb ${38 - scrollProgress * 8}%, #b78df5 74%, #8b5cf6 100%)`,
         }}
       >
         <div
@@ -501,7 +501,7 @@ export function AnimatedThemeBackground() {
       style={{
         background: isDark
           ? `linear-gradient(150deg, #041914 0%, #062b22 ${38 - scrollProgress * 8}%, #093b2f 70%, #031712 100%)`
-          : `linear-gradient(150deg, #eafaf3 0%, #ccf2e1 ${40 - scrollProgress * 8}%, #a6e6cb 74%, #7ed5b2 100%)`,
+          : `linear-gradient(150deg, #d1fae5 0%, #86efca ${38 - scrollProgress * 8}%, #34d399 72%, #059669 100%)`,
       }}
     >
       {/* Faceted crystal ambient glow */}

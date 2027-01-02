@@ -12,9 +12,12 @@ const CURRENT_VERSION = '1.5';
 const changelogData = [
   {
     version: '1.5',
-    date: 'December 2026 (Safety, Scenic Themes & Year-End Edition)',
+    date: 'December 2026',
     changes: [
-      '🌙 Animated Scenic Theme Backgrounds: Toggle between Classic Solid and soothing scroll-linked living backgrounds for every theme — including Midnight’s glowing moon fading into a calm night river, Ocean waves, Sunset mountains, Forest fireflies, Lavender aurora, and Emerald Northern Lights',
+      '🎯 12 Months of Greatness: Plan 12 monthly goal squares anchored by an overall year-long North Star goal right on Today',
+      '☀️ Complete Light Mode Overhaul: Richer tinted backgrounds, crisper borders & shadows, higher-contrast text, and vivid light-mode animated scenic backgrounds',
+      '🔄 Reliable Auto-Updates for Google Play TWA: Excluded sw.js/manifest/.well-known from Vercel rewrites, added no-cache headers, and auto-refresh on foreground/update',
+      '🌙 Animated Scenic Theme Backgrounds: Toggle between Classic Solid and soothing scroll-linked living backgrounds for every theme — including Midnight’s glowing moon fading into a calm night river, Ocean waves, Sunset mountains, Forest fireflies, Lavender aurora, and faceted Emerald gems',
       '🏷️ Profile Flairs: Choose from 19 custom flair pills (Night Owl, 2026 Legend, Winter Edition, Coffee Powered, Class of ’27–’30, Code Wizard, LunchLit OG, and more) displayed beside your name and badge showcase',
       '🎆 2026 Year-End Recap: Interactive multi-slide summary pulling your real completed tasks, unlocked badges, streak, brag sheet wins/hours, target colleges, theme, and flair — with 1-click copy to share',
       '🛡️ Block Users & Content: Block abusive users directly from Community posts, replies, Friend Chat, Profiles, or Poll comments, and manage/unblock anytime in Settings',
@@ -28,7 +31,7 @@ const changelogData = [
   },
   {
     version: '1.4',
-    date: 'November 2026 (Winter Edition)',
+    date: 'November 2026',
     changes: [
       '❄️ Winter 1.4 Edition Banner: Elegant winter snowfall theme replacing floating emojis, celebrating the Congressional App Challenge submission',
       '🎓 Snowday-Inspired Opportunity Database: Expanded High School Internship Finder to 30+ programs (NASA OSTEM/SEES, MIT PRIMES, RSI, Stanford SIMR, SEAP, JAX) and Competition Finder to 25+ premier Olympiads and challenges (USACO, AMC, USABO, USNCO, USAPhO, Wharton, MIT THINK)',
